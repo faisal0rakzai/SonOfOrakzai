@@ -234,7 +234,7 @@ export function Footer() {
                 <img
                   src={logoPath}
                   alt="Orakzai Foundation Logo"
-                  className="relative h-12 w-12 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="relative h-12 w-12 rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
                   style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 12px rgba(212,175,55,0.24)`, width: 48, height: 48 }}
                 />
               </div>

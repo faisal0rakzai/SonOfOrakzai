@@ -140,7 +140,7 @@ export function Navbar() {
               <img
                 src={logoPath}
                 alt="Orakzai Foundation Logo"
-                className="relative w-12 h-12 md:w-14 md:h-14 rounded-full object-cover"
+                className="relative w-12 h-12 md:w-14 md:h-14 rounded-full object-contain"
                 style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 16px rgba(212,175,55,0.35), 0 0 4px rgba(212,175,55,0.6) inset` }}
               />
             </div>

@@ -827,7 +827,7 @@ export default function Home() {
             <div className="flex flex-col items-start justify-between gap-7 rounded-3xl px-6 py-7 md:flex-row md:items-center md:px-9 md:py-8" style={{ background: 'rgba(0,18,11,0.72)', border: '1px solid rgba(212,175,55,0.16)', boxShadow: '0 12px 40px rgba(0,0,0,0.22)' }}>
               <div className="flex items-center gap-4 md:gap-6">
                 <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0" style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 16px rgba(212,175,55,0.3)` }}>
-                  <img src="/orakzai-org-logo.png" alt="Orakzai Logo" className="w-full h-full object-cover" />
+                  <img src="/orakzai-org-logo.png" alt="Orakzai Foundation Logo" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <p id="mission-title" className="mb-1 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: GOLD }}>Our Mission</p>
