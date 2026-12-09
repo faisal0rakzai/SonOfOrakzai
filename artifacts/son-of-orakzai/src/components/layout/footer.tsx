@@ -233,35 +233,18 @@ export function Footer() {
                 <div className="absolute inset-0 rounded-full" style={{ boxShadow: `0 0 20px rgba(212,175,55,0.2)`, transform: 'scale(1.4)' }} />
                 <img
                   src={logoPath}
-                  alt="Orakzai.org Logo"
+                  alt="Orakzai Foundation Logo"
                   className="relative h-12 w-12 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
                   style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 12px rgba(212,175,55,0.24)`, width: 48, height: 48 }}
                 />
               </div>
               <div>
                 <span className="font-bold text-xl tracking-[0.12em] text-white block uppercase" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  Orakzai.org
+                  Orakzai Foundation
                 </span>
                 <span className="text-[10px] tracking-[0.25em] uppercase" style={{ color: GOLD, opacity: 0.65 }}>Digital Embassy</span>
               </div>
             </Link>
-
-            {/* Verified badge */}
-            <div
-              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full"
-              style={{ background: 'rgba(212,175,55,0.07)', border: '1px solid rgba(212,175,55,0.25)', boxShadow: '0 0 16px rgba(212,175,55,0.08)' }}
-            >
-              <div
-                className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, boxShadow: `0 0 8px rgba(212,175,55,0.4)` }}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" style={{ color: '#011a10' }} />
-              </div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider leading-tight" style={{ color: GOLD }}>Verified Institution</p>
-                <p className="text-white/30 text-[10px] leading-tight">Registered NGO · Pakistan</p>
-              </div>
-            </div>
 
             <p className="text-white/45 text-sm leading-relaxed">
               A digital homeland where tradition meets progress — uniting and empowering every member of the Orakzai nation across Pakistan and the world.
@@ -310,10 +293,6 @@ export function Footer() {
             <p className="pl-6 text-xs text-[#A6B3A9]">Reach the Orakzai digital embassy.</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5 lg:flex lg:flex-1 lg:justify-end lg:gap-8">
-              <li className="flex items-start gap-3 text-sm text-[#A6B3A9]">
-                <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: GOLD }} />
-                <span>Orakzai District, Khyber Pakhtunkhwa, Pakistan</span>
-              </li>
               <li>
                 <a href="tel:+923360854603" className="flex min-h-8 items-center gap-3 text-sm text-[#A6B3A9] transition-colors hover:text-[#F5F1E7] group">
                   <Phone className="w-4 h-4 flex-shrink-0" style={{ color: GOLD }} />
@@ -336,15 +315,10 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-          <p className="order-2 text-xs tracking-wide text-white/35 md:order-1">
-            &copy; {new Date().getFullYear()} Orakzai.org — Digital Embassy. All rights reserved.
+          <p className="text-xs tracking-wide text-white/35">
+            &copy; {new Date().getFullYear()} Orakzai Foundation — Digital Embassy. All rights reserved.
           </p>
-          <div className="order-1 flex flex-wrap items-center gap-x-4 gap-y-2 md:order-2">
-            {['Privacy Policy', 'Terms of Use', 'Transparency Report'].map((item) => (
-              <a key={item} href="#" className="text-xs tracking-wide text-white/35 transition-colors hover:text-white/70">{item}</a>
-            ))}
-          </div>
-          <div className="order-3 text-xs tracking-wide text-white/30 md:text-right">
+          <div className="text-xs tracking-wide text-white/30 md:text-right">
             Powered by{' '}
             <span className="font-semibold" style={{ color: `${GOLD}88` }}>Orakzai Group</span>
           </div>

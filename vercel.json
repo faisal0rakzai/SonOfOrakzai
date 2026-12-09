@@ -4,6 +4,9 @@
   "framework": null,
   "installCommand": "echo skip",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|manus-routes\\.json$|favicon\\.svg$|og-image\\.png$|hero-poster\\.jpg$).*)",
+      "destination": "/index.html"
+    }
   ]
 }

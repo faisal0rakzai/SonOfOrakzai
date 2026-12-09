@@ -139,14 +139,14 @@ export function Navbar() {
               <div className="absolute inset-0 rounded-full animate-pulse" style={{ background: `radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%)`, transform: 'scale(1.4)' }} />
               <img
                 src={logoPath}
-                alt="Orakzai.org Logo"
+                alt="Orakzai Foundation Logo"
                 className="relative w-12 h-12 md:w-14 md:h-14 rounded-full object-cover"
                 style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 16px rgba(212,175,55,0.35), 0 0 4px rgba(212,175,55,0.6) inset` }}
               />
             </div>
             <div className="hidden sm:block">
               <span className="font-bold text-base md:text-lg tracking-[0.15em] text-white uppercase block" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Orakzai.org
+                Orakzai Foundation
               </span>
               <span className="text-[10px] tracking-[0.25em] uppercase block" style={{ color: GOLD, opacity: 0.7 }}>Digital Embassy</span>
             </div>
@@ -212,10 +212,6 @@ export function Navbar() {
 
           {/* ── RIGHT ACTIONS ── */}
           <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full" style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.12)" }}>
-              <Globe className="w-3 h-3" style={{ color: GOLD }} />
-              <span className="text-[11px] font-semibold tracking-widest text-white/50">EN | UR | PS</span>
-            </div>
             <Link
               href="/join"
               className="font-bold px-7 h-9 rounded-full text-sm transition-all hover:-translate-y-0.5 hover:shadow-xl inline-flex items-center"

@@ -1,8 +1,7 @@
 import { Link } from 'wouter';
 import { MainLayout } from '@/components/layout/main-layout';
-import { Button } from '@/components/ui/button';
-import { motion, useInView, AnimatePresence, MotionConfig } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { motion, useInView, MotionConfig } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
 
 const GOLD = '#D4AF37';
 /* ── SVG Icons ── */
@@ -74,69 +73,18 @@ function AmbientOrb({ x, y, size, color, delay }: { x: string; y: string; size: 
 }
 
 
-/* ── Measured Progress ──
-   Confirmed organizational figures supplied for public presentation. */
-const counters = [
-  { value: '28,850+', label: 'Registered Members', icon: PeopleIcon, desc: 'Across Pakistan & diaspora' },
-  { value: '2,500+', label: 'Students Trained', icon: CapIcon, desc: 'Education & skills programs' },
-  { value: '12+', label: 'Health Cases Resolved', icon: StethoscopeIcon, desc: 'Free medical assistance' },
-  { value: '3+', label: 'Districts Reached', icon: GlobeIcon, desc: 'Across Khyber Pakhtunkhwa & beyond' },
-  { value: '60+', label: 'Active Volunteers', icon: HandsIcon, desc: 'Serving communities on the ground' },
-  { value: '3+', label: 'Projects Running', icon: HandshakeIcon, desc: 'Welfare, education & infrastructure initiatives' },
-];
-
-/* ── Diaspora flag strip ── */
-const diasporaFlags = [
-  { flag: '🇵🇰', name: 'Pakistan' },
-  { flag: '🇦🇫', name: 'Afghanistan' },
-  { flag: '🇸🇦', name: 'Saudi Arabia' },
-  { flag: '🇦🇪', name: 'UAE' },
-  { flag: '🇶🇦', name: 'Qatar' },
-  { flag: '🇴🇲', name: 'Oman' },
-  { flag: '🇧🇭', name: 'Bahrain' },
-  { flag: '🇬🇧', name: 'United Kingdom' },
-  { flag: '🇺🇸', name: 'United States' },
-  { flag: '🇨🇦', name: 'Canada' },
-  { flag: '🇲🇾', name: 'Malaysia' },
-  { flag: '🇦🇺', name: 'Australia' },
-];
-
-/* ── Global Orakzai community nodes ── */
-const globalNodes = [
-  { city: 'Ghaljo', country: 'Pakistan', flag: '🇵🇰', x: 63, y: 40, tag: 'Primary Homeland' },
-  { city: 'Kabul', country: 'Afghanistan', flag: '🇦🇫', x: 60, y: 37, tag: 'Historical Homeland' },
-  { city: 'Riyadh', country: 'Saudi Arabia', flag: '🇸🇦', x: 59, y: 44, tag: 'Community' },
-  { city: 'Dubai', country: 'UAE', flag: '🇦🇪', x: 61, y: 46, tag: 'Community' },
-  { city: 'Doha', country: 'Qatar', flag: '🇶🇦', x: 60, y: 47, tag: 'Community' },
-  { city: 'Muscat', country: 'Oman', flag: '🇴🇲', x: 62, y: 48, tag: 'Community' },
-  { city: 'Manama', country: 'Bahrain', flag: '🇧🇭', x: 59, y: 45, tag: 'Community' },
-  { city: 'London', country: 'UK', flag: '🇬🇧', x: 47, y: 27, tag: 'Community' },
-  { city: 'New York', country: 'USA', flag: '🇺🇸', x: 22, y: 33, tag: 'Community' },
-  { city: 'Toronto', country: 'Canada', flag: '🇨🇦', x: 20, y: 26, tag: 'Community' },
-  { city: 'Kuala Lumpur', country: 'Malaysia', flag: '🇲🇾', x: 78, y: 58, tag: 'Community' },
-  { city: 'Sydney', country: 'Australia', flag: '🇦🇺', x: 85, y: 74, tag: 'Community' },
-];
-
-/* ── Partner / featured logos ── */
-const partnerLogos = [
-  'Global Diaspora Council', 'KP Welfare Trust', 'Crescent Relief Network', 'UnityEd Foundation', 'Frontier Health Alliance', 'Orakzai Chamber of Commerce',
-];
-
-/* ── Diaspora voices — global international partners ── */
-const testimonials = [
-  { quote: 'Orakzai.org operates with the precision and principled mandate of a genuine humanitarian institution. Their commitment to documentation, rights advocacy, and diaspora protection is a model we reference in Geneva.', name: 'Dr. Elena Rostova', role: 'International Human Rights Observer', place: 'Geneva, Switzerland', flag: '🇨🇭' },
-  { quote: 'Rarely do we encounter a diaspora-led network that bridges grassroots field operations with coherent international policy framing. Orakzai.org is one of the few that truly does.', name: 'Marcus Vance', role: 'Global Migration Policy Director', place: 'London, United Kingdom', flag: '🇬🇧' },
-  { quote: 'The infrastructure programs in Peshawar and Orakzai District have delivered tangible, measurable outcomes — clean water access, community halls, and school upgrades. Solid engineering meets real human need.', name: 'Engineer Tariq Orakzai', role: 'Community Infrastructure Lead', place: 'Peshawar, Pakistan', flag: '🇵🇰' },
-  { quote: 'From Dubai, coordinating relief across borders is complex. Orakzai.org has built the trust networks and compliance systems that make rapid diaspora-funded relief actually reach the ground.', name: 'Sarah Al-Hassan', role: 'Diaspora Relief Coordinator', place: 'Dubai, UAE', flag: '🇦🇪' },
-  { quote: 'I have reviewed their institutional governance frameworks pro-bono, and I can confirm — the legal architecture underpinning their membership, relief disbursement, and advocacy is sound and transparent.', name: 'Jean-Luc Dubois', role: 'Pro-Bono Legal Counsel', place: 'Paris, France', flag: '🇫🇷' },
-  { quote: 'Building scalable civic infrastructure for diaspora communities from Houston is uniquely challenging. Orakzai.org has created the digital backbone that makes it possible — and sustainable.', name: 'Zahir Shah Orakzai', role: 'Systems Architect', place: 'Houston, USA', flag: '🇺🇸' },
-  { quote: 'Healthcare access partnerships are only as strong as the trust between institutions. Orakzai.org has earned that trust — in Doha, in Peshawar, and across every community they serve.', name: 'Dr. Amina Al-Mansoor', role: 'Healthcare Access Partner', place: 'Doha, Qatar', flag: '🇶🇦' },
-];
-
-
-
 /* ── Hero background with cinematic video loop ── */
 function HeroBg() {
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduceMotion(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(140deg, #02180e 0%, #011409 45%, #02180e 75%, #010d06 100%)' }}>
       {/* Fallback base gradient (shown while video loads) */}
@@ -146,12 +94,14 @@ function HeroBg() {
       <video
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         src="/hero-bg.mp4"
-        autoPlay
+        poster="/hero-poster.jpg"
+        preload="metadata"
+        autoPlay={!reduceMotion}
         loop
         muted
         playsInline
-        aria-hidden
         style={{ opacity: 0.88 }}
+        aria-hidden="true"
       />
 
       {/* Dark overlay — black tint for base contrast */}
@@ -288,7 +238,7 @@ const pillars = [
     desc: 'A dedicated premium community membership program for Orakzai migrants globally and domestically, providing complete healthcare coverage, repatriation services, and family security systems.',
     href: '/migrant-welfare',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/migrant-welfare-diaspora.jpg"
         alt="Migrant Welfare & Diaspora Protection Fund"
         className="w-full h-full object-cover rounded-full"
@@ -302,7 +252,7 @@ const pillars = [
     desc: 'Legal advocacy and institutional representation dedicated to protecting the rights, interests, and collective voice of Orakzai communities worldwide.',
     href: '/rights-representation',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/rights-representation.jpg"
         alt="Rights & Representation — raised fists"
         className="w-full h-full object-cover rounded-full"
@@ -316,7 +266,7 @@ const pillars = [
     desc: 'Scholarships, mentorship, leadership development, and international educational pathways that empower the next generation of Orakzai students.',
     href: '/education-scholarships',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/education-scholarships.jpg"
         alt="Education & Global Scholarships"
         className="w-full h-full object-cover rounded-full"
@@ -330,7 +280,7 @@ const pillars = [
     desc: 'Humanitarian assistance, poverty alleviation, emergency response initiatives, and sustainable support systems for vulnerable families.',
     href: '/social-welfare-relief',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/social-welfare.jpg"
         alt="Social Welfare & Crisis Relief"
         className="w-full h-full object-cover rounded-full"
@@ -344,7 +294,7 @@ const pillars = [
     desc: 'Interest-free business grants, entrepreneurship support, digital innovation, and local economic development designed to strengthen community prosperity.',
     href: '/economic-innovation-grants',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/economic-innovation.jpg"
         alt="Economic Innovation & Grants"
         className="w-full h-full object-cover rounded-full"
@@ -358,7 +308,7 @@ const pillars = [
     desc: 'Connecting Orakzai professionals, families, entrepreneurs, and organizations across Pakistan, the Gulf, Europe, North America, and beyond.',
     href: '/global-diaspora-network',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/global-diaspora.jpg"
         alt="Global Diaspora Network"
         className="w-full h-full object-cover rounded-full"
@@ -372,7 +322,7 @@ const pillars = [
     desc: 'Supporting modern healthcare initiatives through mobile clinics, clean water projects, preventive care, and improved medical accessibility in underserved regions.',
     href: '/healthcare-infrastructure',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/healthcare-infrastructure.jpg"
         alt="Healthcare Infrastructure & Access"
         className="w-full h-full object-cover rounded-full"
@@ -386,7 +336,7 @@ const pillars = [
     desc: 'Launching dedicated vocational training centers, healthcare programs, and marketplace infrastructure to empower women and support local small-scale artisans.',
     href: '/women-empowerment-artisans',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/women-empowerment.jpg"
         alt="Women Empowerment & Skilled Artisans Support"
         className="w-full h-full object-cover rounded-full"
@@ -400,7 +350,7 @@ const pillars = [
     desc: 'Establishing local sports academies, youth mentorship programs, and constructive recreational facilities to engage the younger generation and promote healthy community development.',
     href: '/youth-sports-development',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/youth-sports.jpg"
         alt="Youth Development & Sports Infrastructure"
         className="w-full h-full object-cover rounded-full"
@@ -414,7 +364,7 @@ const pillars = [
     desc: 'Installing solar-powered water filtration plants and modern tube wells in remote areas to ensure access to safe, clean drinking water and hygienic sanitation systems.',
     href: '/clean-water-sanitation',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/clean-water-sanitation.jpg"
         alt="Clean Water & Sanitation"
         className="w-full h-full object-cover rounded-full"
@@ -682,222 +632,6 @@ function StrategicPillars() {
   );
 }
 
-/* ══════════════════════════════════════════════════
-   GLOBAL PRESENCE — decorative world map with pins
-   ══════════════════════════════════════════════════ */
-function WorldMapDots() {
-  const dots: { x: number; y: number }[] = [];
-  for (let y = 6; y < 96; y += 4.2) {
-    for (let x = 4; x < 98; x += 3.4) {
-      const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
-      const n = seed - Math.floor(seed);
-      if (n > 0.63) dots.push({ x, y });
-    }
-  }
-  return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden>
-      {dots.map((d, i) => (
-        <circle key={i} cx={d.x} cy={d.y} r="0.45" fill="rgba(212,175,55,0.28)" />
-      ))}
-    </svg>
-  );
-}
-
-function GlobalPresence() {
-  const [active, setActive] = useState<number | null>(null);
-  return (
-    <section aria-labelledby="global-presence-title" className="relative overflow-hidden py-20 md:py-28" style={{ background: 'linear-gradient(180deg, #00120a 0%, #011a10 100%)' }}>
-      <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}45, transparent)` }} />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 30%, rgba(6,78,59,0.14) 0%, transparent 70%)' }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-6 md:px-14">
-        <FadeIn direction="up" className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-          <p className="text-xs font-bold tracking-[0.4em] uppercase mb-3" style={{ color: GOLD }}>Global Presence</p>
-          <h2 id="global-presence-title" className="mb-5 text-4xl font-bold leading-tight text-white md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-            One Nation, Everywhere We Stand
-          </h2>
-          <div className="h-[1px] w-24 mx-auto mb-5" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} />
-          <p className="text-white/50 max-w-2xl mx-auto text-sm leading-relaxed">
-            An active Orakzai community across {globalNodes.length} countries and growing —
-            connecting the Orakzai nation from Pakistan and Afghanistan to the Gulf, Europe, North America, and beyond.
-            <span className="block text-[11px] text-white/25 mt-2 uppercase tracking-widest">Illustrative map — community locations to be confirmed with verified data</span>
-          </p>
-        </FadeIn>
-
-        <FadeIn direction="scale" delay={0.15}>
-          <div
-            className="group relative mx-auto overflow-hidden rounded-[1.75rem]"
-            style={{
-              aspectRatio: '16/7',
-              background: 'rgba(0,18,11,0.6)',
-              border: '1px solid rgba(212,175,55,0.16)',
-              boxShadow: '0 18px 60px rgba(0,0,0,0.34), 0 1px 0 rgba(212,175,55,0.08) inset',
-            }}
-          >
-            <WorldMapDots />
-            {globalNodes.map((node, i) => (
-              <div
-                key={node.city}
-                className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
-                style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                onMouseEnter={() => setActive(i)}
-                onMouseLeave={() => setActive(null)}
-              >
-                <span className="absolute inset-0 rounded-full animate-ping" style={{ background: 'rgba(212,175,55,0.4)', width: 10, height: 10 }} />
-                <span className="relative block rounded-full" style={{ width: 10, height: 10, background: GOLD, boxShadow: '0 0 10px rgba(212,175,55,0.8)' }} />
-                {active === i && (
-                  <div
-                    className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded-lg whitespace-nowrap text-xs z-20"
-                    style={{ background: 'rgba(1,20,12,0.97)', border: '1px solid rgba(212,175,55,0.3)', color: '#fff' }}
-                  >
-                    <span className="mr-1">{node.flag}</span>
-                    <span className="font-semibold">{node.city}</span>
-                    <span className="text-white/40"> — {node.tag}</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </FadeIn>
-
-        {/* Flag strip */}
-        <FadeIn direction="up" delay={0.25}>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 md:mt-10 md:gap-3">
-            {diasporaFlags.map((d) => (
-              <div
-                key={d.name}
-                className="flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
-                style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.16)', color: 'rgba(255,255,255,0.7)' }}
-              >
-                <span className="text-base">{d.flag}</span>
-                {d.name}
-              </div>
-            ))}
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════════
-   SOCIAL PROOF — partner / featured logos strip
-   ══════════════════════════════════════════════════ */
-function SocialProofStrip() {
-  return (
-    <section aria-labelledby="institutional-network-title" className="relative py-16 md:py-20" style={{ background: '#011a10' }}>
-      <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}30, transparent)` }} />
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-14">
-        <p id="institutional-network-title" className="mb-3 text-center text-[11px] font-bold uppercase tracking-[0.35em]" style={{ color: 'rgba(212,175,55,0.55)' }}>
-          Institutional network
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:gap-x-12">
-          {partnerLogos.map((name) => (
-            <span
-              key={name}
-              className="text-center text-sm font-semibold tracking-wide text-white/35 transition-colors hover:text-white/70 md:text-base"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {name}
-            </span>
-          ))}
-        </div>
-        <p className="text-center text-[10px] text-white/20 mt-6 uppercase tracking-widest">Partner list pending final confirmation</p>
-      </div>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════════
-   TESTIMONIALS — global voices continuous marquee
-   ══════════════════════════════════════════════════ */
-function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
-  return (
-    <div
-      className="flex w-[82vw] max-w-[380px] flex-shrink-0 flex-col gap-5 rounded-2xl p-6 md:w-[380px] md:p-8"
-      style={{
-        background: 'rgba(255,255,255,0.025)',
-        border: '1px solid rgba(212,175,55,0.16)',
-        backdropFilter: 'blur(14px)',
-      }}
-    >
-      <span className="text-4xl" style={{ color: GOLD, fontFamily: "'Playfair Display', serif" }}>&ldquo;</span>
-      <p className="text-white/70 text-sm leading-relaxed flex-1" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.02rem' }}>
-        {t.quote}
-      </p>
-      <div className="flex items-start gap-3 pt-3" style={{ borderTop: '1px solid rgba(212,175,55,0.1)' }}>
-        <span className="text-2xl mt-0.5">{t.flag}</span>
-        <div>
-          <p className="text-white text-sm font-semibold leading-tight">{t.name}</p>
-          <p className="text-[11px] mt-0.5 font-medium" style={{ color: GOLD, opacity: 0.9 }}>{(t as any).role}</p>
-          <p className="text-white/35 text-xs mt-0.5">{t.place}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Testimonials() {
-    return (
-    <section aria-labelledby="global-voices-title" className="relative overflow-hidden py-20 md:py-28" style={{ background: 'linear-gradient(180deg, #011a10 0%, #00120a 100%)' }}>
-      <div className="absolute inset-0 orakzai-pattern opacity-20 pointer-events-none" />
-
-      <FadeIn direction="up" className="text-center mb-14 relative z-10 px-6">
-        <p className="text-xs font-bold tracking-[0.4em] uppercase mb-3" style={{ color: GOLD }}>Global Voices</p>
-        <h2 id="global-voices-title" className="mb-5 text-4xl font-bold leading-tight text-white md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-          Trusted Across Every Continent
-        </h2>
-        <div className="h-[1px] w-24 mx-auto mb-5" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} />
-        <p className="text-white/45 text-sm max-w-xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
-          International humanitarians, legal advisors, healthcare partners, and diaspora leaders from seven countries — speaking on Orakzai.org's global mandate.
-        </p>
-      </FadeIn>
-
-      {/* Continuous right-to-left sliding marquee */}
-      <div className="relative" aria-label="International voices">
-        <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-12 md:w-24" style={{ background: 'linear-gradient(90deg, #011a10, transparent)' }} />
-        <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-12 md:w-24" style={{ background: 'linear-gradient(270deg, #011a10, transparent)' }} />
-        <motion.div className="orakzai-reviews-track flex w-max">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 gap-4 px-5 md:gap-6 md:px-6">
-              {testimonials.map((t, i) => (
-                <TestimonialCard key={`${copy}-${i}`} t={t} />
-              ))}
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Country flag strip */}
-      <FadeIn direction="up" delay={0.2} className="relative z-10 mt-14 px-6">
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {[
-            { flag: '🇨🇭', country: 'Switzerland' },
-            { flag: '🇬🇧', country: 'United Kingdom' },
-            { flag: '🇵🇰', country: 'Pakistan' },
-            { flag: '🇦🇪', country: 'UAE' },
-            { flag: '🇫🇷', country: 'France' },
-            { flag: '🇺🇸', country: 'USA' },
-            { flag: '🇶🇦', country: 'Qatar' },
-          ].map((d) => (
-            <div
-              key={d.country}
-              className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold"
-              style={{ background: 'rgba(212,175,55,0.07)', border: '1px solid rgba(212,175,55,0.20)', color: 'rgba(255,255,255,0.75)' }}
-            >
-              <span className="text-base">{d.flag}</span>
-              {d.country}
-            </div>
-          ))}
-        </div>
-      </FadeIn>
-    </section>
-  );
-}
-
 /* ── Gold decorative corner for leadership cards ── */
 function GoldCorner({ position }: { position: 'tl' | 'tr' | 'bl' | 'br' }) {
   const transforms: Record<string, string> = {
@@ -960,72 +694,19 @@ function FadeIn({
   );
 }
 
-/* ── Institutional metric card ── */
-function ImpactCard({
-  value,
-  label,
-  desc,
-  icon: Icon,
-  delay,
-}: {
-  value: string;
-  label: string;
-  desc: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-  delay: number;
-}) {
-  return (
-    <FadeIn direction="scale" delay={delay}>
-      <article
-        className="group h-full rounded-2xl p-5 sm:p-7 transition-transform duration-300 hover:-translate-y-1"
-        style={{
-          background: 'rgba(255,255,255,0.025)',
-          border: '1px solid rgba(212,175,55,0.18)',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.24), 0 1px 0 rgba(212,175,55,0.08) inset',
-        }}
-      >
-        <div className="flex items-start gap-4">
-          <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-            style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.22)' }}
-          >
-            <Icon className="h-5 w-5" style={{ color: GOLD }} aria-hidden="true" />
-          </div>
-        </div>
-        <div className="mt-6">
-          <p className="text-4xl font-black leading-none text-white sm:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-            {value}
-          </p>
-          <h3 className="mt-3 text-base font-bold leading-snug text-white sm:text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>
-            {label}
-          </h3>
-          <p className="mt-2 text-xs leading-relaxed text-white/45">{desc}</p>
-        </div>
-      </article>
-    </FadeIn>
-  );
-}
-
 /* ── Scrolling ticker with global partner flags ── */
 const tickerItems = [
-  '🇨🇭 GENEVA — HUMAN RIGHTS OBSERVER',
-  '✦ MUTAHID — BA-IKHTIYAR — TARAQI-YAFTA',
-  '🇬🇧 LONDON — MIGRATION POLICY',
-  '✦ UNITY — EMPOWERMENT — PROGRESS',
-  '🇦🇪 DUBAI — DIASPORA RELIEF',
-  '✦ DIGITAL EMBASSY OF ORAKZAI NATION',
-  '🇫🇷 PARIS — PRO-BONO LEGAL COUNSEL',
-  '✦ APNI MATTI — APNE LOG',
-  '🇺🇸 HOUSTON — SYSTEMS ARCHITECTURE',
-  '✦ BUILDING BRIDGES BETWEEN TRADITION AND MODERNITY',
-  '🇶🇦 DOHA — HEALTHCARE ACCESS',
-  '✦ ORAKZAI.ORG — GLOBAL HUMANITARIAN EMBASSY',
-  '🇵🇰 PESHAWAR — COMMUNITY INFRASTRUCTURE',
+  'EDUCATION & SCHOLARSHIPS',
+  'COMMUNITY DEVELOPMENT',
+  'HUMANITARIAN SUPPORT',
+  'DIASPORA CONNECTION',
+  'DIGNITY · OPPORTUNITY · PROGRESS',
 ];
 
 function Ticker() {
   return (
     <div
+      aria-hidden="true"
       className="overflow-hidden py-3 relative"
       style={{ background: `linear-gradient(90deg, #0a2e18, #012415, #0a2e18)`, borderTop: `1px solid rgba(212,175,55,0.2)`, borderBottom: `1px solid rgba(212,175,55,0.2)` }}
     >
@@ -1074,7 +755,7 @@ export default function Home() {
               transition={{ duration: 0.55, delay: 0.12 }}
               className="mb-6 sm:mb-8 text-[10px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.2em] text-[#e2c96f]"
             >
-              ORAKZAI.ORG <span aria-hidden="true" className="px-1.5 text-[#d4af37]">·</span> GLOBAL HUMANITARIAN INITIATIVE
+              ORAKZAI FOUNDATION <span aria-hidden="true" className="px-1.5 text-[#d4af37]">·</span> COMMUNITY & HUMANITARIAN SUPPORT
             </motion.p>
 
             <motion.h1
@@ -1096,7 +777,7 @@ export default function Home() {
               className="mb-8 sm:mb-9 max-w-[590px] text-[15px] sm:text-base leading-7 sm:leading-8 text-white/85"
               style={{ textShadow: '0 1px 14px rgba(0,0,0,0.55)' }}
             >
-              Building pathways to education, community development and humanitarian support, with a commitment to dignity, opportunity and lasting progress.
+              Orakzai Foundation connects the Orakzai community with pathways to education, community development and humanitarian support across Pakistan and the diaspora.
             </motion.p>
 
             <motion.div
@@ -1133,53 +814,8 @@ export default function Home() {
       ═══════════════════════════════════════════════ */}
       <StrategicPillars />
 
-      {/* ═══════════════════════════════
-          IMPACT COUNTERS
-      ═══════════════════════════════ */}
-      <section className="py-28 relative overflow-hidden" style={{ background: '#00120a' }}>
-        <div
-          className="absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 50%, rgba(6,78,59,0.10) 0%, transparent 70%)' }}
-        />
-        <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}50, transparent)` }} />
-        <div className="absolute bottom-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}35, transparent)` }} />
 
-        <div className="max-w-[1400px] mx-auto px-6 md:px-14 relative z-10">
-          <FadeIn direction="up" className="text-center mb-12 md:mb-14">
-            <p className="text-xs font-bold tracking-[0.4em] uppercase mb-3" style={{ color: GOLD }}>Measured Progress</p>
-            <h2
-              className="text-4xl md:text-5xl font-bold text-white mb-5"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              The Numbers That Matter
-            </h2>
-            <div className="h-[1px] w-24 mx-auto mb-5" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} />
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/50">
-              A concise view of documented organizational activity and measurable outcomes, presented from confirmed organizational records.
-            </p>
-          </FadeIn>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-8">
-            {counters.map((c, i) => (
-              <ImpactCard key={i} {...c} delay={i * 0.12} />
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ═══════════════════════════════
-          GLOBAL PRESENCE
-      ═══════════════════════════════ */}
-      <GlobalPresence />
-
-      {/* ═══════════════════════════════
-          SOCIAL PROOF
-      ═══════════════════════════════ */}
-      <SocialProofStrip />
-
-      {/* ═══════════════════════════════
-          TESTIMONIALS
-      ═══════════════════════════════ */}
-      <Testimonials />
 
       {/* ═══════════════════════════════
           MISSION STATEMENT STRIP
@@ -1248,13 +884,13 @@ export default function Home() {
                     <span className="block">Apni Matti,</span>
                     <span className="mt-1 block" style={{ color: '#e2c96f' }}>Apne Log</span>
                   </h2>
-                  <p className="mt-4 text-base text-white/40 sm:text-lg" style={{ fontFamily: "'Cormorant Garamond', serif" }}>— Orakzai.org</p>
+                  <p className="mt-4 text-base text-white/40 sm:text-lg" style={{ fontFamily: "'Cormorant Garamond', serif" }}>— Orakzai Foundation</p>
                 </div>
 
                 <div className="relative max-w-xl md:pt-3">
                   <div className="mb-6 h-px w-20" style={{ background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
                   <p className="max-w-lg text-base leading-relaxed text-white/62 sm:text-lg" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    Join thousands of Orakzai members who have pledged to build a stronger, educated, and prosperous community for every generation that follows.
+                    Join the Orakzai community in building a stronger, educated and prosperous future for every generation.
                   </p>
                   <div className="mt-7 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-5">
                     <Link
