@@ -151,21 +151,23 @@ export const SUPREME_LEADERS: TeamMember[] = [
     bio: "Malak Speen Gul Orakzai is a distinguished statesman, prominent regional leader, and the Co-Founder of Orakzai.org. Bringing a powerful legacy of public service, legislative oversight, and national governance as a Former Member of the National Assembly (MNA) for Hangu, his strategic leadership bridges high-level policy frameworks in Islamabad with impactful developmental deployment across the Orakzai and Hangu regions. Functioning as the Chairman of Corporate Social Responsibility (CSR), he orchestrates the organization's institutional welfare architectures, regional integration initiatives, and sustainable development portfolios. His decades of unmatched tribal diplomacy, state-level legislative acumen, and dedication to structural enablement form the foundational bedrock of the group's socio-economic strategy, driving long-term stability and progress across national and regional frontiers.",
     location: "Orakzai District & Hangu, Khyber Pakhtunkhwa, Pakistan",
   },
-];
-
-export const BOARD_MEMBERS: TeamMember[] = [
   {
     id: 3,
     name: "Maria Hussain",
-    title: "Education Head",
-    focus: "Digital Skill Lab & Women Empowerment",
-    intro: "Driving educational initiatives and digital literacy programs that empower women across the Orakzai region.",
+    title: "Chief Executive Officer (CEO)",
+    focus: "Executive Direction, Organizational Coordination & Strategic Development",
+    intro: "Leading the Foundation's executive direction, organizational coordination, and strategic development while advancing its community and humanitarian objectives.",
     photo: "/team/maria-hussain.jpg",
     linkedin: "#", twitter: "#",
-    bio: "Maria Hussain is a distinguished education policy specialist, digital transformation advocate, and social impact leader. She holds a Master's degree in Education Policy from Quaid-i-Azam University, Islamabad, and is a UN APCICT Certified Trainer. Operating actively between Islamabad and Khyber Pakhtunkhwa, she has dedicated over a decade to driving educational equity, digital literacy, and women's empowerment across underserved regions, with a profound focus on the Orakzai District.\n\nKey Achievements & Career Track Record\n\nEducational Infrastructure: As the Education Head at Suno F Orakzai, she spearheads grassroots academic initiatives. Under her leadership, the organization established five localized learning centers in Orakzai to bridge infrastructure gaps.\n\nScholarship Design: She conceptualized and executed a flagship scholarship program that has successfully funded and transformed the academic journeys of over 500 students in the district.\n\nAcademic Development: She directly oversees core educational operations, including modern curriculum development, teacher training workshops, and distance learning partnerships with national universities.\n\nDigital & Women Empowerment: Serving as the Director of Operations at Infotex and Program Coordinator for WiFi DX (Women ICT Frontier Initiative), she trains women in critical ICT and digital skills, enabling them to transition into the modern digital economy.\n\nVision and Philosophy for Orakzai\n\nMaria's core operational philosophy is simple yet transformative: \"An educated Orakzai is an empowered Orakzai.\"\n\nHer vision is to move past traditional schooling and equip the youth and women of Orakzai with practical digital literacy. By introducing computer training, online skill labs, and remote learning programs, she aims to break geographical barriers. Her ultimate goal is to connect the remote talent of Orakzai directly to mainstream national and international socioeconomic opportunities.",
+    isSupreme: true,
+    supremeTitle: "CEO",
+    bio: "Appointed Chief Executive Officer (CEO) of Orakzai Foundation on December 13, 2026, Maria Hussain leads the Foundation's executive direction, organizational coordination, and strategic development, with a focus on its community and humanitarian objectives.\n\nMaria Hussain is a distinguished education policy specialist, digital transformation advocate, and social impact leader. She holds a Master's degree in Education Policy from Quaid-i-Azam University, Islamabad, and is a UN APCICT Certified Trainer. Operating actively between Islamabad and Khyber Pakhtunkhwa, she has dedicated over a decade to driving educational equity, digital literacy, and women's empowerment across underserved regions, with a profound focus on the Orakzai District.\n\nKey Achievements & Career Track Record\n\nEducational Infrastructure: Through her education leadership work at Suno F Orakzai, she has led grassroots academic initiatives. Under her leadership, the organization established five localized learning centers in Orakzai to bridge infrastructure gaps.\n\nScholarship Design: She conceptualized and executed a flagship scholarship program that has successfully funded and transformed the academic journeys of over 500 students in the district.\n\nAcademic Development: She directly oversees core educational operations, including modern curriculum development, teacher training workshops, and distance learning partnerships with national universities.\n\nDigital & Women Empowerment: Serving as the Director of Operations at Infotex and Program Coordinator for WiFi DX (Women ICT Frontier Initiative), she trains women in critical ICT and digital skills, enabling them to transition into the modern digital economy.\n\nVision and Philosophy for Orakzai\n\nMaria's core operational philosophy is simple yet transformative: \"An educated Orakzai is an empowered Orakzai.\"\n\nHer vision is to move past traditional schooling and equip the youth and women of Orakzai with practical digital literacy. By introducing computer training, online skill labs, and remote learning programs, she aims to break geographical barriers. Her ultimate goal is to connect the remote talent of Orakzai directly to mainstream national and international socioeconomic opportunities.",
     location: "Islamabad Capital Territory, Islamabad, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
+];
+
+export const BOARD_MEMBERS: TeamMember[] = [
   {
     id: 4,
     name: "Dr. Asma Orakzai",
@@ -944,7 +946,7 @@ const CATEGORY_META: Record<Exclude<ScreenId, "home" | "qoum">, {
 }> = {
   executive: {
     title: "Executive Team",
-    subtitle: "The people who work with us day-to-day — leadership and staff running Orakzai.org's programs on the ground.",
+    subtitle: "Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain lead the executive team.",
     icon: Users,
     count: `${SUPREME_LEADERS.length + BOARD_MEMBERS.length} Members`,
   },
@@ -1155,7 +1157,7 @@ const PILLAR_ROUTES: Record<Exclude<ScreenId, "home" | "qoum">, string> = {
 const PILLAR_SEO: Record<Exclude<ScreenId, "home" | "qoum">, { title: string; description: string }> = {
   executive: {
     title: "Orakzai.org Leadership Team | Executive Leadership & Governance",
-    description: "Meet the Executive Team of Orakzai.org — Founder & Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai (Former MNA), and the staff running Orakzai.org's programs on the ground.",
+    description: "Meet Orakzai.org leadership: Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain.",
   },
   board: {
     title: "Board of Directors & Senior Advisory | Orakzai",
@@ -1279,6 +1281,17 @@ export default function Team({
         {
           "@context": "https://schema.org",
           "@type": "Person",
+          "name": "Maria Hussain",
+          "jobTitle": "Chief Executive Officer (CEO)",
+          "worksFor": { "@type": "Organization", "name": "Orakzai.org" },
+          "description": "Maria Hussain leads Orakzai.org's executive direction, organizational coordination, and strategic development.",
+          "url": "https://orakzai.org/team/mariahussain",
+          "image": "https://orakzai.org/team/maria-hussain.jpg",
+          "nationality": "Pakistani",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
           "name": "Dr. Asma Orakzai",
           "jobTitle": "Director of Health Services",
           "worksFor": { "@type": "Organization", "name": "Orakzai.org" },
@@ -1349,7 +1362,7 @@ export default function Team({
                   <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#A6B3A9]">Orakzai.org is structured around executive leadership, accountable governance, global representation, and departments that turn community priorities into service.</p>
                 </div>
                 <div className="mb-16 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  <CategoryCard id="executive" index={0} onClick={() => goCategory("executive")} title="Executive Leadership" subtitle="Founder and co-founder leadership shaping the institution’s vision, public mandate, and strategic direction." count={`${SUPREME_LEADERS.length} Founding Leaders`} />
+                  <CategoryCard id="executive" index={0} onClick={() => goCategory("executive")} title="Executive Leadership" subtitle="Founder, co-founder, and CEO leadership shaping the institution’s vision, public mandate, and strategic direction." count={`${SUPREME_LEADERS.length} Executive Leaders`} />
                   <CategoryCard id="board" index={1} onClick={() => goCategory("board")} title="Board of Directors & Advisors" subtitle="Senior counsel supporting governance, policy, legal, economic, tribal, and institutional decisions." count={`${BOARD_ADVISORS.length} Advisors`} />
                   <CategoryCard id="global" index={2} onClick={() => goCategory("global")} title="Global Leadership" subtitle="Professionals and representatives connecting Orakzai communities across countries and disciplines." count={`${GLOBAL_LEADERSHIP.length} Leaders`} />
                   <CategoryCard id="representatives" index={3} onClick={() => goCategory("representatives")} title="Institutional Representatives" subtitle="The qoum councils and regional representatives connecting households to the wider institution." count={`${QOUMS.length} Qoums`} />
