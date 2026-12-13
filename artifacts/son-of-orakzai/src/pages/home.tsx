@@ -546,10 +546,22 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
     <MainLayout>
-      {/* Institutional homepage hero */}
-      <section aria-labelledby="home-hero-title" className="overflow-hidden bg-[#001C13] text-[#F5F2E8]">
-        <div className="mx-auto grid min-h-[min(760px,calc(100svh-72px))] max-w-[1440px] grid-cols-1 lg:grid-cols-[1.02fr_0.98fr]">
-          <div className="flex flex-col justify-center px-6 pb-9 pt-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16 xl:px-20">
+      {/* Homepage hero with full-bleed community portrait */}
+      <section aria-labelledby="home-hero-title" className="relative isolate overflow-hidden bg-[#001C13] text-[#F5F2E8]">
+        <div aria-hidden="true" className="absolute inset-0">
+          <img
+            src="/pashtun-community-hero.webp"
+            alt=""
+            className="h-full w-full object-cover object-[70%_center] sm:object-[64%_center] lg:object-[66%_center]"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#001C13]/95 via-[#001C13]/70 to-[#001C13]/20 sm:from-[#001C13]/92 sm:via-[#001C13]/62 sm:to-[#001C13]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#001C13]/75 via-transparent to-[#001C13]/25" />
+        </div>
+        <div className="relative z-10 mx-auto flex min-h-[min(760px,calc(100svh-72px))] max-w-[1440px] items-center px-6 py-16 sm:px-10 sm:py-20 lg:px-14 lg:py-24 xl:px-20">
+          <div className="w-full max-w-[720px]">
             <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D4AF37] sm:text-xs sm:tracking-[0.24em]">
               <span aria-hidden="true" className="h-px w-8 bg-[#D4AF37]" />
               Orakzai Foundation
@@ -570,21 +582,10 @@ export default function Home() {
             </div>
             <p className="mt-6 text-[10px] uppercase tracking-[0.14em] text-[#F5F2E8]/65">A community-led vision for long-term development</p>
           </div>
-          <figure className="relative min-h-[270px] overflow-hidden border-t border-[#D4AF37]/20 lg:min-h-0 lg:border-l lg:border-t-0">
-            <img
-              src="/hero-community-editorial.jpg"
-              alt="Illustrative photograph of a small group learning together"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#001C13]/25 via-transparent to-[#001C13]/10 lg:from-[#001C13]/35 lg:via-transparent lg:to-transparent" />
-            <figcaption className="absolute bottom-4 right-4 bg-[#001C13]/80 px-3 py-2 text-[9px] uppercase tracking-[0.12em] text-[#F5F2E8]/85 sm:bottom-6 sm:right-6 sm:text-[10px]">
-              Illustrative photography · Pexels
-            </figcaption>
-          </figure>
         </div>
+        <p className="absolute bottom-3 right-4 z-10 max-w-[245px] bg-[#001C13]/65 px-2 py-1 text-right text-[8px] uppercase tracking-[0.1em] text-[#F5F2E8]/80 sm:bottom-5 sm:right-6 sm:text-[9px]">
+          AI-generated illustrative community portrait
+        </p>
       </section>
 
       <Ticker />
