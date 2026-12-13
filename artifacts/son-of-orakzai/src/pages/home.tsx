@@ -583,9 +583,6 @@ export default function Home() {
             <p className="mt-6 text-[10px] uppercase tracking-[0.14em] text-[#F5F2E8]/65">A community-led vision for long-term development</p>
           </div>
         </div>
-        <p className="absolute bottom-3 right-4 z-10 max-w-[245px] bg-[#001C13]/65 px-2 py-1 text-right text-[8px] uppercase tracking-[0.1em] text-[#F5F2E8]/80 sm:bottom-5 sm:right-6 sm:text-[9px]">
-          AI-generated illustrative community portrait
-        </p>
       </section>
 
       <Ticker />
