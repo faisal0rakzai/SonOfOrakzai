@@ -95,6 +95,7 @@ function DropdownPanel({ items }: { items: { href: string; label: string; icon: 
 
 export function Navbar() {
   const [location] = useLocation();
+  const isHome = location === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -117,40 +118,58 @@ export function Navbar() {
 
   return (
     <header
-      className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-500")}
+      className={cn("fixed top-0 left-0 right-0 z-50", isHome ? "transition-colors duration-300" : "transition-all duration-500")}
       style={{
-        background: isScrolled ? "rgba(1,18,10,0.88)" : "rgba(1,18,10,0.22)",
-        backdropFilter: "blur(22px) saturate(160%)",
-        WebkitBackdropFilter: "blur(22px) saturate(160%)",
-        borderBottom: isScrolled ? "1px solid rgba(212,175,55,0.20)" : "1px solid rgba(212,175,55,0.07)",
-        boxShadow: isScrolled ? "0 6px 40px rgba(0,0,0,0.35), 0 1px 0 rgba(212,175,55,0.08) inset" : "none",
-        padding: isScrolled ? "12px 0" : "14px 0",
+        background: isHome ? "#F5F2E8" : isScrolled ? "rgba(1,18,10,0.88)" : "rgba(1,18,10,0.22)",
+        backdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
+        WebkitBackdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
+        borderBottom: isHome ? "1px solid rgba(0,41,29,0.12)" : isScrolled ? "1px solid rgba(212,175,55,0.20)" : "1px solid rgba(212,175,55,0.07)",
+        boxShadow: isHome ? "none" : isScrolled ? "0 6px 40px rgba(0,0,0,0.35), 0 1px 0 rgba(212,175,55,0.08) inset" : "none",
+        padding: isHome ? "9px 0" : isScrolled ? "12px 0" : "14px 0",
       }}
     >
       {/* Subtle top gold pinstripe */}
-      <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent 0%, ${GOLD}55 30%, ${GOLD}88 50%, ${GOLD}55 70%, transparent 100%)` }} />
+      {!isHome && <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent 0%, ${GOLD}55 30%, ${GOLD}88 50%, ${GOLD}55 70%, transparent 100%)` }} />}
 
       <div className="max-w-[1400px] mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between gap-4">
 
           {/* ── LOGO ── */}
-          <Link href="/" className="flex items-center gap-3 flex-shrink-0">
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full animate-pulse" style={{ background: `radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%)`, transform: 'scale(1.4)' }} />
+          {isHome ? (
+            <Link href="/" className="flex min-w-0 items-center gap-2.5 flex-shrink-0">
               <img
-                src={logoPath}
-                alt="Orakzai Foundation Logo"
-                className="relative w-12 h-12 md:w-14 md:h-14 rounded-full object-contain"
-                style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 16px rgba(212,175,55,0.35), 0 0 4px rgba(212,175,55,0.6) inset` }}
+                src="/orakzai-foundation-mark.webp"
+                alt="Orakzai Foundation"
+                width="44"
+                height="44"
+                className="h-10 w-10 rounded-full object-contain sm:h-11 sm:w-11"
               />
-            </div>
-            <div className="hidden sm:block">
-              <span className="font-bold text-base md:text-lg tracking-[0.15em] text-white uppercase block" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Orakzai Foundation
-              </span>
-              <span className="text-[10px] tracking-[0.25em] uppercase block" style={{ color: GOLD, opacity: 0.7 }}>Digital Embassy</span>
-            </div>
-          </Link>
+              <div className="min-w-0">
+                <span className="block whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.075em] text-[#00291D] sm:text-sm md:text-base md:tracking-[0.12em]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Orakzai Foundation
+                </span>
+                <span className="hidden text-[9px] uppercase tracking-[0.2em] text-[#00291D]/60 sm:block">Digital Embassy</span>
+              </div>
+            </Link>
+          ) : (
+            <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+              <div className="relative">
+                <div className="absolute inset-0 rounded-full animate-pulse" style={{ background: `radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%)`, transform: 'scale(1.4)' }} />
+                <img
+                  src={logoPath}
+                  alt="Orakzai Foundation Logo"
+                  className="relative w-12 h-12 md:w-14 md:h-14 rounded-full object-contain"
+                  style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 16px rgba(212,175,55,0.35), 0 0 4px rgba(212,175,55,0.6) inset` }}
+                />
+              </div>
+              <div className="hidden sm:block">
+                <span className="font-bold text-base md:text-lg tracking-[0.15em] text-white uppercase block" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Orakzai Foundation
+                </span>
+                <span className="text-[10px] tracking-[0.25em] uppercase block" style={{ color: GOLD, opacity: 0.7 }}>Digital Embassy</span>
+              </div>
+            </Link>
+          )}
 
           {/* ── DESKTOP NAV ── */}
           <nav className="hidden xl:flex items-center gap-0.5">
@@ -171,9 +190,9 @@ export function Navbar() {
                       onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
                       className={cn(
                         "flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer whitespace-nowrap bg-transparent border-0",
-                        isActive ? "text-yellow-300" : "text-white/70 hover:text-white"
+                        isActive ? "text-yellow-300" : isHome ? "text-[#00291D]/75 hover:text-[#001C13]" : "text-white/70 hover:text-white"
                       )}
-                      style={isActive ? { color: GOLD } : {}}
+                      style={isActive ? { color: isHome ? "#765d13" : GOLD } : {}}
                     >
                       {item.label}
                       <ChevronDown
@@ -190,9 +209,9 @@ export function Navbar() {
                       <span
                         className={cn(
                           "flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer whitespace-nowrap",
-                          isActive ? "text-yellow-300" : "text-white/70 hover:text-white"
+                          isActive ? "text-yellow-300" : isHome ? "text-[#00291D]/75 hover:text-[#001C13]" : "text-white/70 hover:text-white"
                         )}
-                        style={isActive ? { color: GOLD } : {}}
+                        style={isActive ? { color: isHome ? "#765d13" : GOLD } : {}}
                       >
                         {item.label}
                       </span>
@@ -216,11 +235,11 @@ export function Navbar() {
               href="/join"
               className="font-bold px-7 h-9 rounded-full text-sm transition-all hover:-translate-y-0.5 hover:shadow-xl inline-flex items-center"
               style={{
-                background: `linear-gradient(135deg, #b8860b 0%, ${GOLD} 40%, #f5e07a 70%, ${GOLD} 100%)`,
-                backgroundSize: "200% auto",
+                background: isHome ? GOLD : `linear-gradient(135deg, #b8860b 0%, ${GOLD} 40%, #f5e07a 70%, ${GOLD} 100%)`,
+                backgroundSize: isHome ? "auto" : "200% auto",
                 color: "#011a10",
                 border: "none",
-                boxShadow: `0 4px 20px rgba(212,175,55,0.4)`,
+                boxShadow: isHome ? "none" : `0 4px 20px rgba(212,175,55,0.4)`,
                 fontFamily: "'Playfair Display', serif",
                 letterSpacing: "0.04em",
               }}
@@ -230,7 +249,7 @@ export function Navbar() {
             <Link
               href="/donate"
               className="font-semibold px-5 h-9 rounded-full text-sm text-white transition-all hover:-translate-y-0.5 inline-flex items-center"
-              style={{ borderColor: "rgba(212,175,55,0.35)", background: "rgba(212,175,55,0.05)", border: "1px solid rgba(212,175,55,0.35)" }}
+              style={{ color: isHome ? "#00291D" : "white", borderColor: isHome ? "rgba(0,41,29,0.3)" : "rgba(212,175,55,0.35)", background: isHome ? "rgba(0,41,29,0.04)" : "rgba(212,175,55,0.05)", border: isHome ? "1px solid rgba(0,41,29,0.3)" : "1px solid rgba(212,175,55,0.35)" }}
             >
               Donate
             </Link>
@@ -238,14 +257,14 @@ export function Navbar() {
 
           {/* ── MOBILE TOGGLE ── */}
           <button
-            className="xl:hidden min-h-11 min-w-11 inline-flex items-center justify-center text-white p-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218]"
-            style={{ background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.15)" }}
+            className={cn("xl:hidden min-h-11 min-w-11 inline-flex items-center justify-center p-2", isHome ? "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2" : "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218]")}
+            style={isHome ? { color: "#00291D", background: "transparent", border: "1px solid rgba(0,41,29,0.25)", borderRadius: "2px" } : { background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.15)" }}
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-menu"
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5" style={{ color: GOLD }} /> : <Menu className="w-5 h-5" style={{ color: GOLD }} />}
+            {isMobileMenuOpen ? <X className="w-5 h-5" style={{ color: isHome ? "#00291D" : GOLD }} /> : <Menu className="w-5 h-5" style={{ color: isHome ? "#00291D" : GOLD }} />}
           </button>
         </div>
       </div>

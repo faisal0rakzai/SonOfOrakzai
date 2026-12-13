@@ -1,7 +1,7 @@
 import { Link } from 'wouter';
 import { MainLayout } from '@/components/layout/main-layout';
 import { motion, useInView, MotionConfig } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { useRef } from 'react';
 
 const GOLD = '#D4AF37';
 /* ── SVG Icons ── */
@@ -57,173 +57,6 @@ function HandshakeIcon({ className, style }: { className?: string; style?: React
       <path d="M4 22l8-8 8 6 6-6 8 4-6 10-8-4-8 6-8-8z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
       <path d="M14 30l4 6M34 30l-4 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
-  );
-}
-
-/* ── Floating ambient orb ── */
-function AmbientOrb({ x, y, size, color, delay }: { x: string; y: string; size: number; color: string; delay: number }) {
-  return (
-    <motion.div
-      className="absolute rounded-full pointer-events-none"
-      style={{ left: x, top: y, width: size, height: size, background: color, filter: 'blur(60px)' }}
-      animate={{ scale: [1, 1.18, 1], opacity: [0.45, 0.75, 0.45] }}
-      transition={{ duration: 6 + delay, repeat: Infinity, ease: 'easeInOut', delay }}
-    />
-  );
-}
-
-
-/* ── Hero background with cinematic video loop ── */
-function HeroBg() {
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduceMotion(media.matches);
-    update();
-    media.addEventListener?.('change', update);
-    return () => media.removeEventListener?.('change', update);
-  }, []);
-
-  return (
-    <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(140deg, #02180e 0%, #011409 45%, #02180e 75%, #010d06 100%)' }}>
-      {/* Fallback base gradient (shown while video loads) */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(140deg, #000c06 0%, #001009 45%, #00140c 75%, #000a05 100%)' }} />
-
-      {/* Cinematic background video loop */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        src="/hero-bg.mp4"
-        poster="/hero-poster.jpg"
-        preload="metadata"
-        autoPlay={!reduceMotion}
-        loop
-        muted
-        playsInline
-        style={{ opacity: 0.88 }}
-        aria-hidden="true"
-      />
-
-      {/* Dark overlay — black tint for base contrast */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'rgba(0,0,0,0.28)' }} />
-
-      {/* Dark emerald gradient overlay — top-to-bottom for text readability */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'linear-gradient(to bottom, rgba(2,24,14,0.80) 0%, transparent 45%, rgba(2,24,14,1) 100%)',
-        }}
-      />
-
-      {/* Left depth glow — static */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 68% 62% at 8% 45%, rgba(4,58,38,0.42) 0%, transparent 62%)' }} />
-      {/* Fine gold lattice — left area only */}
-      <div className="absolute inset-0 pointer-events-none" style={{
-        backgroundImage: [
-          'linear-gradient(rgba(212,175,55,0.038) 1px, transparent 1px)',
-          'linear-gradient(90deg, rgba(212,175,55,0.038) 1px, transparent 1px)',
-        ].join(', '),
-        backgroundSize: '72px 72px',
-        maskImage: 'radial-gradient(ellipse 52% 60% at 16% 50%, black 0%, transparent 70%)',
-        WebkitMaskImage: 'radial-gradient(ellipse 52% 60% at 16% 50%, black 0%, transparent 70%)',
-      }} />
-      {/* Text legibility — left-to-right fade */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(105deg, rgba(0,7,3,0.92) 0%, rgba(0,11,6,0.72) 36%, rgba(0,18,11,0.30) 64%, transparent 100%)' }} />
-      {/* Bottom vignette */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,6,3,0.98) 0%, rgba(0,10,6,0.55) 16%, transparent 38%)' }} />
-    </div>
-  );
-}
-
-/* ── Globe emblem — single slow rotation, no blinking ── */
-function GlobeEmblem() {
-  return (
-    <motion.div
-      className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block pointer-events-none select-none"
-      style={{ width: 520, height: 520, right: '-36px' }}
-      initial={{ opacity: 0, x: 60 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 2.2, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <motion.svg
-        viewBox="0 0 520 520"
-        fill="none"
-        className="w-full h-full"
-        aria-hidden
-        style={{ transformOrigin: '260px 260px' }}
-        animate={{ rotate: 360 }}
-        transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
-      >
-        <defs>
-          <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%"   stopColor="#053d2e" stopOpacity="0.48" />
-            <stop offset="58%"  stopColor="#021f18" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#011208" stopOpacity="0"    />
-          </radialGradient>
-          <radialGradient id="gSheen" cx="32%" cy="28%" r="50%">
-            <stop offset="0%"   stopColor="#D4AF37" stopOpacity="0.09" />
-            <stop offset="100%" stopColor="#D4AF37" stopOpacity="0"    />
-          </radialGradient>
-          <radialGradient id="gEdge" cx="50%" cy="50%" r="50%">
-            <stop offset="82%"  stopColor="transparent"  stopOpacity="0"    />
-            <stop offset="100%" stopColor="#D4AF37"       stopOpacity="0.10" />
-          </radialGradient>
-        </defs>
-
-        {/* Atmospheric fill */}
-        <circle cx="260" cy="260" r="240" fill="url(#gGlow)"  />
-        <circle cx="260" cy="260" r="240" fill="url(#gSheen)" />
-        <circle cx="260" cy="260" r="240" fill="url(#gEdge)"  />
-
-        {/* Outer rim */}
-        <circle cx="260" cy="260" r="238" stroke="rgba(212,175,55,0.30)" strokeWidth="1.2" />
-        <circle cx="260" cy="260" r="220" stroke="rgba(212,175,55,0.05)" strokeWidth="0.5" />
-
-        {/* Latitude ellipses */}
-        <ellipse cx="260" cy="260" rx="238" ry="32"  stroke="rgba(212,175,55,0.13)" strokeWidth="0.65" fill="none" />
-        <ellipse cx="260" cy="260" rx="238" ry="82"  stroke="rgba(212,175,55,0.09)" strokeWidth="0.55" fill="none" />
-        <ellipse cx="260" cy="260" rx="238" ry="136" stroke="rgba(212,175,55,0.13)" strokeWidth="0.65" fill="none" />
-        <ellipse cx="260" cy="260" rx="238" ry="186" stroke="rgba(212,175,55,0.09)" strokeWidth="0.55" fill="none" />
-        <ellipse cx="260" cy="260" rx="238" ry="224" stroke="rgba(212,175,55,0.11)" strokeWidth="0.60" fill="none" />
-
-        {/* Longitude meridians */}
-        <ellipse cx="260" cy="260" rx="16"  ry="238" stroke="rgba(212,175,55,0.11)" strokeWidth="0.65" fill="none" />
-        <ellipse cx="260" cy="260" rx="70"  ry="238" stroke="rgba(212,175,55,0.08)" strokeWidth="0.55" fill="none" />
-        <ellipse cx="260" cy="260" rx="128" ry="238" stroke="rgba(212,175,55,0.13)" strokeWidth="0.65" fill="none" />
-        <ellipse cx="260" cy="260" rx="182" ry="238" stroke="rgba(212,175,55,0.08)" strokeWidth="0.55" fill="none" />
-        <ellipse cx="260" cy="260" rx="222" ry="238" stroke="rgba(212,175,55,0.11)" strokeWidth="0.60" fill="none" />
-
-        {/* Diagonal accent meridians */}
-        <ellipse cx="260" cy="260" rx="108" ry="238" stroke="rgba(212,175,55,0.06)" strokeWidth="0.45" fill="none" transform="rotate(45 260 260)"  />
-        <ellipse cx="260" cy="260" rx="155" ry="238" stroke="rgba(212,175,55,0.05)" strokeWidth="0.40" fill="none" transform="rotate(90 260 260)"  />
-        <ellipse cx="260" cy="260" rx="108" ry="238" stroke="rgba(212,175,55,0.05)" strokeWidth="0.40" fill="none" transform="rotate(135 260 260)" />
-
-        {/* Bright primary meridian — gold */}
-        <ellipse cx="260" cy="260" rx="0" ry="238" stroke="rgba(212,175,55,0.55)" strokeWidth="1.6" fill="none" />
-
-        {/* Static network nodes */}
-        {([
-          [175,165],[295,138],[345,208],[198,282],
-          [315,302],[375,258],[148,322],[322,180],[242,345],[282,195],
-        ] as [number,number][]).map(([cx,cy],i) => (
-          <circle key={i} cx={cx} cy={cy} r="3.2" fill="#D4AF37" opacity="0.55" />
-        ))}
-
-        {/* Static connection lines */}
-        {([
-          [175,165,295,138],[295,138,345,208],[345,208,315,302],
-          [375,258,345,208],[322,180,295,138],[282,195,295,138],[242,345,315,302],
-        ] as [number,number,number,number][]).map(([x1,y1,x2,y2],i) => (
-          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(212,175,55,0.22)" strokeWidth="0.85" />
-        ))}
-
-        {/* Centre crosshair */}
-        <line x1="246" y1="260" x2="274" y2="260" stroke="#D4AF37" strokeWidth="1.0" opacity="0.32" />
-        <line x1="260" y1="246" x2="260" y2="274" stroke="#D4AF37" strokeWidth="1.0" opacity="0.32" />
-        <circle cx="260" cy="260" r="5.5" stroke="#D4AF37" strokeWidth="1.2" fill="none" opacity="0.38" />
-        <circle cx="260" cy="260" r="2.2" fill="#D4AF37" opacity="0.48" />
-      </motion.svg>
-    </motion.div>
   );
 }
 
@@ -694,119 +527,66 @@ function FadeIn({
   );
 }
 
-/* ── Scrolling ticker with global partner flags ── */
-const tickerItems = [
-  'EDUCATION & SCHOLARSHIPS',
-  'COMMUNITY DEVELOPMENT',
-  'HUMANITARIAN SUPPORT',
-  'DIASPORA CONNECTION',
-  'DIGNITY · OPPORTUNITY · PROGRESS',
-];
-
 function Ticker() {
+  const areas = ['Education', 'Humanitarian Support', 'Community Development', 'Global Connection'];
   return (
-    <div
-      aria-hidden="true"
-      className="overflow-hidden py-3 relative"
-      style={{ background: `linear-gradient(90deg, #0a2e18, #012415, #0a2e18)`, borderTop: `1px solid rgba(212,175,55,0.2)`, borderBottom: `1px solid rgba(212,175,55,0.2)` }}
-    >
-      <div className="absolute left-0 top-0 bottom-0 w-16 z-10" style={{ background: 'linear-gradient(90deg, #012415, transparent)' }} />
-      <div className="absolute right-0 top-0 bottom-0 w-16 z-10" style={{ background: 'linear-gradient(270deg, #012415, transparent)' }} />
-      <motion.div className="orakzai-marquee-track flex w-max">
-        {[0, 1].map((copy) => (
-          <div key={copy} className="flex shrink-0 gap-10 pr-10 md:gap-16 md:pr-16">
-            {tickerItems.map((item, i) => (
-              <span
-                key={`${copy}-${i}`}
-                className="flex-shrink-0 text-xs font-bold uppercase tracking-[0.25em]"
-                style={{ color: GOLD, opacity: 0.8 }}
-              >
-                {item}
-              </span>
-            ))}
+    <section aria-label="Our areas of focus" className="border-y border-[#d4af37]/25 bg-[#f5f2e8] text-[#00291d]">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-y-3 px-5 py-5 text-center sm:grid-cols-4 sm:gap-4 sm:px-8 sm:py-6">
+        {areas.map((item, index) => (
+          <div key={item} className="flex items-center justify-center gap-3">
+            {index > 0 && <span aria-hidden="true" className="hidden h-5 w-px bg-[#00291d]/20 sm:block" />}
+            <span className="text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em]">{item}</span>
           </div>
         ))}
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 }
-
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
     <MainLayout>
-      {/* ═══════════════════════════════
-          HERO SECTION
-      ═══════════════════════════════ */}
-      <section className="relative min-h-[100svh] flex items-center overflow-hidden">
-        <HeroBg />
-
-        {/* Decorative globe emblem — right side, desktop only */}
-        <div className="absolute inset-0 z-[5] pointer-events-none">
-          <GlobeEmblem />
-        </div>
-
-        {/* Hero content */}
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-20 pt-28 sm:pt-32 lg:pt-36 pb-28 sm:pb-32">
-          <div className="max-w-[760px]">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.12 }}
-              className="mb-6 sm:mb-8 text-[10px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.2em] text-[#e2c96f]"
-            >
-              ORAKZAI FOUNDATION <span aria-hidden="true" className="px-1.5 text-[#d4af37]">·</span> COMMUNITY & HUMANITARIAN SUPPORT
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="mb-6 sm:mb-7 font-normal leading-[1.08] tracking-[-0.035em] text-[#fffdf5]"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(1.85rem, 8.5vw, 4.75rem)', textShadow: '0 2px 28px rgba(0,0,0,0.48)' }}
-            >
-              <span className="block">United in Purpose.</span>
-              <span className="block text-[#d9bd59]">Empowered for</span>
-              <span className="block">a Better Future.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.32 }}
-              className="mb-8 sm:mb-9 max-w-[590px] text-[15px] sm:text-base leading-7 sm:leading-8 text-white/85"
-              style={{ textShadow: '0 1px 14px rgba(0,0,0,0.55)' }}
-            >
-              Orakzai Foundation connects the Orakzai community with pathways to education, community development and humanitarian support across Pakistan and the diaspora.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.42 }}
-              className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4"
-            >
-              <Link
-                href="/mission-vision"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#d4af37] px-7 py-3 text-sm font-semibold text-[#082218] transition-colors hover:bg-[#e3c45b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218] active:bg-[#c39c27] sm:w-auto sm:min-w-[190px]"
-              >
+      {/* Institutional homepage hero */}
+      <section aria-labelledby="home-hero-title" className="overflow-hidden bg-[#001C13] text-[#F5F2E8]">
+        <div className="mx-auto grid min-h-[min(760px,calc(100svh-72px))] max-w-[1440px] grid-cols-1 lg:grid-cols-[1.02fr_0.98fr]">
+          <div className="flex flex-col justify-center px-6 pb-9 pt-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16 xl:px-20">
+            <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D4AF37] sm:text-xs sm:tracking-[0.24em]">
+              <span aria-hidden="true" className="h-px w-8 bg-[#D4AF37]" />
+              Orakzai Foundation
+            </p>
+            <h1 id="home-hero-title" className="max-w-[720px] text-[clamp(2.55rem,6vw,5.25rem)] font-normal leading-[1.04] tracking-[-0.045em] text-[#F5F2E8]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+              Building a Stronger Future, Together.
+            </h1>
+            <p className="mt-6 max-w-[560px] text-[15px] leading-7 text-[#F5F2E8]/75 sm:mt-7 sm:text-lg sm:leading-8">
+              Connecting communities through education, humanitarian assistance, opportunity and collective progress.
+            </p>
+            <div className="mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:gap-4">
+              <Link href="/mission-vision" className="inline-flex min-h-[50px] w-full items-center justify-center bg-[#D4AF37] px-7 py-3 text-sm font-semibold text-[#001C13] transition-colors hover:bg-[#e2c55e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F2E8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001C13] sm:w-auto">
                 Explore Our Mission
               </Link>
-              <Link
-                href="/join"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/55 bg-[#061b13]/35 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-[#e3c45b] hover:bg-[#d4af37]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218] active:bg-[#d4af37]/20 sm:w-auto sm:min-w-[160px]"
-              >
+              <Link href="/join" className="inline-flex min-h-[50px] w-full items-center justify-center border border-[#F5F2E8]/55 px-7 py-3 text-sm font-semibold text-[#F5F2E8] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001C13] sm:w-auto">
                 Get Involved
               </Link>
-            </motion.div>
+            </div>
+            <p className="mt-6 text-[10px] uppercase tracking-[0.14em] text-[#F5F2E8]/65">A community-led vision for long-term development</p>
           </div>
+          <figure className="relative min-h-[270px] overflow-hidden border-t border-[#D4AF37]/20 lg:min-h-0 lg:border-l lg:border-t-0">
+            <img
+              src="/hero-community-editorial.jpg"
+              alt="Illustrative photograph of a small group learning together"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#001C13]/25 via-transparent to-[#001C13]/10 lg:from-[#001C13]/35 lg:via-transparent lg:to-transparent" />
+            <figcaption className="absolute bottom-4 right-4 bg-[#001C13]/80 px-3 py-2 text-[9px] uppercase tracking-[0.12em] text-[#F5F2E8]/85 sm:bottom-6 sm:right-6 sm:text-[10px]">
+              Illustrative photography · Pexels
+            </figcaption>
+          </figure>
         </div>
-
-        {/* Bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 z-10" style={{ background: 'linear-gradient(to top, #011a10, transparent)' }} />
       </section>
 
-      {/* ═══════════════ TICKER ═══════════════ */}
       <Ticker />
 
       {/* ═══════════════════════════════════════════════
