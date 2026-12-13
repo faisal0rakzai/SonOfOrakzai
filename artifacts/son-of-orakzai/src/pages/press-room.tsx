@@ -1,10 +1,19 @@
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion } from "framer-motion";
 import { BookOpen, Download, ExternalLink, FileText, Image, Mail } from "lucide-react";
+import { Link } from "wouter";
 
 const GOLD = "#D4AF37";
 
-const pressReleases = [
+type PressRelease = { date: string; title: string; type: "Press Release" | "Statement"; href?: string };
+
+const pressReleases: PressRelease[] = [
+  {
+    date: "Dec. 13, 2026",
+    title: "Orakzai Foundation appoints Maria Hussain CEO",
+    type: "Press Release",
+    href: "/press-room/maria-hussain-appointed-ceo",
+  },
   {
     date: "July 2026",
     title: "Orakzai.org Achieves ISO Certification for NGO Governance",
@@ -72,27 +81,36 @@ export default function PressRoom() {
                 <FileText className="w-5 h-5" style={{ color: GOLD }} /> Press Releases
               </h2>
               <div className="space-y-3">
-                {pressReleases.map((item, i) => (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.09 }}
-                    className="p-4 rounded-xl flex items-start justify-between gap-3 cursor-pointer group transition-all hover:border-[rgba(212,175,55,0.3)]"
-                    style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.13)" }}
-                  >
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style={{ background: "rgba(212,175,55,0.12)", color: GOLD }}>
-                          {item.type}
-                        </span>
-                        <span className="text-white/30 text-xs">{item.date}</span>
+                {pressReleases.map((item, i) => {
+                  const card = (
+                    <motion.div
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.09 }}
+                      className="p-4 rounded-xl flex items-start justify-between gap-3 cursor-pointer group transition-all hover:border-[rgba(212,175,55,0.3)]"
+                      style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.13)" }}
+                    >
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style={{ background: "rgba(212,175,55,0.12)", color: GOLD }}>
+                            {item.type}
+                          </span>
+                          <span className="text-white/30 text-xs">{item.date}</span>
+                        </div>
+                        <p className="text-white/80 text-sm font-medium group-hover:text-white transition-colors leading-snug">{item.title}</p>
                       </div>
-                      <p className="text-white/80 text-sm font-medium group-hover:text-white transition-colors leading-snug">{item.title}</p>
-                    </div>
-                    <ExternalLink className="w-4 h-4 flex-shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: GOLD }} />
-                  </motion.div>
-                ))}
+                      <ExternalLink className="w-4 h-4 flex-shrink-0 mt-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" style={{ color: GOLD }} />
+                    </motion.div>
+                  );
+
+                  return item.href ? (
+                    <Link key={item.title} href={item.href} aria-label={`Read ${item.title}`} className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400">
+                      {card}
+                    </Link>
+                  ) : (
+                    <div key={item.title}>{card}</div>
+                  );
+                })}
               </div>
             </div>
 

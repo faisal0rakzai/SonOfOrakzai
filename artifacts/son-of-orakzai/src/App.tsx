@@ -32,6 +32,7 @@ import CleanWaterSanitation from "@/pages/clean-water-sanitation";
 import SocialWelfareRelief from "@/pages/social-welfare-relief";
 import LatestNews from "@/pages/latest-news";
 import PressRoom from "@/pages/press-room";
+import PressReleaseMariaHussainCEO from "@/pages/press-release-maria-hussain-ceo";
 import Events from "@/pages/events";
 import Announcements from "@/pages/announcements";
 import ImpactReports from "@/pages/impact-reports";
@@ -80,6 +81,7 @@ function Router() {
       <Route path="/donate" component={Donate} />
       <Route path="/blog" component={Blog} />
       <Route path="/latest-news" component={LatestNews} />
+      <Route path="/press-room/maria-hussain-appointed-ceo" component={PressReleaseMariaHussainCEO} />
       <Route path="/press-room" component={PressRoom} />
       <Route path="/events" component={Events} />
       <Route path="/announcements" component={Announcements} />
