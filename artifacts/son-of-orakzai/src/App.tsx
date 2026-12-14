@@ -40,6 +40,7 @@ import FieldOperations from "@/pages/field-operations";
 import CommunityStories from "@/pages/community-stories";
 import FinancialTransparency from "@/pages/financial-transparency";
 import Verify from "@/pages/verify";
+import EmergencyMedicalTreatment from "@/pages/emergency-medical-treatment";
 
 const queryClient = new QueryClient();
 
@@ -79,6 +80,7 @@ function Router() {
       <Route path="/community-stories" component={CommunityStories} />
       <Route path="/financial-transparency" component={FinancialTransparency} />
       <Route path="/donate" component={Donate} />
+      <Route path="/emergency-medical-treatment" component={EmergencyMedicalTreatment} />
       <Route path="/blog" component={Blog} />
       <Route path="/latest-news" component={LatestNews} />
       <Route path="/press-room/maria-hussain-appointed-ceo" component={PressReleaseMariaHussainCEO} />
