@@ -108,6 +108,24 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Keep navigation overlays from remaining open after route changes or back navigation.
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setOpenDropdown(null);
+    setMobileOpenDropdown(null);
+  }, [location]);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsMobileMenuOpen(false);
+      setOpenDropdown(null);
+      setMobileOpenDropdown(null);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
   const handleMouseEnter = (label: string) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setOpenDropdown(label);
@@ -280,7 +298,7 @@ export function Navbar() {
             className="xl:hidden overflow-hidden"
             style={{ background: "rgba(0,12,7,0.99)", backdropFilter: "blur(24px)", borderTop: "1px solid rgba(212,175,55,0.15)" }}
           >
-            <div className="flex flex-col p-4 gap-1 max-h-[80vh] overflow-y-auto">
+            <div className="flex flex-col p-4 gap-1 max-h-[calc(100svh-64px)] overflow-y-auto overscroll-contain">
               {topNavItems.map((item) => {
                 const hasDropdown = item.dropdown && dropdownMenus[item.dropdown];
                 const isOpen = mobileOpenDropdown === item.label;
