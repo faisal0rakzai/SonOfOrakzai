@@ -5,6 +5,10 @@
   "installCommand": "echo skip",
   "rewrites": [
     {
+      "source": "/emergency-medical-treatment",
+      "destination": "/emergency-medical-treatment/index.html"
+    },
+    {
       "source": "/((?!robots\\.txt$|sitemap\\.xml$|manus-routes\\.json$|favicon\\.svg$|favicon\\.ico$|favicon-48\\.png$|apple-touch-icon\\.png$|og-image\\.png$|hero-poster\\.jpg$).*)",
       "destination": "/index.html"
     }

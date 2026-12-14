@@ -64,8 +64,8 @@ export default function EmergencyMedicalTreatment() {
   const progress = useMemo(() => Math.min(100, Math.round((VERIFIED_RAISED / TARGET) * 100)), []);
 
   useEffect(() => {
-    document.title = "Urgent Medical Treatment Appeal | Orakzai Foundation";
-    const description = "A transparent emergency medical assistance campaign organized by Orakzai Foundation for two young girls from financially vulnerable families.";
+    document.title = "Help Two Injured Girls Receive Urgent Medical Treatment | Orakzai Foundation";
+    const description = "Support an emergency medical treatment appeal for two young girls. PKR 42,000 of the PKR 450,000+ target has been verified. View the campaign details and ways to help.";
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -93,14 +93,15 @@ export default function EmergencyMedicalTreatment() {
     canonical.setAttribute("href", canonicalUrl);
     setMeta("property", "og:type", "website");
     setMeta("property", "og:url", canonicalUrl);
-    setMeta("property", "og:title", "Two Young Lives. One Chance to Help. | Orakzai Foundation");
+    setMeta("property", "og:title", "Help Two Injured Girls Receive Urgent Medical Treatment | Orakzai Foundation");
     setMeta("property", "og:description", description);
-    setMeta("property", "og:image", "https://www.orakzai.org/og-image.png");
+    setMeta("property", "og:image", "https://www.orakzai.org/campaign/IMG-20261201-WA0124.jpg");
+    setMeta("property", "og:image:alt", "Organizer-provided campaign photograph for urgent medical treatment support");
     setMeta("property", "og:site_name", "Orakzai Foundation");
     setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", "Two Young Lives. One Chance to Help.");
+    setMeta("name", "twitter:title", "Help Two Injured Girls Receive Urgent Medical Treatment");
     setMeta("name", "twitter:description", description);
-    setMeta("name", "twitter:image", "https://www.orakzai.org/og-image.png");
+    setMeta("name", "twitter:image", "https://www.orakzai.org/campaign/IMG-20261201-WA0124.jpg");
     let structuredData = document.head.querySelector('script[data-campaign-seo="true"]');
     if (!structuredData) {
       structuredData = document.createElement("script");
