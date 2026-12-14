@@ -49,6 +49,7 @@ const topNavItems = [
   { href: "/services", label: "Services", dropdown: "Services" },
   { href: "/blog", label: "News & Updates", dropdown: "News & Updates" },
   { href: "/contact", label: "Contact", dropdown: null },
+  { href: "/emergency-medical-treatment", label: "Emergency Appeal", dropdown: null },
 ];
 
 function DropdownPanel({ items }: { items: { href: string; label: string; icon: NavIcon; desc: string }[] }) {
