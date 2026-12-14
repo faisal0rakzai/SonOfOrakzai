@@ -19,7 +19,7 @@ import {
 import { MainLayout } from "@/components/layout/main-layout";
 
 const TARGET = 450000;
-const VERIFIED_RAISED = 0;
+const VERIFIED_RAISED = 42000;
 const WHATSAPP_URL = "https://wa.me/923360854603?text=Hello%20Orakzai%20Foundation%2C%20I%20would%20like%20to%20share%20campaign%20documents%20for%20review.";
 const CAMPAIGN_IMAGES = [
   "IMG-20261201-WA0124.jpg",
