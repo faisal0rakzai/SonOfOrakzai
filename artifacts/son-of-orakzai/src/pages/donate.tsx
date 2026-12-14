@@ -458,7 +458,7 @@ function encodeERC20Transfer(to: string, amount: bigint): string {
 type WalletStatus = "idle" | "connecting" | "connected" | "error";
 
 const WALLET_OPTIONS = [
-  { id: "metamask", name: "MetaMask", icon: "🦊", deeplink: "https://metamask.app.link/dapp/sonoforakzai.vercel.app/donate" },
+  { id: "metamask", name: "MetaMask", icon: "🦊", deeplink: "https://metamask.app.link/dapp/www.orakzai.org/donate" },
   { id: "trust", name: "Trust Wallet", icon: "🛡️", deeplink: "https://link.trustwallet.com/open_url?coin_id=60&url=https://www.orakzai.org/donate" },
   { id: "coinbase", name: "Coinbase Wallet", icon: "🔵", deeplink: "https://go.cb-w.com/dapp?cb_url=https://www.orakzai.org/donate" },
   { id: "injected", name: "Browser Wallet", icon: "🌐", deeplink: null },

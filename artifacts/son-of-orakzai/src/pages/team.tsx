@@ -133,7 +133,7 @@ export const SUPREME_LEADERS: TeamMember[] = [
       { title: "Sehat-e-Orakzai Mobile Clinics", status: "Active", description: "Four mobile health units conducting monthly camps across 28 remote villages." },
       { title: "Global Scholarship Fund 2026", status: "Open", description: "Full university scholarships for 50 Orakzai students — applications now open for the 2026–27 academic year." },
       { title: "UNITAR Community Leadership Program", status: "Completed", description: "Representing the Orakzai community at the United Nations Institute for Training and Research in Geneva." },
-      { title: "Orakzai Digital Embassy Launch", status: "Ongoing", description: "Building sonoforakzai.vercel.app into a comprehensive digital homeland for the entire Orakzai nation." },
+      { title: "Orakzai Digital Embassy Launch", status: "Ongoing", description: "Building www.orakzai.org into a comprehensive digital homeland for the entire Orakzai nation." },
     ],
   },
   {
