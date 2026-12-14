@@ -16,7 +16,7 @@ const pressReleases: PressRelease[] = [
   },
   {
     date: "July 2026",
-    title: "Orakzai.org Achieves ISO Certification for NGO Governance",
+    title: "Orakzai Foundation Achieves ISO Certification for NGO Governance",
     type: "Press Release",
   },
   {

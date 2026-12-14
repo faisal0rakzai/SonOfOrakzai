@@ -228,7 +228,7 @@ function Hero() {
             }}
           >
             Every individual — regardless of origin, status, or circumstance — is entitled to legal protection,
-            structural voice, and dignified representation. Orakzai.org operates as a sovereign legal advocacy
+            structural voice, and dignified representation. Orakzai Foundation operates as a sovereign legal advocacy
             embassy: connecting vulnerable communities with pro-bono counsel, championing systemic reform before
             international forums, and deploying emergency protection frameworks when lives are threatened.
           </p>
@@ -292,7 +292,7 @@ const PILLARS = [
     subtitle: "Systemic Reform Before Global Forums",
     accent: "#5eead4",
     description:
-      "Presenting community grievances, land disputes, and human rights violations directly before international bodies — the UN Human Rights Council, regional parliaments, and state institutions. Orakzai.org translates lived suffering into formal policy language that produces enforceable legislative outcomes.",
+      "Presenting community grievances, land disputes, and human rights violations directly before international bodies — the UN Human Rights Council, regional parliaments, and state institutions. Orakzai Foundation translates lived suffering into formal policy language that produces enforceable legislative outcomes.",
     services: [
       "UN Human Rights Council submissions & oral statements",
       "Parliamentary lobbying in 12+ countries",
@@ -983,7 +983,7 @@ function ReportingPortal() {
                           className="text-[10px] font-bold uppercase tracking-[0.3em]"
                           style={{ color: GOLD }}
                         >
-                          Orakzai.org Legal
+                          Orakzai Foundation Legal
                         </p>
                         <p className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>
                           Rights &amp; Representation
@@ -1274,7 +1274,7 @@ function CtaBanner() {
             }}
           >
             Whether you are facing injustice yourself, or advocating on behalf of your community —
-            Orakzai.org stands with you. Begin your case today.
+            Orakzai Foundation stands with you. Begin your case today.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">

@@ -8,7 +8,7 @@ const articles = [
   {
     category: "Community",
     date: "July 15, 2026",
-    title: "Orakzai.org Launches Largest Scholarship Drive in Organisation History",
+    title: "Orakzai Foundation Launches Largest Scholarship Drive in Organisation History",
     excerpt:
       "Over 120 students from across Orakzai District will benefit from the 2026 scholarship programme, covering university tuition, accommodation, and stipends.",
   },
@@ -36,7 +36,7 @@ const articles = [
   {
     category: "Policy",
     date: "May 30, 2026",
-    title: "Orakzai.org Delegation Meets Federal Minister for Overseas Pakistanis",
+    title: "Orakzai Foundation Delegation Meets Federal Minister for Overseas Pakistanis",
     excerpt:
       "A formal delegation presented policy recommendations on migrant protection, diaspora remittance access, and skills training at a meeting in Islamabad.",
   },

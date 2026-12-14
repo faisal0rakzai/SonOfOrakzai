@@ -41,11 +41,11 @@ export default function TeamProfile() {
 
   useEffect(() => {
     if (!member) {
-      document.title = "Profile Not Found | Orakzai.org";
+      document.title = "Profile Not Found | Orakzai Foundation";
       return;
     }
 
-    document.title = `${member.name} — ${member.title} | Orakzai.org`;
+    document.title = `${member.name} — ${member.title} | Orakzai Foundation`;
 
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -60,14 +60,14 @@ export default function TeamProfile() {
 
     const desc = member.bio.slice(0, 200).replace(/\n/g, " ") + "…";
     setMeta("description", desc);
-    setMeta("keywords", `${member.name}, Orakzai, ${member.title}, orakzai.org, Orakzai team`);
-    setMeta("og:title", `${member.name} — ${member.title} | Orakzai.org`, true);
+    setMeta("keywords", `${member.name}, Orakzai, ${member.title}, www.orakzai.org, Orakzai team`);
+    setMeta("og:title", `${member.name} — ${member.title} | Orakzai Foundation`, true);
     setMeta("og:description", desc, true);
-    setMeta("og:image", `https://sonoforakzai.vercel.app${member.photo}`, true);
-    setMeta("og:url", `https://sonoforakzai.vercel.app${pillarBase}/${slug}`, true);
-    setMeta("twitter:title", `${member.name} | Orakzai.org`);
+    setMeta("og:image", `https://www.orakzai.org${member.photo}`, true);
+    setMeta("og:url", `https://www.orakzai.org${pillarBase}/${slug}`, true);
+    setMeta("twitter:title", `${member.name} | Orakzai Foundation`);
     setMeta("twitter:description", desc);
-    setMeta("twitter:image", `https://sonoforakzai.vercel.app${member.photo}`);
+    setMeta("twitter:image", `https://www.orakzai.org${member.photo}`);
 
     // JSON-LD Person
     const existing = document.getElementById("profile-jsonld");
@@ -81,16 +81,16 @@ export default function TeamProfile() {
       "name": member.name,
       "jobTitle": member.title,
       "description": member.bio.replace(/\n/g, " "),
-      "image": `https://sonoforakzai.vercel.app${member.photo}`,
-      "url": `https://sonoforakzai.vercel.app${pillarBase}/${slug}`,
-      "worksFor": { "@type": "Organization", "name": "Orakzai.org", "url": "https://sonoforakzai.vercel.app" },
+      "image": `https://www.orakzai.org${member.photo}`,
+      "url": `https://www.orakzai.org${pillarBase}/${slug}`,
+      "worksFor": { "@type": "Organization", "name": "Orakzai Foundation", "url": "https://www.orakzai.org" },
       ...(member.linkedin && member.linkedin !== "#" ? { "sameAs": [member.linkedin] } : {}),
       ...(member.location ? { "address": { "@type": "PostalAddress", "addressLocality": member.location } } : {}),
     });
     document.head.appendChild(script);
 
     return () => {
-      document.title = "Orakzai.org — Digital Embassy";
+      document.title = "Orakzai Foundation — Digital Embassy";
       document.getElementById("profile-jsonld")?.remove();
     };
   }, [member, slug, pillarBase]);

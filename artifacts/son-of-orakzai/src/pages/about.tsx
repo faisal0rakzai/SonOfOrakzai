@@ -17,10 +17,10 @@ const stats = [
 ];
 
 const heritageStories = [
-  { image: "/hero/heritage-frontier-jirga.jpeg", label: "Living governance", title: "The Jirga tradition", caption: "An existing Orakzai.org heritage visual representing dialogue, diplomacy, and collective memory." },
-  { image: "/hero/heritage-tribal-elders.jpg", label: "Ancestral memory", title: "A people carried forward", caption: "Existing heritage imagery from the Orakzai.org visual archive — presented as cultural context, not fabricated archival evidence." },
+  { image: "/hero/heritage-frontier-jirga.jpeg", label: "Living governance", title: "The Jirga tradition", caption: "An existing Orakzai Foundation heritage visual representing dialogue, diplomacy, and collective memory." },
+  { image: "/hero/heritage-tribal-elders.jpg", label: "Ancestral memory", title: "A people carried forward", caption: "Existing heritage imagery from the Orakzai Foundation visual archive — presented as cultural context, not fabricated archival evidence." },
   { image: "/hero/heritage-dost-mohammad-khan.jpg", label: "Historical legacy", title: "Honour, memory, responsibility", caption: "A preserved visual study of Orakzai heritage and the responsibility of each generation." },
-  { image: "/global-diaspora.jpg", label: "The living diaspora", title: "Home across borders", caption: "A contemporary Orakzai.org community image reflecting connection beyond the homeland." },
+  { image: "/global-diaspora.jpg", label: "The living diaspora", title: "Home across borders", caption: "A contemporary Orakzai Foundation community image reflecting connection beyond the homeland." },
 ];
 
 const storyTimeline = [
@@ -29,7 +29,7 @@ const storyTimeline = [
   { chapter: "03", title: "Tribal History", era: "Classical governance and culture", image: "/hero/heritage-frontier-jirga.jpeg", text: "Sub-tribal autonomy and collective solidarity were held together through the Jirga — a system of dialogue, mediation, and shared responsibility." },
   { chapter: "04", title: "Cultural Traditions", era: "Jirga, poetry, hospitality", image: "/hero/heritage-tribal-elders.jpg", text: "Melmastia, nanawatai, badal, oral poetry, and the landay tradition carried values and wisdom from one generation to the next." },
   { chapter: "05", title: "Historical Transitions", era: "1893 · 1897–1898 · 1947", image: "/hero/heritage-frontier-jirga.jpeg", text: "Imperial confrontation, the Tirah Expedition, the Durand Line, and the formation of Pakistan shaped the modern political context without erasing internal identity." },
-  { chapter: "06", title: "Modern Orakzai", era: "2004–2014 · 2020–Present", image: "/hero-community.jpg", text: "Conflict, displacement, return, and the birth of Orakzai.org form the modern chapter: rebuilding social infrastructure for a community separated by crisis." },
+  { chapter: "06", title: "Modern Orakzai", era: "2004–2014 · 2020–Present", image: "/hero-community.jpg", text: "Conflict, displacement, return, and the birth of Orakzai Foundation form the modern chapter: rebuilding social infrastructure for a community separated by crisis." },
   { chapter: "07", title: "Global Diaspora", era: "Post-1947 to the present", image: "/global-diaspora.jpg", text: "From Pakistan’s cities to the Gulf, Europe, North America, and beyond, Orakzai identity continues through family, service, language, and shared memory." },
   { chapter: "08", title: "The Future Generation", era: "The covenant", image: "/hero-youth.jpg", text: "The future is a promise that every Orakzai child can know the history behind them, the community around them, and the opportunities ahead." },
 ];
@@ -101,21 +101,21 @@ const chapters = [
       "Beginning in 2008 and intensifying through 2009–2010, Pakistani military operations against Taliban positions in the Orakzai Agency triggered one of the largest internal displacement crises in Pakistani history. Hundreds of thousands of Orakzai civilians — estimates range from 400,000 to over 700,000 — were forced to abandon their homes, their livestock, their orchards, and their ancestral graves. They fled to displacement camps on the plains of Kohat and Hangu, living in canvas tents through winter temperatures that fell below freezing.",
       "The internally displaced Orakzai faced a triple crisis: the physical trauma of displacement, the bureaucratic indifference of a state stretched beyond its institutional capacity, and the social disintegration that comes when community structures built over centuries are suddenly compressed into temporary shelter. Jirga authority weakened. Family units fragmented. Young men — cut off from education, employment, and purpose — became vulnerable to the very forces their families had fled.",
       "The return process, beginning in 2011 and continuing through subsequent years, was painful and incomplete. Many families returned to find their homes destroyed, their fields mined or overgrown, their water infrastructure shattered. Government rehabilitation efforts were delayed, underfunded, and frequently misdirected. A generation of Orakzai children grew up in displacement or in traumatized return — their formative years marked not by the stories of ancient valor their grandparents had known, but by the sounds of helicopters and the bureaucratic language of relief agencies.",
-      "It is out of this crucible — out of the ashes of displacement and the determination to rebuild — that the need for Orakzai.org became not an aspiration but an urgency.",
+      "It is out of this crucible — out of the ashes of displacement and the determination to rebuild — that the need for Orakzai Foundation became not an aspiration but an urgency.",
     ],
   },
   {
     number: "VI",
     era: "2020–Present — The Digital Answer",
-    title: "Birth of Orakzai.org — Building the Digital Homeland",
+    title: "Birth of Orakzai Foundation — Building the Digital Homeland",
     accent: "#34d399",
     pullQuote: "If the mountains could no longer hold us together, we would build something that could.",
     body: [
-      "Orakzai.org was not conceived in a boardroom. It was born from a question asked by people who had watched their community scatter and suffer: what would it take to build something that could hold the Orakzai together across distance, across borders, across the wounds of displacement?",
+      "Orakzai Foundation was not conceived in a boardroom. It was born from a question asked by people who had watched their community scatter and suffer: what would it take to build something that could hold the Orakzai together across distance, across borders, across the wounds of displacement?",
       "The answer was digital infrastructure — not as a tech product, but as a social institution. A platform that could serve as a homeland when the homeland itself had been disrupted. A place where a displaced family in a Kohat camp and a professional in Toronto and a student in London could all find the same thread connecting them to each other and to something larger than themselves.",
       "The founding team brought together Orakzai voices from across the diaspora — engineers, educators, community organizers, humanitarian workers, and tribal elders who understood that survival in the twenty-first century required tools that previous generations had never needed. The result was a platform designed not merely to connect but to serve: scholarships for students who had lost educational years to displacement; welfare support for families who had lost everything; legal advocacy for rights that had been systematically denied; economic grants for entrepreneurs rebuilding from zero.",
-      "Orakzai.org registered its first 2,000 members within months of launch. They came from Pakistan's tribal districts and from Gulf labor camps and from European cities and from North American universities. They came because the need was real and the platform offered something rare in the institutional landscape available to displaced Pashtun communities: genuine representation by people who shared the experience they were seeking to address.",
-      "The organization operates on a principle that distinguishes it from traditional NGOs: the community is not the beneficiary — it is the governing authority. Every program, every allocation of resources, every strategic decision flows through consultation with community members whose lives are directly affected. The Jirga tradition, adapted for the digital age, remains the moral foundation of how Orakzai.org makes its decisions.",
+      "Orakzai Foundation registered its first 2,000 members within months of launch. They came from Pakistan's tribal districts and from Gulf labor camps and from European cities and from North American universities. They came because the need was real and the platform offered something rare in the institutional landscape available to displaced Pashtun communities: genuine representation by people who shared the experience they were seeking to address.",
+      "The organization operates on a principle that distinguishes it from traditional NGOs: the community is not the beneficiary — it is the governing authority. Every program, every allocation of resources, every strategic decision flows through consultation with community members whose lives are directly affected. The Jirga tradition, adapted for the digital age, remains the moral foundation of how Orakzai Foundation makes its decisions.",
     ],
   },
   {
@@ -129,7 +129,7 @@ const chapters = [
       "The Orakzai who survived colonial conquest did so because they refused to accept the categories their conquerors imposed on them. The Orakzai who survived displacement did so because they carried their social structures with them — in their memories, in their relationships, in the stories they told their children in the dark of displacement camps. The Orakzai who built a global diaspora did so not by abandoning who they were but by insisting on it in every new context they entered.",
       "The covenant we make with the future is simple in its statement and profound in its demand: every Orakzai child born today, wherever in the world they enter life, deserves to know who they are. They deserve access to the history that precedes them, the community that surrounds them, and the opportunities that their ancestors fought to make possible. They deserve a digital homeland that reflects the depth and dignity of the physical one — that preserves the language, the poetry, the Jirga wisdom, the Pashtunwali ethics in forms that the twenty-first century can hold.",
       "They also deserve something the generations before them often lacked: institutional power. Not borrowed power, not the charity of stronger states, but the self-generated authority of a community that has organized itself, funded itself, represented itself, and refused to wait for someone else to solve its problems.",
-      "Orakzai.org exists to honor that covenant. Every scholarship issued, every welfare grant disbursed, every legal brief filed, every displaced family supported — these are not charitable acts. They are payments on a debt we owe to the three thousand years of courage that brought us to this moment, and to the future generations who will judge us by what we built when we had the chance.",
+      "Orakzai Foundation exists to honor that covenant. Every scholarship issued, every welfare grant disbursed, every legal brief filed, every displaced family supported — these are not charitable acts. They are payments on a debt we owe to the three thousand years of courage that brought us to this moment, and to the future generations who will judge us by what we built when we had the chance.",
       "One Nation. One Covenant. One Future — Written Together.",
     ],
   },
@@ -140,8 +140,8 @@ export default function About() {
     const previousTitle = document.title;
     const previousValues = new Map<string, string | null>();
     const description = "Explore the living story of the Orakzai people — from the sacred valleys of Tirah through ancestral memory, Jirga tradition, displacement, global diaspora, and the future generation.";
-    const title = "Our Story — Three Thousand Years of Orakzai | Orakzai.org";
-    const canonical = "https://orakzai.org/about";
+    const title = "Our Story — Three Thousand Years of Orakzai | Orakzai Foundation";
+    const canonical = "https://www.orakzai.org/about";
     const setMeta = (name: string, content: string, property = false) => {
       const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let element = document.querySelector(selector) as HTMLMetaElement | null;
@@ -166,16 +166,16 @@ export default function About() {
     };
     document.title = title;
     setMeta("description", description);
-    setMeta("keywords", "Orakzai history, Orakzai heritage, Tirah Valley, Orakzai culture, Jirga tradition, Pashtun heritage, Orakzai diaspora, Orakzai.org");
+    setMeta("keywords", "Orakzai history, Orakzai heritage, Tirah Valley, Orakzai culture, Jirga tradition, Pashtun heritage, Orakzai diaspora, Orakzai Foundation");
     setMeta("og:type", "article", true);
     setMeta("og:url", canonical, true);
     setMeta("og:title", title, true);
     setMeta("og:description", description, true);
-    setMeta("og:image", "https://orakzai.org/hero/heritage-frontier-jirga.jpeg", true);
+    setMeta("og:image", "https://www.orakzai.org/hero/heritage-frontier-jirga.jpeg", true);
     setMeta("twitter:url", canonical);
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
-    setMeta("twitter:image", "https://orakzai.org/hero/heritage-frontier-jirga.jpeg");
+    setMeta("twitter:image", "https://www.orakzai.org/hero/heritage-frontier-jirga.jpeg");
     setCanonical();
 
     const existingSchema = document.getElementById("story-page-jsonld");
@@ -188,10 +188,10 @@ export default function About() {
       headline: "Three Thousand Years of Orakzai",
       description,
       url: canonical,
-      image: ["https://orakzai.org/hero/heritage-frontier-jirga.jpeg", "https://orakzai.org/hero/heritage-tribal-elders.jpg"],
-      author: { "@type": "Organization", name: "Orakzai.org", url: "https://orakzai.org" },
-      publisher: { "@type": "Organization", name: "Orakzai.org", logo: { "@type": "ImageObject", url: "https://orakzai.org/orakzai-org-logo.png" } },
-      isPartOf: { "@type": "WebSite", name: "Orakzai.org", url: "https://orakzai.org" },
+      image: ["https://www.orakzai.org/hero/heritage-frontier-jirga.jpeg", "https://www.orakzai.org/hero/heritage-tribal-elders.jpg"],
+      author: { "@type": "Organization", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
+      publisher: { "@type": "Organization", name: "Orakzai Foundation", logo: { "@type": "ImageObject", url: "https://www.orakzai.org/orakzai-org-logo.png" } },
+      isPartOf: { "@type": "WebSite", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
       about: ["Orakzai history", "Tirah Valley heritage", "Orakzai culture", "Global Orakzai diaspora"]
     });
     if (existingSchema) existingSchema.replaceWith(schema); else document.head.appendChild(schema);

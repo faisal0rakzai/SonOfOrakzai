@@ -150,7 +150,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.3 }}
           className="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-10"
           style={{ color: "rgba(255,255,255,0.6)" }}>
-          Orakzai.org's Healthcare Infrastructure & Access programme builds resilient medical
+          Orakzai Foundation's Healthcare Infrastructure & Access programme builds resilient medical
           networks, subsidizes critical treatments for those who cannot afford them, and deploys
           accessible clinical infrastructure directly into underserved communities — because health
           is not a privilege; it is an institutional obligation.
@@ -383,7 +383,7 @@ function HealthMetrics() {
                 Medical-Grade Privacy · Case Confidentiality · Ethical Patient Protocols
               </p>
               <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
-                Every patient case submitted to Orakzai.org's Healthcare Programme is handled under strict
+                Every patient case submitted to Orakzai Foundation's Healthcare Programme is handled under strict
                 medical confidentiality protocols. Patient data is never disclosed to third parties, never
                 monetised, and is permanently destroyed upon case closure — because trust is the first
                 medicine we prescribe.
@@ -811,7 +811,7 @@ function CtaBand() {
             <p className="text-sm leading-relaxed max-w-xl mx-auto mb-8"
               style={{ color: "rgba(255,255,255,0.55)" }}>
               Whether you need a virtual consultation, financial support for a critical procedure, or
-              access to a clinic in a remote area — Orakzai.org's Healthcare Infrastructure programme
+              access to a clinic in a remote area — Orakzai Foundation's Healthcare Infrastructure programme
               stands between every community member and the care they need.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

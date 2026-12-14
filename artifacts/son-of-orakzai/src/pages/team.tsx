@@ -148,7 +148,7 @@ export const SUPREME_LEADERS: TeamMember[] = [
     isSupreme: true,
     supremeTitle: "Co-Founder",
     mission: "To establish structural pathways for regional empowerment—anchoring national governance frameworks and corporate social responsibility to build sustainable, high-impact socio-economic foundations.",
-    bio: "Malak Speen Gul Orakzai is a distinguished statesman, prominent regional leader, and the Co-Founder of Orakzai.org. Bringing a powerful legacy of public service, legislative oversight, and national governance as a Former Member of the National Assembly (MNA) for Hangu, his strategic leadership bridges high-level policy frameworks in Islamabad with impactful developmental deployment across the Orakzai and Hangu regions. Functioning as the Chairman of Corporate Social Responsibility (CSR), he orchestrates the organization's institutional welfare architectures, regional integration initiatives, and sustainable development portfolios. His decades of unmatched tribal diplomacy, state-level legislative acumen, and dedication to structural enablement form the foundational bedrock of the group's socio-economic strategy, driving long-term stability and progress across national and regional frontiers.",
+    bio: "Malak Speen Gul Orakzai is a distinguished statesman, prominent regional leader, and the Co-Founder of Orakzai Foundation. Bringing a powerful legacy of public service, legislative oversight, and national governance as a Former Member of the National Assembly (MNA) for Hangu, his strategic leadership bridges high-level policy frameworks in Islamabad with impactful developmental deployment across the Orakzai and Hangu regions. Functioning as the Chairman of Corporate Social Responsibility (CSR), he orchestrates the organization's institutional welfare architectures, regional integration initiatives, and sustainable development portfolios. His decades of unmatched tribal diplomacy, state-level legislative acumen, and dedication to structural enablement form the foundational bedrock of the group's socio-economic strategy, driving long-term stability and progress across national and regional frontiers.",
     location: "Orakzai District & Hangu, Khyber Pakhtunkhwa, Pakistan",
   },
   {
@@ -190,7 +190,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
     photo: "/team/kashif-orakzai.png",
     linkedin: "#", twitter: "#",
     mission: "To serve and secure the community framework—leveraging professional enforcement background to maintain absolute safety and structured support for all regional initiatives.",
-    bio: "Kashif Orakzai is an indispensable Core Team Member and the Security Liaison lead for Orakzai.org. Serving actively within the law enforcement and police services, his professional background brings strong discipline, structural coordination, and reliable public safety management to the organization's on-ground activities. Based across Hangu and the Orakzai District, Kashif works directly within the core team to ensure all local community initiatives, public events, and field programs are executed safely, smoothly, and in full compliance with local security guidelines. His practical experience in regional law enforcement, combined with his dedicated volunteer oversight, provides a trusted foundation of stability and safety for every team member and project across the district.",
+    bio: "Kashif Orakzai is an indispensable Core Team Member and the Security Liaison lead for Orakzai Foundation. Serving actively within the law enforcement and police services, his professional background brings strong discipline, structural coordination, and reliable public safety management to the organization's on-ground activities. Based across Hangu and the Orakzai District, Kashif works directly within the core team to ensure all local community initiatives, public events, and field programs are executed safely, smoothly, and in full compliance with local security guidelines. His practical experience in regional law enforcement, combined with his dedicated volunteer oversight, provides a trusted foundation of stability and safety for every team member and project across the district.",
     location: "Hangu & Orakzai District, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -203,7 +203,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
     photo: "/team/ghazi-mansoor.png",
     linkedin: "#", twitter: "#",
     mission: "To mobilize digital networks and drive healthcare accessibility—uniting public communication strategies with clinical coordination to empower regional communities.",
-    bio: "Ghazi Mansoor Orakzai is a dynamic core leader serving as the Community Engagement & Medical Outreach Lead at Orakzai.org. Seamlessly bridging clinical care parameters with active digital public relations, his dual background in the medical field and social media advocacy brings strong visibility and execution power to the team. Based out of Kohat, Ghazi spearheads the organization's regional healthcare initiatives and dynamic public communication channels. He works directly on the ground to coordinate medical aid setups, health awareness, and youth development programs while managing the community's digital footprint. His unique ability to rally public support through digital spaces, combined with his medical field coordination experience, makes him a key driver in keeping regional public programs transparent, deeply trusted, and highly impactful.",
+    bio: "Ghazi Mansoor Orakzai is a dynamic core leader serving as the Community Engagement & Medical Outreach Lead at Orakzai Foundation. Seamlessly bridging clinical care parameters with active digital public relations, his dual background in the medical field and social media advocacy brings strong visibility and execution power to the team. Based out of Kohat, Ghazi spearheads the organization's regional healthcare initiatives and dynamic public communication channels. He works directly on the ground to coordinate medical aid setups, health awareness, and youth development programs while managing the community's digital footprint. His unique ability to rally public support through digital spaces, combined with his medical field coordination experience, makes him a key driver in keeping regional public programs transparent, deeply trusted, and highly impactful.",
     location: "Kohat, KPK, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -216,7 +216,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
     photo: "/team/zubair-orakzai.jpg",
     linkedin: "#", twitter: "#",
     mission: "To engineer high-performance tech frameworks and command institutional media architectures—uniting digital communications with blockchain strategy to secure ecosystem transparency and global reach.",
-    bio: "M. Zubair Orakzai is a core visionary leader, technology engineer, and the IT & Blockchain Strategist at Orakzai.org. Functioning dynamically within the ecosystem, he also serves as the Media Head for Orakzai Bond, strategically commanding the intersection of cryptographic infrastructure rollout and high-end digital media communication. Based out of Murree, Zubair spearheads the integration of next-generation digital frameworks, ecosystem transparency models, and tech-driven public solutions for regional and digital operations. Backed by structured expertise in network configurations and blockchain application deployments, he manages the group's digital skill-building initiatives, core tech infrastructure pipelines, and authoritative brand messaging frameworks. His critical combination of technical systems deployment and media coordination ensures the group's decentralized platforms and community footprints maintain world-class execution and strategic visibility across both global and regional networks.",
+    bio: "M. Zubair Orakzai is a core visionary leader, technology engineer, and the IT & Blockchain Strategist at Orakzai Foundation. Functioning dynamically within the ecosystem, he also serves as the Media Head for Orakzai Bond, strategically commanding the intersection of cryptographic infrastructure rollout and high-end digital media communication. Based out of Murree, Zubair spearheads the integration of next-generation digital frameworks, ecosystem transparency models, and tech-driven public solutions for regional and digital operations. Backed by structured expertise in network configurations and blockchain application deployments, he manages the group's digital skill-building initiatives, core tech infrastructure pipelines, and authoritative brand messaging frameworks. His critical combination of technical systems deployment and media coordination ensures the group's decentralized platforms and community footprints maintain world-class execution and strategic visibility across both global and regional networks.",
     location: "Murree, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -229,7 +229,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
     photo: "/team/haqnawaz-orakzai.png",
     linkedin: "#", twitter: "#",
     mission: "To engineer proactive relief models and secure community resilience—optimizing end-to-end welfare distribution and institutional safety nets across vulnerable sectors.",
-    bio: "Haqnawaz Orakzai is an indispensable core leader and the Welfare & Relief Coordinator at Orakzai.org. Commandingly leading the group's humanitarian operations, emergency response protocols, and corporate social responsibility (CSR) initiatives, his administrative strategy focuses on structuring scalable aid deployment. Operative throughout the Orakzai District, Haqnawaz manages the organization's comprehensive relief programs, orchestrating rapid-response networks during critical environmental and structural crises. From coordinating essential supply logistics to executing long-term socio-economic safety programs—including structured family grants, widow support, and childcare welfare infrastructure—his operational foresight guarantees absolute delivery precision. His deep command of field conditions and community metrics provides a highly trusted foundation for regional public safety, setting an institutional standard for impactful on-ground development.",
+    bio: "Haqnawaz Orakzai is an indispensable core leader and the Welfare & Relief Coordinator at Orakzai Foundation. Commandingly leading the group's humanitarian operations, emergency response protocols, and corporate social responsibility (CSR) initiatives, his administrative strategy focuses on structuring scalable aid deployment. Operative throughout the Orakzai District, Haqnawaz manages the organization's comprehensive relief programs, orchestrating rapid-response networks during critical environmental and structural crises. From coordinating essential supply logistics to executing long-term socio-economic safety programs—including structured family grants, widow support, and childcare welfare infrastructure—his operational foresight guarantees absolute delivery precision. His deep command of field conditions and community metrics provides a highly trusted foundation for regional public safety, setting an institutional standard for impactful on-ground development.",
     location: "Orakzai District, KPK, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -242,7 +242,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
     photo: "/team/abdul-razzaq.jpg",
     linkedin: "#", twitter: "#",
     mission: "To engineer macro-level development roadmaps and secure high-impact global alliances—aligning institutional data frameworks with structured community development metrics.",
-    bio: "Abdul Razzaq Orakzai is the visionary framework architect and the Strategic Planning Officer at Orakzai.org. Equipped with an MBA and extensive expertise in large-scale public sector development pipelines, his leadership structures the group's institutional expansion strategy and multi-year execution plans. Based out of Kohat, Pakistan, Abdul Razzaq manages high-level national and international NGO relations, authoring technical proposals that secure critical global partnerships. He anchors organizational accountability by tracking key performance indicators (KPIs) and translating complex community requirements into funded, scalable, and measurable field programs. His highly analytical approach and corporate policy expertise ensure the entire organization maintains strategic alignment, maximizing project funding and operational efficiency across the region.",
+    bio: "Abdul Razzaq Orakzai is the visionary framework architect and the Strategic Planning Officer at Orakzai Foundation. Equipped with an MBA and extensive expertise in large-scale public sector development pipelines, his leadership structures the group's institutional expansion strategy and multi-year execution plans. Based out of Kohat, Pakistan, Abdul Razzaq manages high-level national and international NGO relations, authoring technical proposals that secure critical global partnerships. He anchors organizational accountability by tracking key performance indicators (KPIs) and translating complex community requirements into funded, scalable, and measurable field programs. His highly analytical approach and corporate policy expertise ensure the entire organization maintains strategic alignment, maximizing project funding and operational efficiency across the region.",
     location: "Kohat, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -255,7 +255,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
     photo: "/team/sher-wali.png",
     linkedin: "#", twitter: "#",
     mission: "To preserve regional heritage and inspire youth empowerment—uniting sports administration with literary excellence to cultivate creative and athletic leadership.",
-    bio: "Sher Wali Orakzai is a distinguished cultural leader, celebrated regional poet, and the Talent, Sports & Cultural Director at Orakzai.org. Seamlessly blending his deep passion for literary arts and poetry with professional youth development frameworks, his leadership champions the creative and athletic potential of the region. Based out of Kohat, Sher Wali orchestrates the organization's comprehensive talent hunt operations, sports academies, and cultural heritage preservation programs. As a prominent poet and former athlete, he spearheads initiatives that provide mentorship and platforms for young sportspersons, artists, and writers alike. His strategic focus on nurturing discipline through sports and instilling cultural pride through literature forms a foundational pillar for youth empowerment, turning grassroots potential into structured national success.",
+    bio: "Sher Wali Orakzai is a distinguished cultural leader, celebrated regional poet, and the Talent, Sports & Cultural Director at Orakzai Foundation. Seamlessly blending his deep passion for literary arts and poetry with professional youth development frameworks, his leadership champions the creative and athletic potential of the region. Based out of Kohat, Sher Wali orchestrates the organization's comprehensive talent hunt operations, sports academies, and cultural heritage preservation programs. As a prominent poet and former athlete, he spearheads initiatives that provide mentorship and platforms for young sportspersons, artists, and writers alike. His strategic focus on nurturing discipline through sports and instilling cultural pride through literature forms a foundational pillar for youth empowerment, turning grassroots potential into structured national success.",
     location: "Kohat, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -268,7 +268,7 @@ export const BOARD_MEMBERS: TeamMember[] = [
     photo: "/team/muhammad-hayat.jpg",
     linkedin: "#", twitter: "#",
     mission: "To engineer bulletproof financial transparency and scale global brand penetration—uniting corporate chartered accounting precision with high-impact capital marketing strategies.",
-    bio: "Muhammad Hayat is a top-tier institutional leader and the Finance, Transparency & Marketing Head at Orakzai.org. As an elite Chartered Accountant combined with powerful expertise as a Marketing Expert, his multi-dimensional portfolio drives both strict fiscal accountability and international growth metrics. Operating directly out of the United Arab Emirates (UAE), Muhammad Hayat serves as the absolute bridge for global donor relations, capital campaign management, and corporate financial oversight. He commandingly steers all international budgeting, blockchain-verified fundraising compliance, and transparent auditing processes. By perfectly executing standard financial audits alongside advanced digital marketing and brand growth strategies, he ensures that the organization's cross-border operations remain completely secure, highly visible, and perfectly optimized for maximum global impact.",
+    bio: "Muhammad Hayat is a top-tier institutional leader and the Finance, Transparency & Marketing Head at Orakzai Foundation. As an elite Chartered Accountant combined with powerful expertise as a Marketing Expert, his multi-dimensional portfolio drives both strict fiscal accountability and international growth metrics. Operating directly out of the United Arab Emirates (UAE), Muhammad Hayat serves as the absolute bridge for global donor relations, capital campaign management, and corporate financial oversight. He commandingly steers all international budgeting, blockchain-verified fundraising compliance, and transparent auditing processes. By perfectly executing standard financial audits alongside advanced digital marketing and brand growth strategies, he ensures that the organization's cross-border operations remain completely secure, highly visible, and perfectly optimized for maximum global impact.",
     location: "United Arab Emirates (UAE)",
     reportsTo: "Faisal Orakzai",
   },
@@ -285,7 +285,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/senator-aurangzeb.jpg",
     linkedin: "#", twitter: "#",
     mission: "To anchor macro-level legislative frameworks and steer strategic regional governance—deploying state-level advisory to build sustainable socio-economic infrastructure.",
-    bio: "Senator Aurangzeb Khan Orakzai is an illustrious statesman, veteran legislator, and Senior Board Advisor at Orakzai.org. Possessing a formidable legacy of apex public service on the national stage as a Senator and Member of the Provincial Assembly (MPA), his unparalleled legislative acumen and governance foresight provide executive-tier counsel to the organization's institutional roadmap. Operative across Islamabad and the Orakzai District, Senator Aurangzeb serves as the strategic anchor bridging state-level policy formulation with grassroots socioeconomic deployment. His profound mastery over tribal diplomacy, regional security architecture, and legislative alignment forms the structural cornerstone of the advisory council. By orchestrating high-level governance frameworks and sustainable socio-economic directives, he ensures the organization scales its sovereign regional impact while maintaining absolute institutional excellence.",
+    bio: "Senator Aurangzeb Khan Orakzai is an illustrious statesman, veteran legislator, and Senior Board Advisor at Orakzai Foundation. Possessing a formidable legacy of apex public service on the national stage as a Senator and Member of the Provincial Assembly (MPA), his unparalleled legislative acumen and governance foresight provide executive-tier counsel to the organization's institutional roadmap. Operative across Islamabad and the Orakzai District, Senator Aurangzeb serves as the strategic anchor bridging state-level policy formulation with grassroots socioeconomic deployment. His profound mastery over tribal diplomacy, regional security architecture, and legislative alignment forms the structural cornerstone of the advisory council. By orchestrating high-level governance frameworks and sustainable socio-economic directives, he ensures the organization scales its sovereign regional impact while maintaining absolute institutional excellence.",
     location: "Orakzai District & Islamabad, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -298,7 +298,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/yousaf-khan.jpg",
     linkedin: "#", twitter: "#",
     mission: "To synthesize current legislative initiatives with targeted regional execution—leveraging active parliamentary authority to drive sustainable civic advancement and socioeconomic empowerment.",
-    bio: "Yousaf Khan is an eminent political figure, active national legislator, and Board Advisor at Orakzai.org. Serving as the sitting Member of the National Assembly (MNA) for the Hangu and Orakzai constituency, his presence on the advisory panel links the organization directly with contemporary national decision-making and top-tier legislative oversight. Operating dynamically between the federal capital of Islamabad and the regional centers of Hangu and Orakzai, his leadership ensures local socio-development initiatives are seamlessly integrated with national policy channels. With an expansive command over public policy, institutional governance, and parliamentary strategy, Yousaf Khan serves as a vital strategic advisor. His active involvement steers the organization's high-impact community programs, regional infrastructure alignment, and public empowerment strategies toward absolute execution and state-level excellence.",
+    bio: "Yousaf Khan is an eminent political figure, active national legislator, and Board Advisor at Orakzai Foundation. Serving as the sitting Member of the National Assembly (MNA) for the Hangu and Orakzai constituency, his presence on the advisory panel links the organization directly with contemporary national decision-making and top-tier legislative oversight. Operating dynamically between the federal capital of Islamabad and the regional centers of Hangu and Orakzai, his leadership ensures local socio-development initiatives are seamlessly integrated with national policy channels. With an expansive command over public policy, institutional governance, and parliamentary strategy, Yousaf Khan serves as a vital strategic advisor. His active involvement steers the organization's high-impact community programs, regional infrastructure alignment, and public empowerment strategies toward absolute execution and state-level excellence.",
     location: "Hangu, Orakzai & Islamabad, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -311,7 +311,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/hafiz-malik-habib-noor.jpg",
     linkedin: "#", twitter: "#",
     mission: "To synthesize political foresight with regional empowerment—utilizing executive leadership frameworks to drive structured socio-economic development and national integration.",
-    bio: "Hafiz Malik Habib Noor Orakzai is a highly distinguished political leader, strategist, and Senior Board Advisor at Orakzai.org. As the sitting Chairman of PTIP, his entry into the advisory panel brings a powerful dimension of macro-level political governance, community organization, and public policy advocacy to the group. Operating dynamically across Kohat and Islamabad, Hafiz Malik Habib Noor acts as a critical institutional anchor, aligning regional welfare initiatives with broader national advocacy networks. His profound command over tribal diplomacy, youth mobilization frameworks, and structural public relations ensures the organization's long-term community roadmaps are executed with supreme strategic oversight and absolute institutional excellence.",
+    bio: "Hafiz Malik Habib Noor Orakzai is a highly distinguished political leader, strategist, and Senior Board Advisor at Orakzai Foundation. As the sitting Chairman of PTIP, his entry into the advisory panel brings a powerful dimension of macro-level political governance, community organization, and public policy advocacy to the group. Operating dynamically across Kohat and Islamabad, Hafiz Malik Habib Noor acts as a critical institutional anchor, aligning regional welfare initiatives with broader national advocacy networks. His profound command over tribal diplomacy, youth mobilization frameworks, and structural public relations ensures the organization's long-term community roadmaps are executed with supreme strategic oversight and absolute institutional excellence.",
     location: "Kohat & Islamabad, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -324,7 +324,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/nighat-yasmin-orakzai.jpg",
     linkedin: "#", twitter: "#",
     mission: "To leverage decades of legislative mastery and public policy insight—advocating for structural gender equity, provincial governance realignment, and sustainable community empowerment models.",
-    bio: "Nighat Yasmin Orakzai is a legendary stateswoman, veteran parliamentarian, and Senior Board Advisor at Orakzai.org. Serving as a distinguished Member of the Provincial Assembly (MPA) across a historic and expansive tenure from 2002 to 2023, her extensive legislative career brings unmatched policy-making authority and governance experience to the advisory council. Based out of Peshawar, her impactful legacy anchors the organization's high-level advocacy pipelines and regional human development strategies. With over two decades of experience in navigating complex provincial legislative frameworks, driving grassroots welfare systems, and championing women's socioeconomic rights, she acts as a pivotal structural strategist. Her seasoned insight guides the board toward absolute execution, maintaining elite institutional standards across all regional community development and integration programs.",
+    bio: "Nighat Yasmin Orakzai is a legendary stateswoman, veteran parliamentarian, and Senior Board Advisor at Orakzai Foundation. Serving as a distinguished Member of the Provincial Assembly (MPA) across a historic and expansive tenure from 2002 to 2023, her extensive legislative career brings unmatched policy-making authority and governance experience to the advisory council. Based out of Peshawar, her impactful legacy anchors the organization's high-level advocacy pipelines and regional human development strategies. With over two decades of experience in navigating complex provincial legislative frameworks, driving grassroots welfare systems, and championing women's socioeconomic rights, she acts as a pivotal structural strategist. Her seasoned insight guides the board toward absolute execution, maintaining elite institutional standards across all regional community development and integration programs.",
     location: "Peshawar, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -337,7 +337,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/muhammad-iqbal-wazir.jpg",
     linkedin: "#", twitter: "#",
     mission: "To translate ministerial executive oversight into institutional community milestones—deploying macro-level administrative strategies to unlock sustainable structural growth and regional modernization.",
-    bio: "Muhammad Iqbal Wazir is an eminent statesman, veteran legislator, and Senior Board Advisor at Orakzai.org. Having served with high distinction as a provincial Minister and Member of the Provincial Assembly (MPA), his executive-level governance background and profound understanding of administrative frameworks bring formidable policy execution weight to the advisory council. Operating dynamically out of Islamabad, his leadership serves as a vital bridge for large-scale development pipelines, provincial resource management, and strategic policy realignment. With extensive experience steering ministerial portfolios, driving high-impact infrastructure programs, and managing public sector resources, he provides the board with elite systemic oversight. His seasoned guidance ensures the organization's socioeconomic development initiatives are designed and deployed with absolute structural precision and national excellence.",
+    bio: "Muhammad Iqbal Wazir is an eminent statesman, veteran legislator, and Senior Board Advisor at Orakzai Foundation. Having served with high distinction as a provincial Minister and Member of the Provincial Assembly (MPA), his executive-level governance background and profound understanding of administrative frameworks bring formidable policy execution weight to the advisory council. Operating dynamically out of Islamabad, his leadership serves as a vital bridge for large-scale development pipelines, provincial resource management, and strategic policy realignment. With extensive experience steering ministerial portfolios, driving high-impact infrastructure programs, and managing public sector resources, he provides the board with elite systemic oversight. His seasoned guidance ensures the organization's socioeconomic development initiatives are designed and deployed with absolute structural precision and national excellence.",
     location: "Islamabad, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -350,7 +350,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/sajid-hussain-turi.jpg",
     linkedin: "#", twitter: "#",
     mission: "To bridge national legislative authority with global diaspora engagement—utilizing macro-level federal frameworks to drive sustainable regional development and international human capital cultivation.",
-    bio: "Sajid Hussain Turi is an illustrious statesman, veteran federal legislator, and Senior Board Advisor at Orakzai.org. Having served with high distinction as Pakistan's Federal Minister for Overseas Pakistanis and Human Resource Development, alongside a historic 15-year continuous tenure as a Member of the National Assembly (MNA) from 2008 to 2023, his presence anchors the board with apex-level state governance authority. Operating primarily out of Islamabad, his vast expertise specializes in cross-border diplomacy, strategic international collaborations, and institutional human capital empowerment. His seasoned mastery in alignment of federal public policies, driving national infrastructure initiatives, and optimizing diaspora engagement frameworks provides the organization with supreme executive oversight. His guidance ensures the group's socio-economic and regional transformation programs scale with absolute structural precision and elite national excellence.",
+    bio: "Sajid Hussain Turi is an illustrious statesman, veteran federal legislator, and Senior Board Advisor at Orakzai Foundation. Having served with high distinction as Pakistan's Federal Minister for Overseas Pakistanis and Human Resource Development, alongside a historic 15-year continuous tenure as a Member of the National Assembly (MNA) from 2008 to 2023, his presence anchors the board with apex-level state governance authority. Operating primarily out of Islamabad, his vast expertise specializes in cross-border diplomacy, strategic international collaborations, and institutional human capital empowerment. His seasoned mastery in alignment of federal public policies, driving national infrastructure initiatives, and optimizing diaspora engagement frameworks provides the organization with supreme executive oversight. His guidance ensures the group's socio-economic and regional transformation programs scale with absolute structural precision and elite national excellence.",
     location: "Islamabad, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -363,7 +363,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/ahmad-hanif-orakzai.jpg",
     linkedin: "#", twitter: "#",
     mission: "To deploy top-tier administrative mastery and civil service foresight—anchoring structural development blueprints within federal governance frameworks for absolute execution excellence.",
-    bio: "Ahmad Hanif Orakzai is an exceptionally distinguished civil servant, public administrator, and Senior Board Advisor at Orakzai.org. Belonging to the elite Pakistan Administrative Service (PAS) and serving at the absolute apex of civil governance in Grade BS-22, his extensive career in state machinery brings unmatched bureaucratic authority and administrative mastery to the advisory council. Operating out of the federal capital of Islamabad, his leadership provides the board with unparalleled insight into large-scale public sector management, regulatory frameworks, and national policy execution. With a historic footprint in heading key institutional portfolios and organizing macro-level structural operations, he guides the organization's strategic initiatives toward total alignment with state standards and institutional sustainability.",
+    bio: "Ahmad Hanif Orakzai is an exceptionally distinguished civil servant, public administrator, and Senior Board Advisor at Orakzai Foundation. Belonging to the elite Pakistan Administrative Service (PAS) and serving at the absolute apex of civil governance in Grade BS-22, his extensive career in state machinery brings unmatched bureaucratic authority and administrative mastery to the advisory council. Operating out of the federal capital of Islamabad, his leadership provides the board with unparalleled insight into large-scale public sector management, regulatory frameworks, and national policy execution. With a historic footprint in heading key institutional portfolios and organizing macro-level structural operations, he guides the organization's strategic initiatives toward total alignment with state standards and institutional sustainability.",
     location: "Islamabad, Pakistan",
     reportsTo: "Faisal Orakzai",
   },
@@ -376,7 +376,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/shanzay-j-orakzai-legal.png",
     linkedin: "#", twitter: "#",
     mission: "To architect bulletproof legal frameworks and design next-generation data privacy strategies—deploying elite corporate governance to guide fast-growth technology ecosystems toward seamless global compliance.",
-    bio: "Shanzay J. Orakzai (professionally recognized as Shanzay J. / Shanzay Javaid) is an exceptionally accomplished international attorney, corporate strategist, and Senior Board Advisor at Orakzai.org. Currently serving as Corporate Counsel at the prominent performance management software company 15Five, she brings absolute legal precision, Ivy League pedigree as a Harvard Law School alumna, and cutting-edge corporate mastery to the advisory council. Operating primarily out of Massachusetts, USA, her extensive expertise bridges corporate governance, global data privacy compliance, and cross-border vendor architectures. Having established a flawless track record in advising executive teams on commercial risk management and SaaS compliance frameworks, she provides the organization with supreme regulatory foresight. Her leadership ensures the group's fast-growth tech ecosystems and innovative platforms scale with total operational resilience and elite global standard.",
+    bio: "Shanzay J. Orakzai (professionally recognized as Shanzay J. / Shanzay Javaid) is an exceptionally accomplished international attorney, corporate strategist, and Senior Board Advisor at Orakzai Foundation. Currently serving as Corporate Counsel at the prominent performance management software company 15Five, she brings absolute legal precision, Ivy League pedigree as a Harvard Law School alumna, and cutting-edge corporate mastery to the advisory council. Operating primarily out of Massachusetts, USA, her extensive expertise bridges corporate governance, global data privacy compliance, and cross-border vendor architectures. Having established a flawless track record in advising executive teams on commercial risk management and SaaS compliance frameworks, she provides the organization with supreme regulatory foresight. Her leadership ensures the group's fast-growth tech ecosystems and innovative platforms scale with total operational resilience and elite global standard.",
     location: "Massachusetts, USA",
     reportsTo: "Faisal Orakzai",
   },
@@ -389,7 +389,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/placeholder-advisor.jpg",
     linkedin: "#", twitter: "#",
     mission: "To uphold the highest standards of international human rights documentation and diaspora advocacy — ensuring every displaced or migrant community has a protected institutional voice.",
-    bio: "Dr. Elena Rostova is a highly distinguished international human rights observer and Senior International Advisor at Orakzai.org. Based in Geneva, Switzerland — the global centre of humanitarian law — her distinguished career spans over two decades of frontline advocacy, institutional documentation, and UN-framework compliance consulting for diaspora and displaced communities. Her rigorous approach to rights verification and humanitarian standards provides Orakzai.org's governance structure with elite international credibility, ensuring its advocacy frameworks meet the highest global benchmarks recognised by international humanitarian bodies.",
+    bio: "Dr. Elena Rostova is a highly distinguished international human rights observer and Senior International Advisor at Orakzai Foundation. Based in Geneva, Switzerland — the global centre of humanitarian law — her distinguished career spans over two decades of frontline advocacy, institutional documentation, and UN-framework compliance consulting for diaspora and displaced communities. Her rigorous approach to rights verification and humanitarian standards provides Orakzai Foundation's governance structure with elite international credibility, ensuring its advocacy frameworks meet the highest global benchmarks recognised by international humanitarian bodies.",
     location: "Geneva, Switzerland",
     reportsTo: "Faisal Orakzai",
   },
@@ -402,7 +402,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/placeholder-advisor.jpg",
     linkedin: "#", twitter: "#",
     mission: "To design coherent, humane migration policy frameworks that protect diaspora communities in transit and settlement — bridging policy institutions with ground-level humanitarian realities.",
-    bio: "Marcus Vance is a globally recognised migration policy strategist and International Advisor at Orakzai.org. Operating from London, United Kingdom, his work spans decades of engagement with national governments, the European Parliament, and multilateral bodies on migration legislation, diaspora rights architecture, and cross-border humanitarian corridors. His presence on the advisory council equips Orakzai.org with the policy fluency and institutional access required to navigate complex international migration environments, ensuring the organisation's diaspora programs meet world-class governance standards.",
+    bio: "Marcus Vance is a globally recognised migration policy strategist and International Advisor at Orakzai Foundation. Operating from London, United Kingdom, his work spans decades of engagement with national governments, the European Parliament, and multilateral bodies on migration legislation, diaspora rights architecture, and cross-border humanitarian corridors. His presence on the advisory council equips Orakzai Foundation with the policy fluency and institutional access required to navigate complex international migration environments, ensuring the organisation's diaspora programs meet world-class governance standards.",
     location: "London, United Kingdom",
     reportsTo: "Faisal Orakzai",
   },
@@ -415,7 +415,7 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/placeholder-advisor.jpg",
     linkedin: "#", twitter: "#",
     mission: "To ensure that diaspora philanthropy translates into real, measurable relief on the ground — eliminating gaps between donor intent and field delivery through rigorous coordination and trust-based networks.",
-    bio: "Sarah Al-Hassan is a distinguished humanitarian operations professional and International Advisor at Orakzai.org. Based in Dubai, UAE, her career has been defined by building efficient, accountable diaspora-funded relief networks across the Gulf Cooperation Council region. Her expertise in logistics, donor relations, and cross-border compliance enables Orakzai.org to rapidly mobilise humanitarian resources from Gulf-based diaspora communities toward verified ground operations in Pakistan. Her advisory role strengthens the organisation's credibility and operational capacity across the Gulf corridor.",
+    bio: "Sarah Al-Hassan is a distinguished humanitarian operations professional and International Advisor at Orakzai Foundation. Based in Dubai, UAE, her career has been defined by building efficient, accountable diaspora-funded relief networks across the Gulf Cooperation Council region. Her expertise in logistics, donor relations, and cross-border compliance enables Orakzai Foundation to rapidly mobilise humanitarian resources from Gulf-based diaspora communities toward verified ground operations in Pakistan. Her advisory role strengthens the organisation's credibility and operational capacity across the Gulf corridor.",
     location: "Dubai, United Arab Emirates",
     reportsTo: "Faisal Orakzai",
   },
@@ -427,8 +427,8 @@ export const BOARD_ADVISORS: TeamMember[] = [
     intro: "A leading Paris-based international attorney providing pro-bono legal counsel on institutional governance, non-profit compliance, and cross-border legal frameworks.",
     photo: "/team/placeholder-advisor.jpg",
     linkedin: "#", twitter: "#",
-    mission: "To ensure every institutional framework Orakzai.org operates within is legally sound, transparent, and internationally recognised — providing pro-bono legal architecture that protects the organisation's beneficiaries and donors alike.",
-    bio: "Jean-Luc Dubois is a distinguished international attorney and Pro-Bono Legal Advisor at Orakzai.org. Based in Paris, France, his legal practice specialises in international non-profit governance, institutional compliance, and cross-border legal structuring for humanitarian organisations operating across multiple jurisdictions. His voluntary commitment to Orakzai.org reflects his belief in the organisation's mission — and his advisory contribution ensures its governance, membership structures, and relief disbursement mechanisms operate with absolute legal integrity across French, European, and international legal frameworks.",
+    mission: "To ensure every institutional framework Orakzai Foundation operates within is legally sound, transparent, and internationally recognised — providing pro-bono legal architecture that protects the organisation's beneficiaries and donors alike.",
+    bio: "Jean-Luc Dubois is a distinguished international attorney and Pro-Bono Legal Advisor at Orakzai Foundation. Based in Paris, France, his legal practice specialises in international non-profit governance, institutional compliance, and cross-border legal structuring for humanitarian organisations operating across multiple jurisdictions. His voluntary commitment to Orakzai Foundation reflects his belief in the organisation's mission — and his advisory contribution ensures its governance, membership structures, and relief disbursement mechanisms operate with absolute legal integrity across French, European, and international legal frameworks.",
     location: "Paris, France",
     reportsTo: "Faisal Orakzai",
   },
@@ -441,13 +441,13 @@ export const BOARD_ADVISORS: TeamMember[] = [
     photo: "/team/placeholder-advisor.jpg",
     linkedin: "#", twitter: "#",
     mission: "To ensure every Orakzai community — whether in Pakistan or the diaspora — has access to dignified, professional healthcare through scalable, partnerships-driven medical access frameworks.",
-    bio: "Dr. Amina Al-Mansoor is a highly accomplished global health specialist and International Healthcare Advisor at Orakzai.org. Serving from Doha, Qatar, she brings deep expertise in healthcare system design, mobile medical program implementation, and cross-border health access frameworks for diaspora and remote populations. Her advisory partnership with Orakzai.org has helped shape the organisation's healthcare pillar — from mobile clinic deployment strategy to chronic care access programs in Orakzai District — ensuring medical initiatives meet international standards of care, dignity, and reach.",
+    bio: "Dr. Amina Al-Mansoor is a highly accomplished global health specialist and International Healthcare Advisor at Orakzai Foundation. Serving from Doha, Qatar, she brings deep expertise in healthcare system design, mobile medical program implementation, and cross-border health access frameworks for diaspora and remote populations. Her advisory partnership with Orakzai Foundation has helped shape the organisation's healthcare pillar — from mobile clinic deployment strategy to chronic care access programs in Orakzai District — ensuring medical initiatives meet international standards of care, dignity, and reach.",
     location: "Doha, Qatar",
     reportsTo: "Faisal Orakzai",
   },
 ];
 
-/* ── Beneficiary Members — families & individuals supported by Orakzai.org ── */
+/* ── Beneficiary Members — families & individuals supported by Orakzai Foundation ── */
 export const BENEFICIARY_MEMBERS: TeamMember[] = [
   {
     id: 201,
@@ -526,7 +526,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/dr-shahzad-orakzai.jpg",
     linkedin: "#", twitter: "#",
     mission: "To architect world-class infrastructure models and drive cross-border corporate innovation—deploying institutional leadership to secure global utility scale and environmental sustainability.",
-    bio: "Dr. Shahzad Orakzai is an exceptionally accomplished global executive, infrastructure strategist, and key member of the Global Leadership panel at Orakzai.org. Serving as the Executive Vice President at TAQA Water Solutions, his presence on the platform brings formidable corporate authority, macro-level asset administration, and top-tier industrial execution expertise. Operating from the global commercial hub of Abu Dhabi, UAE, his leadership anchors high-end regional utility planning, sustainable resource networks, and multi-billion dollar international project operations. With an extensive academic and executive track record in managing critical technical systems and directing corporate development models, he provides the organization with deep systemic insight. His vision bridges elite regional network development with world-class operational metrics, securing absolute operational standard across global and regional frameworks.",
+    bio: "Dr. Shahzad Orakzai is an exceptionally accomplished global executive, infrastructure strategist, and key member of the Global Leadership panel at Orakzai Foundation. Serving as the Executive Vice President at TAQA Water Solutions, his presence on the platform brings formidable corporate authority, macro-level asset administration, and top-tier industrial execution expertise. Operating from the global commercial hub of Abu Dhabi, UAE, his leadership anchors high-end regional utility planning, sustainable resource networks, and multi-billion dollar international project operations. With an extensive academic and executive track record in managing critical technical systems and directing corporate development models, he provides the organization with deep systemic insight. His vision bridges elite regional network development with world-class operational metrics, securing absolute operational standard across global and regional frameworks.",
     location: "Abu Dhabi, United Arab Emirates (UAE)",
   },
   {
@@ -539,7 +539,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/dr-faisal-moeen-orakzai.jpg",
     linkedin: "#", twitter: "#",
     mission: "To architect resilient cloud topologies and pioneering artificial intelligence pipelines—deploying world-class systems engineering to drive global enterprise modernization and strategic technical analytics.",
-    bio: "Dr. Faisal Moeen Orakzai is a top-tier European technology executive, senior systems architect, and an esteemed member of the Global Leadership council at Orakzai.org. As the Founder and CEO of Digifloat, his exceptional career anchors the platform with profound expertise in advanced Cloud Architecture, Big Data Analytics, and enterprise-scale Artificial Intelligence systems. Operating directly from the diplomatic and corporate hub of Brussels, Belgium, he acts as a key international advisory consultant, leading multi-national organizational strategies to harness the full analytical potential of decentralized data pipelines. His deep executive oversight and specialized command over distributed infrastructures provide the board with an elite engineering foundation, perfectly scaling the organization's technical frameworks and high-performance digital solutions across international corridors.",
+    bio: "Dr. Faisal Moeen Orakzai is a top-tier European technology executive, senior systems architect, and an esteemed member of the Global Leadership council at Orakzai Foundation. As the Founder and CEO of Digifloat, his exceptional career anchors the platform with profound expertise in advanced Cloud Architecture, Big Data Analytics, and enterprise-scale Artificial Intelligence systems. Operating directly from the diplomatic and corporate hub of Brussels, Belgium, he acts as a key international advisory consultant, leading multi-national organizational strategies to harness the full analytical potential of decentralized data pipelines. His deep executive oversight and specialized command over distributed infrastructures provide the board with an elite engineering foundation, perfectly scaling the organization's technical frameworks and high-performance digital solutions across international corridors.",
     location: "Brussels, Belgium",
   },
   {
@@ -552,7 +552,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/faical-orakzai.jpg",
     linkedin: "#", twitter: "#",
     mission: "To disrupt traditional hospitality landscapes and streamline property technology—deploying innovative operational models to maximize cross-border digital real estate asset optimization.",
-    bio: "Faiçal Orakzai is a highly accomplished global property technology entrepreneur, hospitality strategist, and a premier member of the Global Leadership panel at Orakzai.org. As the Co-Founder and CEO of easyBNB, his executive presence anchors the platform with profound mastery over PropTech solutions, decentralized asset management pipelines, and high-growth operational scalability. Based out of Paris, France, his leadership bridges European real estate markets with cutting-edge short-term rental management ecosystems, orchestrating frictionless digital workflows for premium properties. His deep command of cross-border real estate operational tech and scalable market penetration models provides the advisory framework with an unmatched asset optimization perspective, steering the organization's property initiatives toward world-class standard and market efficiency.",
+    bio: "Faiçal Orakzai is a highly accomplished global property technology entrepreneur, hospitality strategist, and a premier member of the Global Leadership panel at Orakzai Foundation. As the Co-Founder and CEO of easyBNB, his executive presence anchors the platform with profound mastery over PropTech solutions, decentralized asset management pipelines, and high-growth operational scalability. Based out of Paris, France, his leadership bridges European real estate markets with cutting-edge short-term rental management ecosystems, orchestrating frictionless digital workflows for premium properties. His deep command of cross-border real estate operational tech and scalable market penetration models provides the advisory framework with an unmatched asset optimization perspective, steering the organization's property initiatives toward world-class standard and market efficiency.",
     location: "Paris, France",
   },
   {
@@ -565,7 +565,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/arslan-orakzai-telecom.jpg",
     linkedin: "#", twitter: "#",
     mission: "To architect seamless communication networks and scale next-generation connectivity—deploying high-performance telecom frameworks to unlock regional business agility and technical synergy.",
-    bio: "Arslan Orakzai is a highly distinguished technology executive, infrastructure specialist, and an esteemed member of the Global Leadership panel at Orakzai.org. Serving as the Chief Executive Officer at Apollo Telecom (Pvt) Ltd., his presence brings massive operational authority, telecom engineering prowess, and corporate management expertise to the advisory council. Operating out of the federal capital of Islamabad, his leadership anchors large-scale enterprise communication infrastructures, regulatory integrations, and critical network deployments. His seasoned mastery in executing complex technology frameworks and expanding infrastructure channels across multiple business verticals provides the platform with an unmatched systemic edge, aligning regional communications with global industry standards.",
+    bio: "Arslan Orakzai is a highly distinguished technology executive, infrastructure specialist, and an esteemed member of the Global Leadership panel at Orakzai Foundation. Serving as the Chief Executive Officer at Apollo Telecom (Pvt) Ltd., his presence brings massive operational authority, telecom engineering prowess, and corporate management expertise to the advisory council. Operating out of the federal capital of Islamabad, his leadership anchors large-scale enterprise communication infrastructures, regulatory integrations, and critical network deployments. His seasoned mastery in executing complex technology frameworks and expanding infrastructure channels across multiple business verticals provides the platform with an unmatched systemic edge, aligning regional communications with global industry standards.",
     location: "Islamabad, Pakistan",
   },
   {
@@ -578,7 +578,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/ahmad-orakzai-finance.jpg",
     linkedin: "#", twitter: "#",
     mission: "To engineer high-fidelity financial models and structure institutional market analytics—deploying precise data intelligence to optimize asset valuation and drive corporate growth portfolios.",
-    bio: "Ahmad Orakzai is a distinguished corporate finance professional, quantitative analyst, and a key executive member of the Global Leadership panel at Orakzai.org. Serving as a Financial Modeling Associate at S&P Global, his corporate pedigree anchors the platform with elite capabilities in algorithmic asset valuation, macro-level market data structuring, and rigorous predictive modeling. Operating from the institutional hub of Islamabad, his expertise specializes in synthesizing complex financial datasets into actionable enterprise intelligence. His sharp mathematical precision and technical command over corporate valuation frameworks provide the advisory panel with an essential quantitative edge, perfectly optimizing the organization's strategic asset pipelines and cross-border financial systems.",
+    bio: "Ahmad Orakzai is a distinguished corporate finance professional, quantitative analyst, and a key executive member of the Global Leadership panel at Orakzai Foundation. Serving as a Financial Modeling Associate at S&P Global, his corporate pedigree anchors the platform with elite capabilities in algorithmic asset valuation, macro-level market data structuring, and rigorous predictive modeling. Operating from the institutional hub of Islamabad, his expertise specializes in synthesizing complex financial datasets into actionable enterprise intelligence. His sharp mathematical precision and technical command over corporate valuation frameworks provide the advisory panel with an essential quantitative edge, perfectly optimizing the organization's strategic asset pipelines and cross-border financial systems.",
     location: "Islamabad, Pakistan",
   },
   {
@@ -591,7 +591,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/asfandyar-orakzai-surrey.jpg",
     linkedin: "#", twitter: "#",
     mission: "To build hyper-scalable reporting systems and engineer automated data solutions—transforming complex datasets into clear, actionable insights for strategic global stakeholders.",
-    bio: "Asfandyar Orakzai is a highly skilled data infrastructure professional, insights specialist, and an esteemed member of the Global Leadership panel at Orakzai.org. Currently serving as a Data & Insights Specialist at the University of Surrey in the United Kingdom, his expertise anchors the platform with profound capabilities in building automated data solutions and managing scalable corporate reporting frameworks. Operating within the Greater Guildford Area, UK, he specializes in distilling complex, multi-tiered institutional datasets into clear, high-impact strategic decisions for key organizational leaders. His advanced analytical command and precision-driven approach to information engineering provide the advisory council with a robust quantitative foundation, ensuring data architecture operations are executed to world-class standards.",
+    bio: "Asfandyar Orakzai is a highly skilled data infrastructure professional, insights specialist, and an esteemed member of the Global Leadership panel at Orakzai Foundation. Currently serving as a Data & Insights Specialist at the University of Surrey in the United Kingdom, his expertise anchors the platform with profound capabilities in building automated data solutions and managing scalable corporate reporting frameworks. Operating within the Greater Guildford Area, UK, he specializes in distilling complex, multi-tiered institutional datasets into clear, high-impact strategic decisions for key organizational leaders. His advanced analytical command and precision-driven approach to information engineering provide the advisory council with a robust quantitative foundation, ensuring data architecture operations are executed to world-class standards.",
     location: "Greater Guildford Area, United Kingdom (UK)",
   },
   {
@@ -604,7 +604,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/hamza-saeed-orakzai-stza.jpg",
     linkedin: "#", twitter: "#",
     mission: "To architect world-class legal and commercial frameworks that fuel digital economies—scaling tech zones, driving asset governance, and eliminating macro-level structural infrastructure bottlenecks.",
-    bio: "Hamza Saeed Orakzai is an exceptionally prominent C-suite executive, distinguished public policy expert, and a premier member of the Global Leadership panel at Orakzai.org. Serving as the Chief Market Development Officer (CMDO) and a founding director at the Special Technology Zones Authority (STZA), his leadership has been instrumental in architecting the foundational legal and commercial frameworks for Pakistan's modern digital economy. As an globally recognized Eisenhower Fellow operating out of Islamabad, he has co-authored groundbreaking state frameworks, including the Special Technology Zones Act 2021 and its regulatory rulesets. His phenomenal commercial legacy includes scaling the national tech zone network from 12 to 32 notified zones—housing over 250 technology enterprises—and managing an asset jurisdiction that scaled from US$500 million to over US$1.3 billion. A seasoned international diplomat, he leads critical bilateral tech and science cooperation frameworks globally, providing the board with apex-level systemic oversight and macro-level market strategy execution.",
+    bio: "Hamza Saeed Orakzai is an exceptionally prominent C-suite executive, distinguished public policy expert, and a premier member of the Global Leadership panel at Orakzai Foundation. Serving as the Chief Market Development Officer (CMDO) and a founding director at the Special Technology Zones Authority (STZA), his leadership has been instrumental in architecting the foundational legal and commercial frameworks for Pakistan's modern digital economy. As an globally recognized Eisenhower Fellow operating out of Islamabad, he has co-authored groundbreaking state frameworks, including the Special Technology Zones Act 2021 and its regulatory rulesets. His phenomenal commercial legacy includes scaling the national tech zone network from 12 to 32 notified zones—housing over 250 technology enterprises—and managing an asset jurisdiction that scaled from US$500 million to over US$1.3 billion. A seasoned international diplomat, he leads critical bilateral tech and science cooperation frameworks globally, providing the board with apex-level systemic oversight and macro-level market strategy execution.",
     location: "Islamabad, Pakistan",
   },
   {
@@ -617,7 +617,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/shanzay-j-orakzai-legal.png",
     linkedin: "#", twitter: "#",
     mission: "To architect bulletproof legal frameworks and design next-generation data privacy strategies—deploying elite corporate governance to guide fast-growth technology ecosystems toward seamless global compliance.",
-    bio: "Shanzay J. Orakzai (professionally recognized as Shanzay J. / Shanzay Javaid) is an exceptionally accomplished international attorney, corporate strategist, and Senior Board Advisor at Orakzai.org. Currently serving as Corporate Counsel at the prominent performance management software company 15Five, she brings absolute legal precision, Ivy League pedigree as a Harvard Law School alumna, and cutting-edge corporate mastery to the advisory council. Operating primarily out of Massachusetts, USA, her extensive expertise bridges corporate governance, global data privacy compliance, and cross-border vendor architectures. Having established a flawless track record in advising executive teams on commercial risk management and SaaS compliance frameworks, she provides the organization with supreme regulatory foresight. Her leadership ensures the group's fast-growth tech ecosystems and innovative platforms scale with total operational resilience and elite global standard.",
+    bio: "Shanzay J. Orakzai (professionally recognized as Shanzay J. / Shanzay Javaid) is an exceptionally accomplished international attorney, corporate strategist, and Senior Board Advisor at Orakzai Foundation. Currently serving as Corporate Counsel at the prominent performance management software company 15Five, she brings absolute legal precision, Ivy League pedigree as a Harvard Law School alumna, and cutting-edge corporate mastery to the advisory council. Operating primarily out of Massachusetts, USA, her extensive expertise bridges corporate governance, global data privacy compliance, and cross-border vendor architectures. Having established a flawless track record in advising executive teams on commercial risk management and SaaS compliance frameworks, she provides the organization with supreme regulatory foresight. Her leadership ensures the group's fast-growth tech ecosystems and innovative platforms scale with total operational resilience and elite global standard.",
     location: "Massachusetts, USA",
   },
   {
@@ -630,7 +630,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/habib-malik-orakzai-pihro.jpg",
     linkedin: "#", twitter: "#",
     mission: "To champion institutional transparency and engineer impactful socio-legal frameworks—deploying international advocacy across global corridors to secure structural accountability and human welfare standard.",
-    bio: "Habib Malik Orakzai is a highly distinguished international advocate, socio-legal strategist, and an esteemed executive member of the Global Leadership panel at Orakzai.org. Serving as the President of the Pakistan International Human Rights Organization (PIHRO), his elite leadership anchors the platform with profound expertise in global policy advocacy, cross-border alliance building, and institutional governance frameworks. Operating directly between the diplomatic hub of Geneva, Switzerland, and the federal capital of Islamabad, his extensive track record bridges grassroots systemic development with global advisory standards. His seasoned oversight in directing large-scale human rights networks and structuring transparent transnational operations provides the board with a powerful ethical blueprint, steering the organization's corporate and social milestones toward unprecedented international distinction.",
+    bio: "Habib Malik Orakzai is a highly distinguished international advocate, socio-legal strategist, and an esteemed executive member of the Global Leadership panel at Orakzai Foundation. Serving as the President of the Pakistan International Human Rights Organization (PIHRO), his elite leadership anchors the platform with profound expertise in global policy advocacy, cross-border alliance building, and institutional governance frameworks. Operating directly between the diplomatic hub of Geneva, Switzerland, and the federal capital of Islamabad, his extensive track record bridges grassroots systemic development with global advisory standards. His seasoned oversight in directing large-scale human rights networks and structuring transparent transnational operations provides the board with a powerful ethical blueprint, steering the organization's corporate and social milestones toward unprecedented international distinction.",
     location: "Geneva, Switzerland / Islamabad, Pakistan",
   },
   {
@@ -643,7 +643,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/umer-orakzai-governance.jpg",
     linkedin: "#", twitter: "#",
     mission: "To architect resilient administrative systems and drive large-scale institutional development—deploying structured public sector governance to achieve operational standard and strategic organizational growth.",
-    bio: "Umer Orakzai is a highly accomplished public sector executive, administrative strategist, and an esteemed member of the Global Leadership panel at Orakzai.org. Serving as the Director (PAMS) at the Elementary & Secondary Education Foundation, his leadership anchors the platform with profound expertise in macro-level resource administration, institutional policy deployment, and large-scale organizational governance. Operating from the federal capital of Islamabad, his professional legacy bridges strategic public sector compliance with structured program management metrics. His seasoned command over complex administrative frameworks and systemic operational channels provides the advisory board with critical institutional oversight, aligning regional foundational networks with absolute executive standards and long-term sustainability metrics.",
+    bio: "Umer Orakzai is a highly accomplished public sector executive, administrative strategist, and an esteemed member of the Global Leadership panel at Orakzai Foundation. Serving as the Director (PAMS) at the Elementary & Secondary Education Foundation, his leadership anchors the platform with profound expertise in macro-level resource administration, institutional policy deployment, and large-scale organizational governance. Operating from the federal capital of Islamabad, his professional legacy bridges strategic public sector compliance with structured program management metrics. His seasoned command over complex administrative frameworks and systemic operational channels provides the advisory board with critical institutional oversight, aligning regional foundational networks with absolute executive standards and long-term sustainability metrics.",
     location: "Islamabad, Pakistan",
   },
   {
@@ -656,7 +656,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/salah-orakzai-diplomacy.jpg",
     linkedin: "#", twitter: "#",
     mission: "To uphold international regulatory integrity and streamline diplomatic verification architectures—deploying precise governance models to steer cross-border mobility and global policy alignment.",
-    bio: "Salah Orakzai is a distinguished international diplomatic professional, compliance analyst, and a premier member of the Global Leadership council at Orakzai.org. Serving as a Visa Officer at the Royal Norwegian Embassy, his background anchors the platform with elite capabilities in transnational legal compliance, cross-border protocol management, and stringent verification frameworks. Operating from the global diplomatic and commercial corridor of Abu Dhabi, UAE, his expertise specializes in evaluating high-standard institutional regulations and maintaining flawless international administrative metrics. His seasoned command over complex sovereign guidelines and global mobility networks provides the board with an invaluable systemic advantage, ensuring the platform's cross-border initiatives operate with absolute compliance and elite geopolitical alignment.",
+    bio: "Salah Orakzai is a distinguished international diplomatic professional, compliance analyst, and a premier member of the Global Leadership council at Orakzai Foundation. Serving as a Visa Officer at the Royal Norwegian Embassy, his background anchors the platform with elite capabilities in transnational legal compliance, cross-border protocol management, and stringent verification frameworks. Operating from the global diplomatic and commercial corridor of Abu Dhabi, UAE, his expertise specializes in evaluating high-standard institutional regulations and maintaining flawless international administrative metrics. His seasoned command over complex sovereign guidelines and global mobility networks provides the board with an invaluable systemic advantage, ensuring the platform's cross-border initiatives operate with absolute compliance and elite geopolitical alignment.",
     location: "Abu Dhabi, UAE",
   },
   {
@@ -669,7 +669,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/laloona-orakzai-automation.jpg",
     linkedin: "#", twitter: "#",
     mission: "To engineer hyper-efficient workflow optimization frameworks and scale customer operations—deploying advanced CRM automation and elite project management tools to orchestrate seamless institutional expansion.",
-    bio: "Laloona Orakzai is an exceptionally accomplished international operations leader, project strategist, and an esteemed executive member of the Global Leadership panel at Orakzai.org. Bringing a phenomenal tenure of over 8 years across various UN agencies, her leadership anchors the organization with elite capabilities in international project management, structured human resources, institutional reporting, and administrative governance. In addition to her international development pedigree, she is a GoHighLevel Certified Administrator working with RepStack, holding seasoned technical mastery over enterprise CRM automation, customer lifecycle optimization, and advanced workflow architecture. An alumna of the University of Peshawar operating out of Khyber Pakhtunkhwa, her unique expertise seamlessly bridges high-level bureaucratic administration with cutting-edge tech automation, providing the board with unmatched capability in structuring modern, automated client interaction pipelines.",
+    bio: "Laloona Orakzai is an exceptionally accomplished international operations leader, project strategist, and an esteemed executive member of the Global Leadership panel at Orakzai Foundation. Bringing a phenomenal tenure of over 8 years across various UN agencies, her leadership anchors the organization with elite capabilities in international project management, structured human resources, institutional reporting, and administrative governance. In addition to her international development pedigree, she is a GoHighLevel Certified Administrator working with RepStack, holding seasoned technical mastery over enterprise CRM automation, customer lifecycle optimization, and advanced workflow architecture. An alumna of the University of Peshawar operating out of Khyber Pakhtunkhwa, her unique expertise seamlessly bridges high-level bureaucratic administration with cutting-edge tech automation, providing the board with unmatched capability in structuring modern, automated client interaction pipelines.",
     location: "Peshawar District, Khyber Pakhtunkhwa, Pakistan",
   },
   {
@@ -682,7 +682,7 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
     photo: "/team/dr-uzma-orakzai-academia.jpg",
     linkedin: "#", twitter: "#",
     mission: "To cultivate advanced intellectual thought and champion academic research paradigms—deploying rigorous literary and linguistic governance to empower next-generation scholars and institutional networks.",
-    bio: "Dr. Uzma Orakzai is a highly distinguished academician, literary scholar, and an esteemed member of the Global Leadership panel at Orakzai.org. Serving as an Associate Professor of English Literature within the Department of English and Applied Linguistics at the historic University of Peshawar (UOP), her professional pedigree anchors the platform with elite scholarly credibility and deep qualitative research oversight. Operating from Peshawar, Pakistan, her established track record features extensive genuine publications, institutional leadership, and advanced linguistic methodology frameworks. Her profound command over critical discourse, system-level curriculum management, and academic governance provides the advisory board with unmatched intellectual muscle, ensuring the organization's knowledge ecosystems and analytical frameworks align with world-class institutional metrics.",
+    bio: "Dr. Uzma Orakzai is a highly distinguished academician, literary scholar, and an esteemed member of the Global Leadership panel at Orakzai Foundation. Serving as an Associate Professor of English Literature within the Department of English and Applied Linguistics at the historic University of Peshawar (UOP), her professional pedigree anchors the platform with elite scholarly credibility and deep qualitative research oversight. Operating from Peshawar, Pakistan, her established track record features extensive genuine publications, institutional leadership, and advanced linguistic methodology frameworks. Her profound command over critical discourse, system-level curriculum management, and academic governance provides the advisory board with unmatched intellectual muscle, ensuring the organization's knowledge ecosystems and analytical frameworks align with world-class institutional metrics.",
     location: "Peshawar, Pakistan",
   },
 ];
@@ -717,7 +717,7 @@ function buildQoumMaliks(qoum: string, qoumIndex: number): TeamMember[] {
       name: fullName,
       title: role,
       focus: `${qoum} Qoum Representation`,
-      intro: `Represents the ${qoum} qoum within Orakzai.org's tribal council, based in ${MALIK_VILLAGES[villageIdx]}.`,
+      intro: `Represents the ${qoum} qoum within Orakzai Foundation's tribal council, based in ${MALIK_VILLAGES[villageIdx]}.`,
       photo: "/team/malik-placeholder.jpg",
       bio: `${fullName} serves as ${role.toLowerCase()} for the ${qoum} qoum, based in ${MALIK_VILLAGES[villageIdx]}, Orakzai District. He represents the qoum's households in the organization's tribal council, relaying community needs — from welfare cases to development priorities — directly to the Executive Team, and carrying organizational updates back to the qoum's families.`,
       location: `${MALIK_VILLAGES[villageIdx]}, Orakzai District, Khyber Pakhtunkhwa, Pakistan`,
@@ -1156,12 +1156,12 @@ const PILLAR_ROUTES: Record<Exclude<ScreenId, "home" | "qoum">, string> = {
 /* ── Per-pillar SEO metadata: exact document titles + descriptions per URL ── */
 const PILLAR_SEO: Record<Exclude<ScreenId, "home" | "qoum">, { title: string; description: string }> = {
   executive: {
-    title: "Orakzai.org Leadership Team | Executive Leadership & Governance",
-    description: "Meet Orakzai.org leadership: Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain.",
+    title: "Orakzai Foundation Leadership Team | Executive Leadership & Governance",
+    description: "Meet Orakzai Foundation leadership: Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain.",
   },
   board: {
     title: "Board of Directors & Senior Advisory | Orakzai",
-    description: "Senior counsel to Orakzai.org — legal, economic, tribal, and security advisors who guide institutional strategy and governance.",
+    description: "Senior counsel to Orakzai Foundation — legal, economic, tribal, and security advisors who guide institutional strategy and governance.",
   },
   representatives: {
     title: "Orakzai Tribal Representatives & Council | Orakzai",
@@ -1169,7 +1169,7 @@ const PILLAR_SEO: Record<Exclude<ScreenId, "home" | "qoum">, { title: string; de
   },
   beneficiaries: {
     title: "Beneficiary Members & Community Impact | Orakzai",
-    description: "Families and individuals directly supported by Orakzai.org through welfare, education, healthcare, and economic grants.",
+    description: "Families and individuals directly supported by Orakzai Foundation through welfare, education, healthcare, and economic grants.",
   },
   global: {
     title: "Global Leadership & Diaspora Network | Orakzai",
@@ -1201,7 +1201,7 @@ export default function Team({
     const activeScreen = view.screen === "qoum" ? "representatives" : view.screen;
     const seo = activeScreen !== "home" ? PILLAR_SEO[activeScreen as Exclude<ScreenId, "home" | "qoum">] : null;
 
-    document.title = seo ? seo.title : "Orakzai.org Leadership Team | Executive Leadership & Governance";
+    document.title = seo ? seo.title : "Orakzai Foundation Leadership Team | Executive Leadership & Governance";
 
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -1211,18 +1211,18 @@ export default function Team({
     };
 
     const path = activeScreen !== "home" ? PILLAR_ROUTES[activeScreen as Exclude<ScreenId, "home" | "qoum">] : "/team";
-    const description = seo ? seo.description : "Meet the leadership team of Orakzai.org, including executive leaders, board advisors, institutional representatives, and global community leadership.";
+    const description = seo ? seo.description : "Meet the leadership team of Orakzai Foundation, including executive leaders, board advisors, institutional representatives, and global community leadership.";
 
     setMeta("description", description);
-    setMeta("keywords", "Faisal Orakzai, Malak Speen Gul Orakzai, Orakzai leadership, Orakzai team, Orakzai.org team, Orakzai chairman, Orakzai co-founder, MNA Hangu, Orakzai board, Maria Hussain Orakzai, Dr Asma Orakzai");
-    setMeta("og:title", seo ? seo.title : "Orakzai.org Leadership Team | Executive Leadership & Governance", true);
+    setMeta("keywords", "Faisal Orakzai, Malak Speen Gul Orakzai, Orakzai leadership, Orakzai team, Orakzai Foundation team, Orakzai chairman, Orakzai co-founder, MNA Hangu, Orakzai board, Maria Hussain Orakzai, Dr Asma Orakzai");
+    setMeta("og:title", seo ? seo.title : "Orakzai Foundation Leadership Team | Executive Leadership & Governance", true);
     setMeta("og:description", description, true);
-    setMeta("og:url", `https://orakzai.org${path}`, true);
-    setMeta("twitter:title", seo ? seo.title : "Orakzai.org Leadership Team | Executive Leadership & Governance");
+    setMeta("og:url", `https://www.orakzai.org${path}`, true);
+    setMeta("twitter:title", seo ? seo.title : "Orakzai Foundation Leadership Team | Executive Leadership & Governance");
     setMeta("twitter:description", description);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = `https://orakzai.org${path}`;
+    canonical.href = `https://www.orakzai.org${path}`;
 
     // Structured data: BreadcrumbList + CollectionPage for the active pillar,
     // plus the founding Person schema on the /team (executive) route.
@@ -1237,17 +1237,17 @@ export default function Team({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Our People", "item": "https://orakzai.org/team" },
-          { "@type": "ListItem", "position": 2, "name": seo ? seo.title.split(" | ")[0] : "Our People", "item": `https://orakzai.org${path}` },
+          { "@type": "ListItem", "position": 1, "name": "Our People", "item": "https://www.orakzai.org/team" },
+          { "@type": "ListItem", "position": 2, "name": seo ? seo.title.split(" | ")[0] : "Our People", "item": `https://www.orakzai.org${path}` },
         ],
       },
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": seo ? seo.title : "Orakzai.org Leadership Team | Executive Leadership & Governance",
+        "name": seo ? seo.title : "Orakzai Foundation Leadership Team | Executive Leadership & Governance",
         "description": description,
-        "url": `https://orakzai.org${path}`,
-        "isPartOf": { "@type": "Organization", "name": "Orakzai.org" },
+        "url": `https://www.orakzai.org${path}`,
+        "isPartOf": { "@type": "Organization", "name": "Orakzai Foundation" },
       },
     ];
 
@@ -1258,10 +1258,10 @@ export default function Team({
           "@type": "Person",
           "name": "Faisal Orakzai",
           "jobTitle": "Founder & Chairman",
-          "worksFor": { "@type": "Organization", "name": "Orakzai.org" },
-          "description": "Faisal Orakzai is the Founder and Chairman of Orakzai.org, the digital embassy of the Orakzai nation. A visionary leader dedicated to uniting 50,000+ Orakzai families across 12 countries through education, healthcare, and digital empowerment.",
-          "url": "https://orakzai.org/team",
-          "image": "https://orakzai.org/faisal-orakzai-unitar.jpg",
+          "worksFor": { "@type": "Organization", "name": "Orakzai Foundation" },
+          "description": "Faisal Orakzai is the Founder and Chairman of Orakzai Foundation, the digital embassy of the Orakzai nation. A visionary leader dedicated to uniting 50,000+ Orakzai families across 12 countries through education, healthcare, and digital empowerment.",
+          "url": "https://www.orakzai.org/team",
+          "image": "https://www.orakzai.org/faisal-orakzai-unitar.jpg",
           "sameAs": ["https://www.linkedin.com/in/faisalorakzaii"],
           "nationality": "Pakistani",
           "alumniOf": "Orakzai District, Khyber Pakhtunkhwa",
@@ -1271,10 +1271,10 @@ export default function Team({
           "@type": "Person",
           "name": "Malak Speen Gul Orakzai",
           "jobTitle": "Co-Founder & Chairman of CSR",
-          "worksFor": { "@type": "Organization", "name": "Orakzai.org" },
-          "description": "Malak Speen Gul Orakzai is the Co-Founder of Orakzai.org and Former Member of the National Assembly (MNA) for Hangu. A distinguished statesman anchoring national governance frameworks and CSR strategy for the Orakzai nation.",
-          "url": "https://orakzai.org/team",
-          "image": "https://orakzai.org/malak-speen-gul.jpg",
+          "worksFor": { "@type": "Organization", "name": "Orakzai Foundation" },
+          "description": "Malak Speen Gul Orakzai is the Co-Founder of Orakzai Foundation and Former Member of the National Assembly (MNA) for Hangu. A distinguished statesman anchoring national governance frameworks and CSR strategy for the Orakzai nation.",
+          "url": "https://www.orakzai.org/team",
+          "image": "https://www.orakzai.org/malak-speen-gul.jpg",
           "nationality": "Pakistani",
           "alumniOf": "National Assembly of Pakistan",
         },
@@ -1283,10 +1283,10 @@ export default function Team({
           "@type": "Person",
           "name": "Maria Hussain",
           "jobTitle": "Chief Executive Officer (CEO)",
-          "worksFor": { "@type": "Organization", "name": "Orakzai.org" },
-          "description": "Maria Hussain leads Orakzai.org's executive direction, organizational coordination, and strategic development.",
-          "url": "https://orakzai.org/team/mariahussain",
-          "image": "https://orakzai.org/team/maria-hussain.jpg",
+          "worksFor": { "@type": "Organization", "name": "Orakzai Foundation" },
+          "description": "Maria Hussain leads Orakzai Foundation's executive direction, organizational coordination, and strategic development.",
+          "url": "https://www.orakzai.org/team/mariahussain",
+          "image": "https://www.orakzai.org/team/maria-hussain.jpg",
           "nationality": "Pakistani",
         },
         {
@@ -1294,9 +1294,9 @@ export default function Team({
           "@type": "Person",
           "name": "Dr. Asma Orakzai",
           "jobTitle": "Director of Health Services",
-          "worksFor": { "@type": "Organization", "name": "Orakzai.org" },
-          "description": "Dr. Asma Orakzai is a Women Health Leader and clinical architect at Orakzai.org, with clinical associations at Aga Khan University Hospital. She leads telemedicine networks and maternal health systems for the Orakzai region.",
-          "url": "https://orakzai.org/team",
+          "worksFor": { "@type": "Organization", "name": "Orakzai Foundation" },
+          "description": "Dr. Asma Orakzai is a Women Health Leader and clinical architect at Orakzai Foundation, with clinical associations at Aga Khan University Hospital. She leads telemedicine networks and maternal health systems for the Orakzai region.",
+          "url": "https://www.orakzai.org/team",
           "nationality": "Pakistani",
         },
       );
@@ -1306,7 +1306,7 @@ export default function Team({
     document.head.appendChild(script);
 
     return () => {
-      document.title = "Orakzai.org — Digital Embassy";
+      document.title = "Orakzai Foundation — Digital Embassy";
       document.getElementById("team-jsonld")?.remove();
     };
   }, [view.screen]);
@@ -1342,11 +1342,11 @@ export default function Team({
             <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
               <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#A6B3A9]"><a href="/" className="transition hover:text-[#D6B44C]">Home</a><span className="text-[#D6B44C]">/</span><span className="text-[#D6B44C]">Leadership & Governance</span></nav>
               <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D6B44C] sm:text-xs">Leadership & Governance</p>
-              <h1 className="max-w-3xl font-serif text-[3rem] font-medium leading-[0.98] tracking-[-0.04em] text-[#F5F1E7] sm:text-6xl md:text-[5.2rem]">The People Behind<br /><span className="text-[#D6B44C]">Orakzai.org</span></h1>
+              <h1 className="max-w-3xl font-serif text-[3rem] font-medium leading-[0.98] tracking-[-0.04em] text-[#F5F1E7] sm:text-6xl md:text-[5.2rem]">The People Behind<br /><span className="text-[#D6B44C]">Orakzai Foundation</span></h1>
               <div className="mt-8 h-px w-24 bg-[#D6B44C]" />
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.65 }} className="border-l border-[#D6B44C]/45 pl-6 md:pl-9">
-              <p className="max-w-md font-serif text-xl leading-relaxed text-[#F5F1E7]/80 sm:text-2xl">Meet the leaders, advisors, representatives, and professionals contributing to the vision and development of Orakzai.org.</p>
+              <p className="max-w-md font-serif text-xl leading-relaxed text-[#F5F1E7]/80 sm:text-2xl">Meet the leaders, advisors, representatives, and professionals contributing to the vision and development of Orakzai Foundation.</p>
               <p className="mt-6 text-[10px] uppercase tracking-[0.24em] text-[#A6B3A9]">Five institutional pathways · One shared mission</p>
             </motion.div>
           </div>
@@ -1359,7 +1359,7 @@ export default function Team({
                 <div className="mx-auto mb-14 max-w-3xl text-center">
                   <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#D6B44C]">The institution</p>
                   <h2 className="font-serif text-4xl leading-tight text-[#F5F1E7] sm:text-5xl">Leadership with purpose.</h2>
-                  <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#A6B3A9]">Orakzai.org is structured around executive leadership, accountable governance, global representation, and departments that turn community priorities into service.</p>
+                  <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#A6B3A9]">Orakzai Foundation is structured around executive leadership, accountable governance, global representation, and departments that turn community priorities into service.</p>
                 </div>
                 <div className="mb-16 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                   <CategoryCard id="executive" index={0} onClick={() => goCategory("executive")} title="Executive Leadership" subtitle="Founder, co-founder, and CEO leadership shaping the institution’s vision, public mandate, and strategic direction." count={`${SUPREME_LEADERS.length} Executive Leaders`} />
@@ -1380,7 +1380,7 @@ export default function Team({
             {view.screen === "executive" && (
               <motion.div key="executive" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
                 <BackBar label="All Pillars" onBack={goHome} />
-                <SectionHeading eyebrow="Executive Team" title="The People Who Run Orakzai.org" description={CATEGORY_META.executive.subtitle} />
+                <SectionHeading eyebrow="Executive Team" title="The People Who Run Orakzai Foundation" description={CATEGORY_META.executive.subtitle} />
 
                 <div className="mb-16">
                   <div className="flex items-center gap-3 mb-8 justify-center">
@@ -1449,7 +1449,7 @@ export default function Team({
                 <SectionHeading
                   eyebrow={`${view.qoum} Qoum`}
                   title={`Malaks of ${view.qoum}`}
-                  description={`The tribal council representing the ${view.qoum} qoum within Orakzai.org — the direct link between this qoum's households and the Executive Team.`}
+                  description={`The tribal council representing the ${view.qoum} qoum within Orakzai Foundation — the direct link between this qoum's households and the Executive Team.`}
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
                   {QOUM_MALIKS[view.qoum].map((member, i) => (

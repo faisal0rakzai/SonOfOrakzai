@@ -407,7 +407,7 @@ function StrategicPillars() {
               letterSpacing: '0.015em',
             }}
           >
-            Orakzai.org operates through ten strategic pillars — each one a dedicated institution
+            Orakzai Foundation operates through ten strategic pillars — each one a dedicated institution
             in itself — spanning migrant welfare protection, rights advocacy, global education, 
             humanitarian relief, economic innovation, diaspora connectivity, frontline healthcare 
             access, women's empowerment, youth & sports development, and clean water access.

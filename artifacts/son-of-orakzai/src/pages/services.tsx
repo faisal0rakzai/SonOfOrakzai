@@ -30,7 +30,7 @@ const services = [
           monthlyContribution: "2,000 PKR",
           benefits: [
             "Includes all benefits of the Basic Protection Package (Medical over 100k, Repatriation, and Funeral coverage).",
-            "Post-demise sustainable family protection fund and direct financial security grants disbursed by Orakzai.org to the dependent family."
+            "Post-demise sustainable family protection fund and direct financial security grants disbursed by Orakzai Foundation to the dependent family."
           ]
         }
       ]

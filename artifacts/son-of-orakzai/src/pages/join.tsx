@@ -46,7 +46,7 @@ const privileges = [
   {
     icon: CreditCard,
     title: "Digital Citizen Identity",
-    desc: "Official verified Orakzai.org digital membership card and a unique biometric-linked hash ID for global recognition.",
+    desc: "Official verified Orakzai Foundation digital membership card and a unique biometric-linked hash ID for global recognition.",
     color: "#a78bfa",
   },
   {
@@ -220,7 +220,7 @@ function GoldLabel({ children }: { children: React.ReactNode }) {
 function MemberCard({ data }: { data: MemberData }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [dl, setDl] = useState(false);
-  const qrValue = `https://sonoforakzai.vercel.app/verify/${data.memberId}`;
+  const qrValue = `https://www.orakzai.org/verify/${data.memberId}`;
 
   /* ────────────────────────────────────────────────
      Shared capture helper — renders card at full
@@ -430,7 +430,7 @@ function MemberCard({ data }: { data: MemberData }) {
               <div className="rounded-full overflow-hidden" style={{ width:40, height:40, border:"1.5px solid rgba(212,175,55,0.75)" }}>
                 <img src="/orakzai-org-logo.png" alt="Logo" className="w-full h-full object-cover" onError={(e)=>{(e.target as HTMLImageElement).style.display="none";}}/>
               </div>
-              <span className="text-[6px] font-bold mt-0.5 tracking-widest" style={{ color:"rgba(212,175,55,0.8)" }}>Orakzai.Org</span>
+              <span className="text-[6px] font-bold mt-0.5 tracking-widest" style={{ color:"rgba(212,175,55,0.8)" }}>Orakzai Foundation</span>
             </div>
 
             {/* Center title */}
@@ -446,7 +446,7 @@ function MemberCard({ data }: { data: MemberData }) {
                     WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", backgroundClip:"text",
                     lineHeight:1.15,
                   }}
-                >ORAKZAI.ORG</span>
+                >Orakzai Foundation</span>
                 <span style={{ color:"rgba(212,175,55,0.7)", fontSize:12, lineHeight:1 }}>←</span>
               </div>
               <div className="text-[7.5px] font-black tracking-[0.26em] mt-0.5" style={{ color:"rgba(212,175,55,0.72)" }}>
@@ -475,7 +475,7 @@ function MemberCard({ data }: { data: MemberData }) {
               <div
                 className="text-[4.5px] font-black tracking-[0.22em] whitespace-nowrap"
                 style={{ color:"rgba(212,175,55,0.35)", writingMode:"vertical-rl", transform:"rotate(180deg)", letterSpacing:"0.28em" }}
-              >VERIFIED • SECURE • GLOBAL MEMBER • DIGITAL CITIZEN • ORAKZAI.ORG •</div>
+              >VERIFIED • SECURE • GLOBAL MEMBER • DIGITAL CITIZEN • Orakzai Foundation •</div>
             </div>
 
             {/* LEFT COLUMN: photo + chip */}
@@ -671,7 +671,7 @@ function MemberCard({ data }: { data: MemberData }) {
               />
               <GoldLabel>FAISAL ORAKZAI</GoldLabel>
               <span style={{ fontSize:"clamp(5px,0.75vw,7px)", color:"rgba(255,255,255,0.38)", letterSpacing:"0.06em" }}>
-                Founder &amp; Chairman, Orakzai.org
+                Founder &amp; Chairman, Orakzai Foundation
               </span>
             </div>
 
@@ -704,7 +704,7 @@ function MemberCard({ data }: { data: MemberData }) {
                 color:"rgba(212,175,55,0.55)",
               }}
             >
-              {Array(3).fill("GLOBAL MEMBER • DIGITAL CITIZEN • SECURE • VERIFIED • TRUSTED • ORAKZAI.ORG • ").map((t,i)=>(
+              {Array(3).fill("GLOBAL MEMBER • DIGITAL CITIZEN • SECURE • VERIFIED • TRUSTED • Orakzai Foundation • ").map((t,i)=>(
                 <span key={i}>{t}</span>
               ))}
             </div>
@@ -928,7 +928,7 @@ export default function Join() {
               <br className="hidden sm:block" /> of Purpose &amp; Honor
             </h1>
             <p className="text-base sm:text-lg text-white/50 leading-relaxed max-w-2xl mx-auto mb-12">
-              Joining Orakzai.org connects you to a borderless ecosystem of legal protection, educational grants, economic empowerment, and humanitarian solidarity.
+              Joining Orakzai Foundation connects you to a borderless ecosystem of legal protection, educational grants, economic empowerment, and humanitarian solidarity.
             </p>
 
             {/* Privilege cards */}
@@ -1238,7 +1238,7 @@ export default function Join() {
                     {step === 4 && (
                       <motion.div key="s4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-5">
 
-                        <Field label="Why do you want to join Orakzai.org?" required error={errors.statement}>
+                        <Field label="Why do you want to join Orakzai Foundation?" required error={errors.statement}>
                           <textarea
                             value={f.statement}
                             onChange={(e) => setF((p) => ({ ...p, statement: e.target.value }))}
@@ -1277,7 +1277,7 @@ export default function Join() {
                           style={{ background: "rgba(212,175,55,0.03)", border: "1px solid rgba(212,175,55,0.09)" }}
                         >
                           <ShieldCheck className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: GOLD }} />
-                          By submitting, you agree to uphold the values and constitution of Orakzai.org and dedicate yourself to the betterment of the global community.
+                          By submitting, you agree to uphold the values and constitution of Orakzai Foundation and dedicate yourself to the betterment of the global community.
                         </div>
 
                       </motion.div>

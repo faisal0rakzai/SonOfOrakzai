@@ -459,8 +459,8 @@ type WalletStatus = "idle" | "connecting" | "connected" | "error";
 
 const WALLET_OPTIONS = [
   { id: "metamask", name: "MetaMask", icon: "🦊", deeplink: "https://metamask.app.link/dapp/sonoforakzai.vercel.app/donate" },
-  { id: "trust", name: "Trust Wallet", icon: "🛡️", deeplink: "https://link.trustwallet.com/open_url?coin_id=60&url=https://sonoforakzai.vercel.app/donate" },
-  { id: "coinbase", name: "Coinbase Wallet", icon: "🔵", deeplink: "https://go.cb-w.com/dapp?cb_url=https://sonoforakzai.vercel.app/donate" },
+  { id: "trust", name: "Trust Wallet", icon: "🛡️", deeplink: "https://link.trustwallet.com/open_url?coin_id=60&url=https://www.orakzai.org/donate" },
+  { id: "coinbase", name: "Coinbase Wallet", icon: "🔵", deeplink: "https://go.cb-w.com/dapp?cb_url=https://www.orakzai.org/donate" },
   { id: "injected", name: "Browser Wallet", icon: "🌐", deeplink: null },
 ];
 
@@ -511,16 +511,16 @@ function WalletModal({ onClose, onConnect }: { onClose: () => void; onConnect: (
           {/* Header */}
           <div className="px-6 pt-6 pb-4 flex items-start justify-between">
             <div className="flex items-center gap-3">
-              {/* Orakzai.Org Verified Badge */}
+              {/* Orakzai Foundation Verified Badge */}
               <div
                 className="w-12 h-12 rounded-2xl flex items-center justify-center"
                 style={{ background: "rgba(212,175,55,0.10)", border: "1px solid rgba(212,175,55,0.28)" }}
               >
-                <img src="/orakzai-org-logo.png" alt="Orakzai.Org" className="w-8 h-8 rounded-full object-cover" />
+                <img src="/orakzai-org-logo.png" alt="Orakzai Foundation" className="w-8 h-8 rounded-full object-cover" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <p className="text-white font-bold text-base" style={{ fontFamily: "'Playfair Display', serif" }}>Orakzai.Org</p>
+                  <p className="text-white font-bold text-base" style={{ fontFamily: "'Playfair Display', serif" }}>Orakzai Foundation</p>
                   <BadgeCheck className="w-4 h-4" style={{ color: "#3b82f6" }} />
                 </div>
                 <p className="text-[10px] tracking-widest uppercase" style={{ color: "rgba(212,175,55,0.55)" }}>Verified Humanitarian dApp</p>
@@ -712,7 +712,7 @@ function CryptoTab() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <p className="text-white font-bold text-sm">Connected to Orakzai.Org</p>
+              <p className="text-white font-bold text-sm">Connected to Orakzai Foundation</p>
               <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: "#3b82f6" }} />
             </div>
             <p className="text-xs font-mono mt-0.5" style={{ color: "rgba(255,255,255,0.45)" }}>{shortAddr}</p>

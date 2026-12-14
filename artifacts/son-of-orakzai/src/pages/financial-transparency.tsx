@@ -3,10 +3,10 @@ import { AlertCircle, ArrowUpRight, BarChart3, CheckCircle2, Download, FileCheck
 import { MainLayout } from "@/components/layout/main-layout";
 
 const COLORS = { forest: "#031B13", emerald: "#06271B", gold: "#D6B44C", ivory: "#F5F1E7", sage: "#A6B3A9" } as const;
-const CANONICAL = "https://orakzai.org/financial-transparency";
+const CANONICAL = "https://www.orakzai.org/financial-transparency";
 const REPORT_URL = "/Orakzai_Annual_Impact_Report_2025.pdf";
-const TITLE = "Orakzai.org Financial Transparency | Annual Report 2025";
-const DESCRIPTION = "Explore Orakzai.org financial transparency, annual financial reporting, fund allocation, expenditure disclosures, governance and 2025 accountability report.";
+const TITLE = "Orakzai Foundation Financial Transparency | Annual Report 2025";
+const DESCRIPTION = "Explore Orakzai Foundation financial transparency, annual financial reporting, fund allocation, expenditure disclosures, governance and 2025 accountability report.";
 
 const disclosures = [
   { title: "Income & funding sources", status: "Not published", detail: "A verified 2025 income statement is not currently published on this page." },
@@ -54,9 +54,9 @@ function useFinancialSeo() {
     const previousTitle = document.title;
     document.title = TITLE;
     setMeta("description", DESCRIPTION);
-    setMeta("keywords", "Orakzai.org Financial Transparency, Orakzai Annual Financial Report 2025");
+    setMeta("keywords", "Orakzai Foundation Financial Transparency, Orakzai Annual Financial Report 2025");
     setMeta("robots", "index, follow");
-    setMeta("og:type", "website", true); setMeta("og:url", CANONICAL, true); setMeta("og:title", TITLE, true); setMeta("og:description", DESCRIPTION, true); setMeta("og:site_name", "Orakzai.org", true);
+    setMeta("og:type", "website", true); setMeta("og:url", CANONICAL, true); setMeta("og:title", TITLE, true); setMeta("og:description", DESCRIPTION, true); setMeta("og:site_name", "Orakzai Foundation", true);
     setMeta("twitter:card", "summary", false); setMeta("twitter:url", CANONICAL); setMeta("twitter:title", TITLE); setMeta("twitter:description", DESCRIPTION);
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     const previousCanonical = canonical?.href;
@@ -64,9 +64,9 @@ function useFinancialSeo() {
     canonical.href = CANONICAL;
     const schema = document.createElement("script"); schema.id = "financial-transparency-jsonld"; schema.type = "application/ld+json";
     schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
-      { "@type": "Organization", "@id": "https://orakzai.org/#organization", name: "Orakzai.org", url: "https://orakzai.org" },
-      { "@type": "WebPage", "@id": `${CANONICAL}#webpage`, url: CANONICAL, name: TITLE, description: DESCRIPTION, isPartOf: { "@id": "https://orakzai.org/#website" } },
-      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://orakzai.org/" }, { "@type": "ListItem", position: 2, name: "Financial Transparency", item: CANONICAL }] },
+      { "@type": "Organization", "@id": "https://www.orakzai.org/#organization", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
+      { "@type": "WebPage", "@id": `${CANONICAL}#webpage`, url: CANONICAL, name: TITLE, description: DESCRIPTION, isPartOf: { "@id": "https://www.orakzai.org/#website" } },
+      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.orakzai.org/" }, { "@type": "ListItem", position: 2, name: "Financial Transparency", item: CANONICAL }] },
     ] });
     document.getElementById(schema.id)?.remove(); document.head.appendChild(schema);
     return () => { document.title = previousTitle; document.getElementById(schema.id)?.remove(); if (previousCanonical) canonical!.href = previousCanonical; else canonical?.remove(); };

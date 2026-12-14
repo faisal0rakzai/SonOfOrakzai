@@ -148,7 +148,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.3 }}
           className="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-10"
           style={{ color: "rgba(255,255,255,0.6)" }}>
-          Orakzai.org's Clean Water & Sanitation programme engineers sustainable water access,
+          Orakzai Foundation's Clean Water & Sanitation programme engineers sustainable water access,
           installs advanced RO filtration networks, deploys solar-powered extraction systems in
           hyper-arid zones, and constructs modern sanitation infrastructure for communities where
           clean water and dignified hygiene remain out of reach.
@@ -370,7 +370,7 @@ function LiveMetrics() {
                 WHO WASH Standards · Solar-Powered · Zero Dependency on Municipal Grids
               </p>
               <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
-                Every water infrastructure project commissioned by Orakzai.org is designed to
+                Every water infrastructure project commissioned by Orakzai Foundation is designed to
                 WHO WASH compliance standards, engineered for long-term sustainability without
                 reliance on fragile municipal supply chains, and transferred into full community
                 ownership upon handover — because water access should never have an expiry date.

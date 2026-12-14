@@ -15,10 +15,10 @@ const COLORS = {
   ivory: "#F5F1E7",
 } as const;
 
-const PAGE_TITLE = "Orakzai.org Impact Reports | Annual Impact Report 2025";
+const PAGE_TITLE = "Orakzai Foundation Impact Reports | Annual Impact Report 2025";
 const PAGE_DESCRIPTION =
-  "Explore Orakzai.org's annual impact reporting, organizational metrics, programme outcomes and 2025 financial transparency report.";
-const CANONICAL_URL = "https://orakzai.org/impact-reports";
+  "Explore Orakzai Foundation's annual impact reporting, organizational metrics, programme outcomes and 2025 financial transparency report.";
+const CANONICAL_URL = "https://www.orakzai.org/impact-reports";
 const REPORT_URL = "/Orakzai_Annual_Impact_Report_2025.pdf";
 const REPORT_DESCRIPTION =
   "Detailed financial, organizational and programme impact review for January–December 2025.";
@@ -78,13 +78,13 @@ function useImpactReportsSeo() {
     setMeta("og:url", CANONICAL_URL, true);
     setMeta("og:title", PAGE_TITLE, true);
     setMeta("og:description", PAGE_DESCRIPTION, true);
-    setMeta("og:image", "https://orakzai.org/orakzai-org-logo.png", true);
-    setMeta("og:site_name", "Orakzai.org", true);
+    setMeta("og:image", "https://www.orakzai.org/orakzai-org-logo.png", true);
+    setMeta("og:site_name", "Orakzai Foundation", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:url", CANONICAL_URL);
     setMeta("twitter:title", PAGE_TITLE);
     setMeta("twitter:description", PAGE_DESCRIPTION);
-    setMeta("twitter:image", "https://orakzai.org/orakzai-org-logo.png");
+    setMeta("twitter:image", "https://www.orakzai.org/orakzai-org-logo.png");
 
     const existingSchema = document.getElementById(
       "impact-reports-jsonld",
@@ -109,12 +109,12 @@ function useImpactReportsSeo() {
           "@id": `${CANONICAL_URL}#report-2025`,
           name: "Annual Impact Report 2025",
           description: REPORT_DESCRIPTION,
-          url: `https://orakzai.org${REPORT_URL}`,
+          url: `https://www.orakzai.org${REPORT_URL}`,
           inLanguage: "en",
           publisher: {
             "@type": "Organization",
-            name: "Orakzai.org",
-            url: "https://orakzai.org",
+            name: "Orakzai Foundation",
+            url: "https://www.orakzai.org",
           },
         },
       ],

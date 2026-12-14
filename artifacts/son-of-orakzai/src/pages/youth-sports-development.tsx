@@ -146,7 +146,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.3 }}
           className="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-10"
           style={{ color: "rgba(255,255,255,0.6)" }}>
-          Orakzai.org's Youth & Sports Development programme nurtures young global talent through
+          Orakzai Foundation's Youth & Sports Development programme nurtures young global talent through
           elite academic and athletic pathways, constructs premium grassroots sports infrastructure
           in underserved communities, and develops the next generation of leaders capable of carrying
           their communities — and their nations — forward.
@@ -369,7 +369,7 @@ function LiveMetrics() {
               </p>
               <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
                 Every programme slot, grant, and facility investment is allocated on the basis of
-                talent, need, and community impact — not connections or wealth. Orakzai.org's Youth
+                talent, need, and community impact — not connections or wealth. Orakzai Foundation's Youth
                 & Sports Development programme is the institutional meritocracy our communities
                 were never given, until now.
               </p>
@@ -433,7 +433,7 @@ function YouthProfileCard({ youthHash }: { youthHash: string }) {
           {youthHash}
         </div>
         <p className="text-xs mt-2" style={{ color: "rgba(255,255,255,0.4)" }}>
-          Present this reference to any Orakzai.org youth programme coordinator
+          Present this reference to any Orakzai Foundation youth programme coordinator
         </p>
       </div>
 
@@ -504,7 +504,7 @@ function YouthProfileCard({ youthHash }: { youthHash: string }) {
             {activeStage === 0 && "✦ Your youth profile has been securely registered. Our programme team will review your submission within 48 hours."}
             {activeStage === 1 && "✦ Our scouts and programme leads are assessing your talent profile, specialisation, and development potential."}
             {activeStage === 2 && "✦ Your profile is being matched against available grants, academy slots, and mentorship cohorts."}
-            {activeStage === 3 && "✦ Pathway activated. Welcome to the Orakzai.org Youth & Sports Development network — your coordinator will be in touch shortly."}
+            {activeStage === 3 && "✦ Pathway activated. Welcome to the Orakzai Foundation Youth & Sports Development network — your coordinator will be in touch shortly."}
           </p>
         </motion.div>
       </AnimatePresence>
@@ -804,7 +804,7 @@ function CtaBand() {
             <p className="text-sm leading-relaxed max-w-xl mx-auto mb-8"
               style={{ color: "rgba(255,255,255,0.55)" }}>
               Whether you're a young athlete, a civic leader in the making, or a tech innovator
-              without resources — Orakzai.org's Youth & Sports Development programme is your
+              without resources — Orakzai Foundation's Youth & Sports Development programme is your
               institutional gateway to the world stage. Register today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

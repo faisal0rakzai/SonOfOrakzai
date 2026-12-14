@@ -29,7 +29,7 @@ const announcements = [
   {
     date: "June 30, 2026",
     title: "Emergency Relief Fund Activated — Flood Response, South Orakzai",
-    body: "In response to recent flooding, Orakzai.org has activated its Emergency Relief Fund. Donations are being directed to affected families immediately. Bank details available on the Donate page.",
+    body: "In response to recent flooding, Orakzai Foundation has activated its Emergency Relief Fund. Donations are being directed to affected families immediately. Bank details available on the Donate page.",
     tag: "Relief",
   },
   {
@@ -40,8 +40,8 @@ const announcements = [
   },
   {
     date: "May 28, 2026",
-    title: "Orakzai.org Launches Official Mobile App — Beta Testing",
-    body: "We are pleased to announce the beta launch of the Orakzai.org mobile application for Android and iOS. Beta testers can register via the membership portal.",
+    title: "Orakzai Foundation Launches Official Mobile App — Beta Testing",
+    body: "We are pleased to announce the beta launch of the Orakzai Foundation mobile application for Android and iOS. Beta testers can register via the membership portal.",
     tag: "Technology",
   },
 ];
@@ -77,7 +77,7 @@ export default function Announcements() {
               Official Announcements
             </h1>
             <p className="text-lg text-white/60 leading-relaxed">
-              Verified communications directly from Orakzai.org leadership — governance updates, programme notices, and critical alerts.
+              Verified communications directly from Orakzai Foundation leadership — governance updates, programme notices, and critical alerts.
             </p>
           </motion.div>
         </div>

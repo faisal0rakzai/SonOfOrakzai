@@ -209,7 +209,7 @@ function Hero() {
           className="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-10"
           style={{ color: "rgba(255,255,255,0.6)" }}
         >
-          Orakzai.org channels zero-interest, riba-free capital into the hands of underprivileged
+          Orakzai Foundation channels zero-interest, riba-free capital into the hands of underprivileged
           entrepreneurs, emerging technologists, and grassroots innovators worldwide — delivering
           structured micro-grants, startup incubation support, and sustainable livelihood funding
           that transforms economic potential into permanent prosperity.
@@ -519,7 +519,7 @@ function ImpactMetrics() {
             <div className="text-center md:text-left">
               <p className="font-bold text-white text-sm mb-1">Shariah-Compliant · 100% Interest-Free · Zero Hidden Fees</p>
               <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
-                Every grant and micro-loan disbursed through Orakzai.org is structured on ethical, riba-free principles.
+                Every grant and micro-loan disbursed through Orakzai Foundation is structured on ethical, riba-free principles.
                 No compounding interest, no hidden charges — capital is provided as a trust-based community investment
                 in human potential, not a profit mechanism.
               </p>

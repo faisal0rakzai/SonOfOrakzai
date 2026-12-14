@@ -443,7 +443,7 @@ function MilestoneRow({ m, index, total }: { m: typeof MILESTONES[number]; index
 ═══════════════════════════════════════════════════════════════ */
 export default function MissionVision() {
   useEffect(() => {
-    document.title = "Mission & Vision | Orakzai.org — Digital Embassy";
+    document.title = "Mission & Vision | Orakzai Foundation — Digital Embassy";
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let el = document.querySelector(sel) as HTMLMetaElement | null;
@@ -455,11 +455,11 @@ export default function MissionVision() {
       el.setAttribute("content", content);
     };
     const desc =
-      "Orakzai.org's Mission & Vision — building a sovereign digital sanctuary, funding higher education, delivering pro-bono legal aid, and forging a self-sustaining global diaspora ecosystem by 2030.";
+      "Orakzai Foundation's Mission & Vision — building a sovereign digital sanctuary, funding higher education, delivering pro-bono legal aid, and forging a self-sustaining global diaspora ecosystem by 2030.";
     setMeta("description", desc);
-    setMeta("og:title", "Mission & Vision | Orakzai.org", true);
+    setMeta("og:title", "Mission & Vision | Orakzai Foundation", true);
     setMeta("og:description", desc, true);
-    return () => { document.title = "Orakzai.org — Digital Embassy"; };
+    return () => { document.title = "Orakzai Foundation — Digital Embassy"; };
   }, []);
 
   return (
@@ -559,7 +559,7 @@ export default function MissionVision() {
               </h2>
               <GoldDivider className="mb-4" />
               <p className="text-white/52 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-                Two declarations — one of present action, one of future horizon — that together define every decision Orakzai.org makes.
+                Two declarations — one of present action, one of future horizon — that together define every decision Orakzai Foundation makes.
               </p>
             </Reveal>
 
@@ -684,7 +684,7 @@ export default function MissionVision() {
                   <GoldDivider className="mb-4" />
 
                   <p className="text-sm text-white/50 mb-10 tracking-widest uppercase">
-                    — Founding Principle, Orakzai.org
+                    — Founding Principle, Orakzai Foundation
                   </p>
 
                   <div className="flex flex-wrap gap-4 justify-center">

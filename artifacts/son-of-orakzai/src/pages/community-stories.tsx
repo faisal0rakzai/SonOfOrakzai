@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, MapPin, Quote, Send, Users } from "lucide-rea
 
 const GOLD = "#D6B44C";
 const IVORY = "#F5F1E7";
-const CANONICAL = "https://orakzai.org/community-stories";
+const CANONICAL = "https://www.orakzai.org/community-stories";
 
 const stories = [
   {
@@ -14,7 +14,7 @@ const stories = [
     location: "Orakzai District, KPK",
     role: "Scholarship Beneficiary",
     category: "Education & Scholarships",
-    story: "Thanks to the Orakzai.org education programme, I completed my engineering degree and now support my entire family. The scholarship changed not just my life, but my village's future.",
+    story: "Thanks to the Orakzai Foundation education programme, I completed my engineering degree and now support my entire family. The scholarship changed not just my life, but my village's future.",
     detail: "Aftab's story reflects the long-term value of education support: a scholarship helped him complete his engineering degree and contribute to his family and community.",
   },
   {
@@ -30,7 +30,7 @@ const stories = [
     location: "UAE Diaspora",
     role: "Diaspora Volunteer & Donor",
     category: "Diaspora Engagement",
-    story: "Living abroad, I felt disconnected from my roots. Orakzai.org gave me a real way to contribute — I helped fund a water project in my ancestral village and visited to see it completed.",
+    story: "Living abroad, I felt disconnected from my roots. Orakzai Foundation gave me a real way to contribute — I helped fund a water project in my ancestral village and visited to see it completed.",
     detail: "Dr. Imran's experience shows how diaspora members can stay connected to their communities through practical local support.",
   },
   {
@@ -38,7 +38,7 @@ const stories = [
     location: "Peshawar, KPK",
     role: "Flood Relief Recipient",
     category: "Humanitarian Relief",
-    story: "When the floods destroyed our home, Orakzai.org arrived within days. They provided food, shelter materials, and later helped us rebuild. We are forever grateful.",
+    story: "When the floods destroyed our home, Orakzai Foundation arrived within days. They provided food, shelter materials, and later helped us rebuild. We are forever grateful.",
     detail: "Hussain's testimony follows a relief journey from immediate support after flooding to help with rebuilding.",
   },
   {
@@ -71,8 +71,8 @@ export default function CommunityStories() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    const title = "Orakzai.org Community Stories | Real People, Real Impact";
-    const description = "Discover Orakzai.org community success stories covering education, humanitarian support, women's empowerment and diaspora contributions.";
+    const title = "Orakzai Foundation Community Stories | Real People, Real Impact";
+    const description = "Discover Orakzai Foundation community success stories covering education, humanitarian support, women's empowerment and diaspora contributions.";
     document.title = title;
     setMeta("description", "name", description);
     setMeta("robots", "name", "index, follow");
@@ -87,7 +87,7 @@ export default function CommunityStories() {
     setMeta("og:url", "property", CANONICAL);
     setMeta("og:title", "property", title);
     setMeta("og:description", "property", description);
-    setMeta("og:site_name", "property", "Orakzai.org");
+    setMeta("og:site_name", "property", "Orakzai Foundation");
     setMeta("twitter:card", "name", "summary");
     setMeta("twitter:url", "name", CANONICAL);
     setMeta("twitter:title", "name", title);
@@ -102,11 +102,11 @@ export default function CommunityStories() {
       name: title,
       description,
       url: CANONICAL,
-      isPartOf: { "@type": "WebSite", name: "Orakzai.org", url: "https://orakzai.org" },
+      isPartOf: { "@type": "WebSite", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://orakzai.org/" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.orakzai.org/" },
           { "@type": "ListItem", position: 2, name: "Community Stories", item: CANONICAL },
         ],
       },
@@ -174,7 +174,7 @@ export default function CommunityStories() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pb-24" aria-labelledby="submit-heading"><div className="grid gap-8 rounded-3xl p-8 md:grid-cols-[1fr_1.1fr] md:p-12" style={{ background: "linear-gradient(135deg, #06271B, #031B13)", border: "1px solid rgba(214,180,76,.22)" }}><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em]" style={{ color: GOLD }}>Your voice belongs here</p><h2 id="submit-heading" className="mb-5 text-3xl font-semibold md:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Your Story Matters</h2><p className="leading-relaxed text-white/62">Have you experienced the impact of an Orakzai.org programme? Share your story with our team. Every submission is reviewed privately and nothing is published without your permission.</p></div>{submitted ? <div className="flex items-center gap-3 rounded-2xl p-6 text-white/80" style={{ background: "rgba(214,180,76,.1)" }}><CheckCircle2 style={{ color: GOLD }} /> Thank you. Our team will review your story privately.</div> : <form onSubmit={handleSubmit} className="space-y-4"><label className="block text-sm text-white/65">Your name<input required name="name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none" /></label><label className="block text-sm text-white/65">Email (optional)<input type="email" name="email" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none" /></label><label className="block text-sm text-white/65">Your story<textarea required name="story" rows={4} className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none" /></label><label className="flex items-start gap-3 text-xs leading-relaxed text-white/55"><input required name="consent" type="checkbox" className="mt-1" /> I understand this submission will be reviewed privately and will not be published automatically.</label>{submitError && <p className="text-sm text-red-300">{submitError}</p>}<button disabled={isSubmitting} type="submit" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold disabled:opacity-60" style={{ color: "#031B13", background: GOLD }}>{isSubmitting ? "Sending…" : "Send for review"} <Send className="h-4 w-4" /></button></form>}</div></section>
+        <section className="mx-auto max-w-6xl px-6 pb-24" aria-labelledby="submit-heading"><div className="grid gap-8 rounded-3xl p-8 md:grid-cols-[1fr_1.1fr] md:p-12" style={{ background: "linear-gradient(135deg, #06271B, #031B13)", border: "1px solid rgba(214,180,76,.22)" }}><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em]" style={{ color: GOLD }}>Your voice belongs here</p><h2 id="submit-heading" className="mb-5 text-3xl font-semibold md:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Your Story Matters</h2><p className="leading-relaxed text-white/62">Have you experienced the impact of an Orakzai Foundation programme? Share your story with our team. Every submission is reviewed privately and nothing is published without your permission.</p></div>{submitted ? <div className="flex items-center gap-3 rounded-2xl p-6 text-white/80" style={{ background: "rgba(214,180,76,.1)" }}><CheckCircle2 style={{ color: GOLD }} /> Thank you. Our team will review your story privately.</div> : <form onSubmit={handleSubmit} className="space-y-4"><label className="block text-sm text-white/65">Your name<input required name="name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none" /></label><label className="block text-sm text-white/65">Email (optional)<input type="email" name="email" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none" /></label><label className="block text-sm text-white/65">Your story<textarea required name="story" rows={4} className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none" /></label><label className="flex items-start gap-3 text-xs leading-relaxed text-white/55"><input required name="consent" type="checkbox" className="mt-1" /> I understand this submission will be reviewed privately and will not be published automatically.</label>{submitError && <p className="text-sm text-red-300">{submitError}</p>}<button disabled={isSubmitting} type="submit" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold disabled:opacity-60" style={{ color: "#031B13", background: GOLD }}>{isSubmitting ? "Sending…" : "Send for review"} <Send className="h-4 w-4" /></button></form>}</div></section>
 
         {openStory && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-5" role="dialog" aria-modal="true" aria-label="Full story"><div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-8" style={{ background: "#06271B", border: "1px solid rgba(214,180,76,.35)" }}>{(() => { const story = stories.find((item) => item.name === openStory)!; return <><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em]" style={{ color: GOLD }}>{story.category}</p><h2 className="mb-2 text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>{story.name}</h2><p className="mb-7 text-sm text-white/45">{story.role} · {story.location}</p><p className="mb-5 text-lg italic leading-relaxed text-white/80">“{story.story}”</p><p className="leading-relaxed text-white/65">{story.detail}</p><button type="button" onClick={() => setOpenStory(null)} className="mt-8 rounded-full px-5 py-3 text-sm font-bold" style={{ color: "#031B13", background: GOLD }}>Close story</button></> })()}</div></div>}
       </main>

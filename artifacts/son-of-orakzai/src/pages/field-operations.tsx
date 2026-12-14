@@ -10,10 +10,10 @@ const COLORS = {
   ivory: "#F5F1E7",
 } as const;
 
-const PAGE_TITLE = "Orakzai.org Field Operations | Projects & Community Impact";
+const PAGE_TITLE = "Orakzai Foundation Field Operations | Projects & Community Impact";
 const PAGE_DESCRIPTION =
-  "Explore Orakzai.org field operations, active projects, completed initiatives and community development across six districts and four countries.";
-const CANONICAL_URL = "https://orakzai.org/field-operations";
+  "Explore Orakzai Foundation field operations, active projects, completed initiatives and community development across six districts and four countries.";
+const CANONICAL_URL = "https://www.orakzai.org/field-operations";
 
 const projects = [
   {
@@ -111,13 +111,13 @@ function useFieldOperationsSeo() {
     setMeta("og:url", CANONICAL_URL, true);
     setMeta("og:title", PAGE_TITLE, true);
     setMeta("og:description", PAGE_DESCRIPTION, true);
-    setMeta("og:image", "https://orakzai.org/orakzai-org-logo.png", true);
-    setMeta("og:site_name", "Orakzai.org", true);
+    setMeta("og:image", "https://www.orakzai.org/orakzai-org-logo.png", true);
+    setMeta("og:site_name", "Orakzai Foundation", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:url", CANONICAL_URL);
     setMeta("twitter:title", PAGE_TITLE);
     setMeta("twitter:description", PAGE_DESCRIPTION);
-    setMeta("twitter:image", "https://orakzai.org/orakzai-org-logo.png");
+    setMeta("twitter:image", "https://www.orakzai.org/orakzai-org-logo.png");
 
     const schemaId = "field-operations-jsonld";
     const existingSchema = document.getElementById(
@@ -156,8 +156,8 @@ function useFieldOperationsSeo() {
       },
       publisher: {
         "@type": "Organization",
-        name: "Orakzai.org",
-        url: "https://orakzai.org",
+        name: "Orakzai Foundation",
+        url: "https://www.orakzai.org",
       },
     });
     if (!existingSchema) document.head.appendChild(schema);

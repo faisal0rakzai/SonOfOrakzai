@@ -186,7 +186,7 @@ function Hero() {
               color: "rgba(255,255,255,0.65)",
             }}
           >
-            Education is the single most powerful instrument of change in any society. Orakzai.org operates
+            Education is the single most powerful instrument of change in any society. Orakzai Foundation operates
             a sovereign scholarship embassy — connecting exceptional, underserved talent worldwide with
             fully-funded international university pathways, cutting-edge digital skills grants, and an elite
             mentorship network built on institutional-grade leadership programs.
@@ -860,7 +860,7 @@ function ApplicationPortal() {
 
                     <div className="relative z-10 flex items-center justify-between mb-5">
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: GOLD }}>Orakzai.org Education</p>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: GOLD }}>Orakzai Foundation Education</p>
                         <p className="text-xs" style={{ color: "rgba(255,255,255,0.42)" }}>Scholarship Registry</p>
                       </div>
                       <GraduationCap className="w-8 h-8" style={{ color: GOLD }} />
@@ -1123,7 +1123,7 @@ function CtaBanner() {
             style={{ color: "rgba(255,255,255,0.56)", fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem" }}
           >
             Whether you are a top student with no financial runway, a self-taught developer seeking
-            your first grant, or a community leader ready for mentorship — Orakzai.org is your launchpad.
+            your first grant, or a community leader ready for mentorship — Orakzai Foundation is your launchpad.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">

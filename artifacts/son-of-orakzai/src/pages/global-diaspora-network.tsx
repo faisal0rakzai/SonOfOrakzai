@@ -141,7 +141,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.3 }}
           className="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-10"
           style={{ color: "rgba(255,255,255,0.6)" }}>
-          Orakzai.org's Global Diaspora Network is a sovereign institutional infrastructure connecting
+          Orakzai Foundation's Global Diaspora Network is a sovereign institutional infrastructure connecting
           overseas professionals, expatriates, and migrant laborers across six continents into a single
           collaborative ecosystem — enabling internal trade, mutual mentorship, legal coordination,
           and collective representation on the world stage.
@@ -455,7 +455,7 @@ function DiasporaPassCard({ passHash }: { passHash: string }) {
           {passHash}
         </div>
         <p className="text-xs mt-2" style={{ color: "rgba(255,255,255,0.4)" }}>
-          Your secure member reference — present this to any Orakzai.org hub worldwide
+          Your secure member reference — present this to any Orakzai Foundation hub worldwide
         </p>
       </div>
 
@@ -529,7 +529,7 @@ function DiasporaPassCard({ passHash }: { passHash: string }) {
             {activeStage === 0 && "✦ Your profile has been securely registered in the Diaspora Network intake queue."}
             {activeStage === 1 && "✦ Our team is verifying your credentials and professional affiliation."}
             {activeStage === 2 && "✦ Your profile is being indexed into the Global Member Directory — searchable by verified members."}
-            {activeStage === 3 && "✦ Diaspora Pass activated. Welcome to the Global Orakzai.org Network."}
+            {activeStage === 3 && "✦ Diaspora Pass activated. Welcome to the Global Orakzai Foundation Network."}
           </p>
         </motion.div>
       </AnimatePresence>
@@ -719,7 +719,7 @@ function HubLocations() {
     <section className="py-20 px-4 sm:px-6" style={{ background: "#010f09" }}>
       <div className="max-w-5xl mx-auto">
         <SectionHeader eyebrow="Global Presence" title="Strategic Hubs Across Six Continents"
-          subtitle="Orakzai.org maintains active coordination hubs in diaspora-dense regions worldwide — each hub functions as a physical and digital gateway into the global member network." />
+          subtitle="Orakzai Foundation maintains active coordination hubs in diaspora-dense regions worldwide — each hub functions as a physical and digital gateway into the global member network." />
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {HUBS.map((hub, i) => (
             <FadeIn key={hub.region} delay={i * 0.08}>

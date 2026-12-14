@@ -73,7 +73,7 @@ export default function Verify() {
               Digital ID Verification
             </h1>
             <p className="text-white/40 text-sm">
-              Official verification portal for Orakzai.org Global Digital Citizenship Cards
+              Official verification portal for Orakzai Foundation Global Digital Citizenship Cards
             </p>
           </motion.div>
 
@@ -131,10 +131,10 @@ export default function Verify() {
                     <div className="rounded-full overflow-hidden w-8 h-8" style={{ border: `1px solid rgba(212,175,55,0.6)` }}>
                       <img src="/orakzai-org-logo.png" alt="Logo" className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
                     </div>
-                    <span className="text-[9px] font-black tracking-[0.2em] uppercase" style={{ color: GOLD }}>Orakzai.Org</span>
+                    <span className="text-[9px] font-black tracking-[0.2em] uppercase" style={{ color: GOLD }}>Orakzai Foundation</span>
                   </div>
                   <div className="text-center">
-                    <div className="text-lg font-bold tracking-[0.15em]" style={{ fontFamily: "'Playfair Display', serif", color: GOLD }}>ORAKZAI.ORG</div>
+                    <div className="text-lg font-bold tracking-[0.15em]" style={{ fontFamily: "'Playfair Display', serif", color: GOLD }}>Orakzai Foundation</div>
                     <div className="text-[7px] tracking-[0.22em] font-black" style={{ color: "rgba(212,175,55,0.65)" }}>GLOBAL DIGITAL CITIZENSHIP CARD</div>
                   </div>
                   <div className="flex items-center gap-1 px-2.5 py-1 rounded text-[8px] font-black tracking-wider" style={{ border: `1px solid rgba(212,175,55,0.5)`, color: GOLD }}>
@@ -213,7 +213,7 @@ export default function Verify() {
                 {/* Bottom ticker */}
                 <div className="overflow-hidden" style={{ height: 16, background: "rgba(212,175,55,0.08)", borderTop: "1px solid rgba(212,175,55,0.18)" }}>
                   <div className="flex items-center h-full whitespace-nowrap" style={{ animation: "tickerScroll 20s linear infinite", fontSize: 6, fontWeight: 900, letterSpacing: "0.28em", color: "rgba(212,175,55,0.5)" }}>
-                    {Array(4).fill("GLOBAL MEMBER • DIGITAL CITIZEN • SECURE • VERIFIED • TRUSTED • ORAKZAI.ORG • ").map((t, i) => (
+                    {Array(4).fill("GLOBAL MEMBER • DIGITAL CITIZEN • SECURE • VERIFIED • TRUSTED • Orakzai Foundation • ").map((t, i) => (
                       <span key={i}>{t}</span>
                     ))}
                   </div>
@@ -223,7 +223,7 @@ export default function Verify() {
 
               {/* Bottom note */}
               <p className="text-center text-white/30 text-xs mt-6">
-                This verification is provided by Orakzai.org · Official Global Digital Citizenship Registry
+                This verification is provided by Orakzai Foundation · Official Global Digital Citizenship Registry
               </p>
             </motion.div>
           )}

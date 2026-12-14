@@ -147,7 +147,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.3 }}
           className="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-10"
           style={{ color: "rgba(255,255,255,0.6)" }}>
-          Orakzai.org's Women Empowerment & Artisans programme breaks economic barriers for women,
+          Orakzai Foundation's Women Empowerment & Artisans programme breaks economic barriers for women,
           preserves generations of traditional cultural craft, and connects grassroots artisans
           directly with global premium markets — eliminating exploitation and returning full value
           to the hands that create it.
@@ -248,7 +248,7 @@ function EmpowermentVerticals() {
         <SectionHeader
           eyebrow="Programme Architecture"
           title="Three Pillars of Women's Economic Sovereignty"
-          subtitle="From raw craft to global market — our three-vertical model takes an artisan from skill development through business formation to international fair-trade export, at every stage supported by Orakzai.org's institutional infrastructure."
+          subtitle="From raw craft to global market — our three-vertical model takes an artisan from skill development through business formation to international fair-trade export, at every stage supported by Orakzai Foundation's institutional infrastructure."
         />
         <div className="grid md:grid-cols-3 gap-6">
           {VERTICALS.map((v, i) => {
@@ -369,7 +369,7 @@ function ImpactMetrics() {
                 Zero-Commission · Fully Ethical Supply Chain · Direct Producer Pricing
               </p>
               <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
-                Every product listed on the Orakzai.org artisan marketplace is priced by the artisan,
+                Every product listed on the Orakzai Foundation artisan marketplace is priced by the artisan,
                 exported directly under fair-trade certification, and pays 100% of revenue back to
                 the creator — no platform fee, no middleman cut, no exploitation. This is the economic
                 model the artisan economy deserves.
@@ -434,7 +434,7 @@ function ArtisanRegistryCard({ craftHash }: { craftHash: string }) {
           {craftHash}
         </div>
         <p className="text-xs mt-2" style={{ color: "rgba(255,255,255,0.4)" }}>
-          Present this reference when contacting any Orakzai.org artisan coordination hub
+          Present this reference when contacting any Orakzai Foundation artisan coordination hub
         </p>
       </div>
 
@@ -504,7 +504,7 @@ function ArtisanRegistryCard({ craftHash }: { craftHash: string }) {
           className="rounded-xl p-4 text-center"
           style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}>
           <p className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>
-            {activeStage === 0 && "✦ Your artisan profile has been securely logged in the Orakzai.org registry. Our coordination team will review your application within 48 hours."}
+            {activeStage === 0 && "✦ Your artisan profile has been securely logged in the Orakzai Foundation registry. Our coordination team will review your application within 48 hours."}
             {activeStage === 1 && "✦ Your craft profile is under allocation review — our team is assessing marketplace tier, skill training pathway, and grant eligibility."}
             {activeStage === 2 && "✦ Welcome to the network. Your supply dispatch has been arranged and your digital marketplace onboarding is now active."}
           </p>
@@ -763,7 +763,7 @@ function CraftClusters() {
     <section className="py-20 px-4 sm:px-6" style={{ background: "#010f09" }}>
       <div className="max-w-5xl mx-auto">
         <SectionHeader eyebrow="Craft Heritage" title="Active Artisan Clusters by Region"
-          subtitle="Our programme is anchored in the authentic craft traditions of specific regional communities — each cluster carries centuries of inherited technique that Orakzai.org is committed to preserving and commercialising at fair value." />
+          subtitle="Our programme is anchored in the authentic craft traditions of specific regional communities — each cluster carries centuries of inherited technique that Orakzai Foundation is committed to preserving and commercialising at fair value." />
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {CLUSTERS.map((c, i) => (
             <FadeIn key={c.region} delay={i * 0.08}>
@@ -807,7 +807,7 @@ function CtaBand() {
             <p className="text-sm leading-relaxed max-w-xl mx-auto mb-8"
               style={{ color: "rgba(255,255,255,0.55)" }}>
               Whether you're an embroiderer in Swat, a jeweller in Gilgit, or a weaver in the diaspora —
-              Orakzai.org's Artisan Programme is your institutional gateway to global markets, sustainable
+              Orakzai Foundation's Artisan Programme is your institutional gateway to global markets, sustainable
               income, and the dignity your craft deserves.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -848,7 +848,7 @@ export default function WomenEmpowermentArtisans() {
           <SectionHeader
             eyebrow="Artisan Registration Portal"
             title="Register Your Craft & Access Support"
-            subtitle="Join 850+ artisans already connected to global markets through Orakzai.org. Register your profile and we will match you with the right marketplace tier, training cohort, or materials grant — within 48 hours."
+            subtitle="Join 850+ artisans already connected to global markets through Orakzai Foundation. Register your profile and we will match you with the right marketplace tier, training cohort, or materials grant — within 48 hours."
           />
           <ArtisanForm />
         </div>
