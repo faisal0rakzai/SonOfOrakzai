@@ -69,7 +69,7 @@ export default function Home() {
   return (
     <MainLayout>
       <section aria-labelledby="home-hero-title" className="relative isolate min-h-[calc(100svh-72px)] overflow-hidden bg-black text-white">
-        <img src="/pashtun-community-hero.webp" alt="Orakzai community members together" className="absolute inset-0 h-full w-full object-cover object-[68%_center]" loading="eager" fetchPriority="high" decoding="async" />
+        <img src="/hero-orakzai-community.jpg" alt="Orakzai community members gathered together" className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" fetchPriority="high" decoding="async" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/10" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" aria-hidden="true" />
         <div className="relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1440px] items-end px-5 pb-14 pt-24 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
