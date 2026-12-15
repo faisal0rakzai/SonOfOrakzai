@@ -47,12 +47,12 @@ export function Footer() {
         </div>
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 border-b border-white/10 py-14 sm:grid-cols-4 lg:gap-12">
-          {footerColumns.map((column) => <div key={column.title}><h3 className="mb-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">{column.title}</h3><ul className="space-y-4">{column.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm text-white/55 transition-colors hover:text-white">{link.label}</Link></li>)}</ul></div>)}
+          {footerColumns.map((column) => <div key={column.title}><h3 className="mb-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#76B900]">{column.title}</h3><ul className="space-y-4">{column.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm text-white/55 transition-colors hover:text-white">{link.label}</Link></li>)}</ul></div>)}
         </div>
 
         <div className="pt-16">
           <Link href="/" aria-label="Orakzai Foundation home" className="group relative block w-full overflow-hidden">
-            <span className="relative block whitespace-nowrap text-[clamp(6rem,25vw,18rem)] font-black leading-[0.74] tracking-[-0.1em] text-white transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "Inter, Arial, sans-serif" }}>Orakzai</span>
+            <span className="relative block whitespace-nowrap bg-gradient-to-b from-[#76B900] via-[#76B900] to-[#182700] bg-clip-text text-[clamp(6rem,25vw,18rem)] font-black leading-[0.74] tracking-[-0.1em] text-transparent transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "Inter, Arial, sans-serif" }}>Orakzai</span>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-black/75 via-black/30 to-transparent blur-[5px]" />
           </Link>
           <p className="mt-8 max-w-2xl font-mono text-xs leading-7 text-white/45">Orakzai Foundation connects communities through education, humanitarian assistance, opportunity and collective progress. Information on this website is provided for general informational purposes.</p>
