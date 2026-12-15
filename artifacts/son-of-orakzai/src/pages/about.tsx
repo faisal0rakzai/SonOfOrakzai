@@ -7,7 +7,7 @@ const GOLD = "#D6B44C";
 const IVORY = "#F5F1E7";
 const SAGE = "#A6B3A9";
 const FOREST = "#031B13";
-const EMERALD = "#06271B";
+const EMERALD = "#000000";
 
 const stats = [
   { value: "3,000+", label: "Years of History" },
@@ -213,78 +213,78 @@ export default function About() {
 
   return (
     <MainLayout>
-      <main className="overflow-hidden bg-[#00120B] text-white selection:bg-[#76B900] selection:text-[#00120B]">
+      <main className="overflow-hidden bg-black text-white selection:bg-[#D4AF37] selection:text-[#00120B]">
         {/* Cinematic opening — existing archive photograph, never substituted. */}
-        <section className="relative isolate min-h-[min(880px,92svh)] overflow-hidden border-b border-white/10 bg-[#00120B]">
+        <section className="relative isolate min-h-[calc(100svh-72px)] overflow-hidden border-b border-white/10 bg-black">
           <img
             src="/hero/heritage-frontier-jirga.jpeg"
             alt="Existing Orakzai Foundation heritage image representing the Jirga tradition"
             fetchPriority="high"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-45"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-45" decoding="async"
           />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,18,11,.96)_0%,rgba(0,18,11,.84)_45%,rgba(0,18,11,.30)_100%),linear-gradient(0deg,#00120B_0%,transparent_48%)]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.96)_0%,rgba(0,0,0,.84)_45%,rgba(0,0,0,.30)_100%),linear-gradient(0deg,#000_0%,transparent_48%)]" />
           <div className="absolute inset-0 -z-10 opacity-[0.10] [background-image:linear-gradient(rgba(255,255,255,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.16)_1px,transparent_1px)] [background-size:84px_84px]" />
-          <div className="relative mx-auto flex min-h-[min(880px,92svh)] max-w-[1440px] flex-col justify-end px-5 pb-16 pt-36 sm:px-8 sm:pb-20 md:px-14 md:pb-24 lg:px-20">
+          <div className="relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1440px] flex-col justify-end px-5 pb-16 pt-36 sm:px-8 sm:pb-20 md:px-14 md:pb-24 lg:px-20">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75 }} className="max-w-5xl">
-              <p className="mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#A3D75B] sm:text-xs"><span className="h-px w-9 bg-[#76B900]" />Our Story</p>
-              <h1 className="max-w-5xl font-serif text-[clamp(3.2rem,11vw,8.7rem)] font-medium leading-[.91] tracking-[-.055em] text-white">
-                Three Thousand<br /><span className="text-[#A3D75B]">Years of Orakzai</span>
+              <p className="mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#D4AF37] sm:text-xs"><span className="h-px w-9 bg-[#D4AF37]" />Our Story</p>
+              <h1 className="max-w-5xl font-serif text-[clamp(3rem,9vw,7.6rem)] font-medium leading-[.91] tracking-[-.055em] text-white">
+                Three Thousand<br /><span className="text-[#D4AF37]">Years of Orakzai</span>
               </h1>
               <div className="mt-8 grid max-w-4xl gap-7 border-t border-white/20 pt-6 sm:mt-10 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-12">
                 <p className="max-w-2xl font-serif text-lg leading-relaxed text-white/85 sm:text-xl md:text-2xl">From the sacred valleys of Tirah to the cities of the global diaspora — the complete, unbroken story of a nation that has never surrendered its identity, its dignity, or its future.</p>
-                <p className="text-[10px] uppercase leading-relaxed tracking-[0.22em] text-white/65 sm:max-w-[160px] sm:text-right">A living heritage<br /><span className="text-[#A3D75B]">·</span> A shared future</p>
+                <p className="text-[10px] uppercase leading-relaxed tracking-[0.22em] text-white/65 sm:max-w-[160px] sm:text-right">A living heritage<br /><span className="text-[#D4AF37]">·</span> A shared future</p>
               </div>
             </motion.div>
-            <div className="absolute bottom-0 right-5 hidden h-28 w-px bg-gradient-to-b from-[#76B900] to-transparent md:right-14 md:block" />
+            <div className="absolute bottom-0 right-5 hidden h-28 w-px bg-gradient-to-b from-[#D4AF37] to-transparent md:right-14 md:block" />
           </div>
         </section>
 
         {/* A compact, accessible reading guide to all eight existing chapters. */}
-        <nav aria-label="Story chapters" className="sticky top-[72px] z-30 border-b border-white/10 bg-[#00120B]/95 shadow-[0_10px_35px_rgba(0,0,0,.25)] backdrop-blur-xl md:top-[84px]">
+        <nav aria-label="Story chapters" className="sticky top-[72px] z-30 border-b border-white/10 bg-black/95 shadow-[0_10px_35px_rgba(0,0,0,.25)] backdrop-blur-xl md:top-[84px]">
           <div className="mx-auto flex max-w-[1440px] items-center gap-5 overflow-x-auto px-5 py-4 sm:px-8 md:gap-7 md:px-14 lg:px-20">
             <span className="hidden shrink-0 text-[9px] font-bold uppercase tracking-[.2em] text-white/45 lg:block">In this story</span>
-            {storyTimeline.map((item) => <a key={item.chapter} href={`#overview-${item.chapter}`} className="shrink-0 text-[10px] font-semibold tracking-[.12em] text-white/65 transition-colors hover:text-[#A3D75B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#76B900] sm:text-xs"><span className="mr-1.5 text-[#76B900]">{item.chapter}</span><span className="hidden sm:inline">{item.title}</span></a>)}
+            {storyTimeline.map((item) => <a key={item.chapter} href={`#overview-${item.chapter}`} className="shrink-0 text-[10px] font-semibold tracking-[.12em] text-white/65 transition-colors hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37] sm:text-xs"><span className="mr-1.5 text-[#D4AF37]">{item.chapter}</span><span className="hidden sm:inline">{item.title}</span></a>)}
           </div>
         </nav>
 
         {/* Introduction and original photography. */}
-        <section className="bg-[#001A10] py-20 sm:py-24 lg:py-32">
+        <section className="bg-black py-20 sm:py-24 lg:py-32">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-14 lg:px-20">
             <div className="grid gap-7 border-b border-white/10 pb-10 md:grid-cols-[.72fr_1.28fr] md:items-end md:gap-16 md:pb-14">
-              <div><p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#A3D75B]">A living archive</p><h2 className="max-w-xl font-serif text-3xl leading-[1.08] tracking-[-.025em] text-white sm:text-4xl lg:text-5xl">A story carried in landscape, language, and memory.</h2></div>
-              <p className="max-w-3xl font-serif text-lg leading-relaxed text-[#C7D3C9] sm:text-xl lg:text-2xl">From the sacred valleys of Tirah to the cities of the global diaspora — the complete, unbroken story of a nation that has never surrendered its identity, its dignity, or its future.</p>
+              <div><p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#D4AF37]">A living archive</p><h2 className="max-w-xl font-serif text-3xl leading-[1.08] tracking-[-.025em] text-white sm:text-4xl lg:text-5xl">A story carried in landscape, language, and memory.</h2></div>
+              <p className="max-w-3xl font-serif text-lg leading-relaxed text-[#D1D5DB] sm:text-xl lg:text-2xl">From the sacred valleys of Tirah to the cities of the global diaspora — the complete, unbroken story of a nation that has never surrendered its identity, its dignity, or its future.</p>
             </div>
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:grid-rows-[minmax(220px,28vw)_minmax(180px,19vw)]">
-              {heritageStories.map((story, index) => <figure key={story.title} className={`group relative isolate min-h-[230px] overflow-hidden bg-[#06271B] sm:min-h-[270px] lg:min-h-0 ${index === 0 ? "lg:col-span-7 lg:row-span-2" : index === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}>
-                <img src={story.image} alt={story.caption} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035] group-hover:brightness-110" />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#00120B]/95 via-[#00120B]/5 to-transparent" />
-                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-7"><span className="text-[9px] font-bold uppercase tracking-[.24em] text-[#A3D75B]">{story.label}</span><span className="mt-2 block font-serif text-xl text-white sm:text-2xl">{story.title}</span><span className="mt-2 block max-w-xl text-xs leading-relaxed text-white/75">{story.caption}</span>{index === 0 && <span className="mt-1 block text-xs leading-relaxed text-white/75">The Jirga tradition · collective responsibility</span>}</figcaption>
-                <span aria-hidden="true" className="absolute right-4 top-4 h-7 w-7 border-r border-t border-white/50 transition-all group-hover:right-5 group-hover:top-5 group-hover:border-[#A3D75B]" />
+              {heritageStories.map((story, index) => <figure key={story.title} className={`group relative isolate min-h-[230px] overflow-hidden bg-black sm:min-h-[270px] lg:min-h-0 ${index === 0 ? "lg:col-span-7 lg:row-span-2" : index === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}>
+                <img src={story.image} alt={story.caption} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035] group-hover:brightness-110" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#000000]/95 via-[#000000]/5 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-7"><span className="text-[9px] font-bold uppercase tracking-[.24em] text-[#D4AF37]">{story.label}</span><span className="mt-2 block font-serif text-xl text-white sm:text-2xl">{story.title}</span><span className="mt-2 block max-w-xl text-xs leading-relaxed text-white/75">{story.caption}</span>{index === 0 && <span className="mt-1 block text-xs leading-relaxed text-white/75">The Jirga tradition · collective responsibility</span>}</figcaption>
+                <span aria-hidden="true" className="absolute right-4 top-4 h-7 w-7 border-r border-t border-white/50 transition-all group-hover:right-5 group-hover:top-5 group-hover:border-[#D4AF37]" />
               </figure>)}
             </div>
           </div>
         </section>
 
         {/* Existing figures, now set as an understated institutional data band. */}
-        <section aria-label="Story in numbers" className="border-y border-white/10 bg-[#00120B]">
+        <section aria-label="Story in numbers" className="border-y border-white/10 bg-black">
           <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-white/10 px-5 sm:px-8 md:grid-cols-4 md:divide-y-0 md:px-14 lg:px-20">
-            {stats.map((stat) => <div key={stat.label} className="px-3 py-7 sm:px-6 sm:py-9"><p className="font-serif text-3xl tracking-tight text-[#A3D75B] sm:text-4xl lg:text-5xl">{stat.value}</p><p className="mt-2 text-[9px] font-semibold uppercase leading-relaxed tracking-[.16em] text-[#C7D3C9] sm:text-[10px]">{stat.label}</p></div>)}
+            {stats.map((stat) => <div key={stat.label} className="px-3 py-7 sm:px-6 sm:py-9"><p className="font-serif text-3xl tracking-tight text-[#D4AF37] sm:text-4xl lg:text-5xl">{stat.value}</p><p className="mt-2 text-[9px] font-semibold uppercase leading-relaxed tracking-[.16em] text-[#D1D5DB] sm:text-[10px]">{stat.label}</p></div>)}
           </div>
         </section>
 
         {/* Eight-chapter overview — every original item, title, era, image and description remains. */}
-        <section className="bg-[#00120B] py-20 sm:py-24 lg:py-32">
+        <section className="bg-black py-20 sm:py-24 lg:py-32">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-14 lg:px-20">
             <div className="mb-12 grid gap-6 border-b border-white/10 pb-9 md:mb-16 md:grid-cols-[.8fr_1.2fr] md:items-end md:gap-16 md:pb-12">
-              <div><p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#A3D75B]">The long view</p><h2 className="max-w-xl font-serif text-4xl leading-[1.02] tracking-[-.035em] text-white sm:text-5xl lg:text-6xl">Eight chapters of a living identity.</h2></div>
-              <p className="max-w-2xl text-base leading-relaxed text-[#C7D3C9]">A concise reading map of the story told across this page. Dates are retained only where they are already established in the source history.</p>
+              <div><p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#D4AF37]">The long view</p><h2 className="max-w-xl font-serif text-4xl leading-[1.02] tracking-[-.035em] text-white sm:text-5xl lg:text-6xl">Eight chapters of a living identity.</h2></div>
+              <p className="max-w-2xl text-base leading-relaxed text-[#D1D5DB]">A concise reading map of the story told across this page. Dates are retained only where they are already established in the source history.</p>
             </div>
-            <div className="relative ml-2 border-l border-[#76B900]/35 md:ml-4">
+            <div className="relative ml-2 border-l border-[#D4AF37]/35 md:ml-4">
               {storyTimeline.map((item, i) => <motion.article id={`overview-${item.chapter}`} key={item.chapter} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-70px" }} transition={{ duration: 0.45 }} className="relative scroll-mt-24 pb-12 pl-7 last:pb-0 sm:pl-10 md:pb-16 md:pl-12">
-                <span aria-hidden="true" className="absolute -left-[5px] top-1 h-[9px] w-[9px] rotate-45 border border-[#76B900] bg-[#00120B]" />
+                <span aria-hidden="true" className="absolute -left-[5px] top-1 h-[9px] w-[9px] rotate-45 border border-[#D4AF37] bg-black" />
                 <div className="grid gap-5 md:grid-cols-[.85fr_1.15fr] md:gap-12 lg:gap-20">
-                  <div><p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#A3D75B] sm:text-[10px]">{item.chapter}<span className="mx-2 text-white/35">/</span>{item.era}</p><h3 className="mt-3 font-serif text-2xl leading-tight text-white sm:text-3xl">{item.title}</h3></div>
-                  <div className="grid gap-4 sm:grid-cols-[170px_1fr] sm:items-start lg:grid-cols-[210px_1fr]"><img src={item.image} alt={item.title} loading="lazy" className="h-40 w-full object-cover sm:h-28 lg:h-32" /><p className="text-sm leading-[1.8] text-[#C7D3C9] sm:pt-1">{item.text}</p></div>
+                  <div><p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#D4AF37] sm:text-[10px]">{item.chapter}<span className="mx-2 text-white/35">/</span>{item.era}</p><h3 className="mt-3 font-serif text-2xl leading-tight text-white sm:text-3xl">{item.title}</h3></div>
+                  <div className="grid gap-4 sm:grid-cols-[170px_1fr] sm:items-start lg:grid-cols-[210px_1fr]"><img src={item.image} alt={item.title} loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-28 lg:h-32" /><p className="text-sm leading-[1.8] text-[#D1D5DB] sm:pt-1">{item.text}</p></div>
                 </div>
               </motion.article>)}
             </div>
@@ -292,25 +292,25 @@ export default function About() {
         </section>
 
         {/* Long-form archive — all original chapter text and quotations are rendered in source order. */}
-        <section className="border-t border-white/10 bg-[#001A10] py-20 sm:py-24 lg:py-32">
+        <section className="border-t border-white/10 bg-black py-20 sm:py-24 lg:py-32">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-14 lg:px-20">
-            <div className="mb-14 max-w-3xl sm:mb-20"><p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#A3D75B]">The archive</p><h2 className="font-serif text-4xl leading-[1.04] tracking-[-.035em] text-white sm:text-5xl lg:text-6xl">History is not behind us.</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-[#C7D3C9]">The full source chapters remain available below, edited into a calmer reading rhythm for long-form attention.</p></div>
+            <div className="mb-14 max-w-3xl sm:mb-20"><p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#D4AF37]">The archive</p><h2 className="font-serif text-4xl leading-[1.04] tracking-[-.035em] text-white sm:text-5xl lg:text-6xl">History is not behind us.</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D1D5DB]">The full source chapters remain available below, edited into a calmer reading rhythm for long-form attention.</p></div>
             <div className="space-y-16 sm:space-y-20 lg:space-y-28">
               {chapters.map((chapter, ci) => <motion.article id={`chapter-${chapter.number}`} key={chapter.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-70px" }} transition={{ duration: 0.5 }} className="grid scroll-mt-24 gap-7 border-t border-white/15 pt-7 sm:gap-10 sm:pt-9 lg:grid-cols-[.36fr_1fr] lg:gap-20">
-                <header className="lg:sticky lg:top-24 lg:self-start"><p className="font-serif text-5xl leading-none text-[#76B900] sm:text-6xl">{chapter.number}</p><p className="mt-4 text-[9px] font-bold uppercase leading-relaxed tracking-[.18em] text-[#A3D75B] sm:text-[10px]">{chapter.era}</p><h3 className="mt-3 max-w-sm font-serif text-2xl leading-tight text-white sm:text-3xl">{chapter.title}</h3><div className="mt-5 h-px w-12 bg-[#76B900]" /></header>
-                <div className="max-w-3xl"><blockquote className="mb-7 border-l-2 border-[#76B900] pl-5 font-serif text-xl leading-relaxed text-white/90 sm:mb-9 sm:text-2xl">“{chapter.pullQuote}”</blockquote><div className="space-y-5 text-[15px] leading-[1.85] text-[#C7D3C9] sm:text-base sm:leading-[1.9]">{chapter.body.map((para, pi) => <p key={pi}>{para}</p>)}</div></div>
+                <header className="lg:sticky lg:top-24 lg:self-start"><p className="font-serif text-5xl leading-none text-[#D4AF37] sm:text-6xl">{chapter.number}</p><p className="mt-4 text-[9px] font-bold uppercase leading-relaxed tracking-[.18em] text-[#D4AF37] sm:text-[10px]">{chapter.era}</p><h3 className="mt-3 max-w-sm font-serif text-2xl leading-tight text-white sm:text-3xl">{chapter.title}</h3><div className="mt-5 h-px w-12 bg-[#D4AF37]" /></header>
+                <div className="max-w-3xl"><blockquote className="mb-7 border-l-2 border-[#D4AF37] pl-5 font-serif text-xl leading-relaxed text-white/90 sm:mb-9 sm:text-2xl">“{chapter.pullQuote}”</blockquote><div className="space-y-5 text-[15px] leading-[1.85] text-[#D1D5DB] sm:text-base sm:leading-[1.9]">{chapter.body.map((para, pi) => <p key={pi}>{para}</p>)}</div></div>
               </motion.article>)}
             </div>
           </div>
         </section>
 
         {/* Existing closing invitation and routes. */}
-        <section className="relative isolate overflow-hidden border-t border-[#76B900]/20 bg-[#00120B] py-20 sm:py-24 lg:py-32">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[.14] [background-image:radial-gradient(circle_at_50%_0%,#76B900_0,transparent_48%)]" />
+        <section className="relative isolate overflow-hidden border-t border-[#D4AF37]/20 bg-black py-20 sm:py-24 lg:py-32">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[.14] [background-image:radial-gradient(circle_at_50%_0%,#D4AF37_0,transparent_48%)]" />
           <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-            <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#A3D75B]">Join the story</p><h2 className="font-serif text-4xl leading-[1.05] tracking-[-.03em] text-white sm:text-5xl lg:text-6xl">The next chapter<br /><span className="text-[#A3D75B]">is yours to write.</span></h2>
-            <div className="mx-auto my-8 h-px w-14 bg-[#76B900]" /><p className="mx-auto max-w-2xl text-base leading-relaxed text-[#C7D3C9] sm:text-lg">Three thousand years of Orakzai history brought us here. How we connect, serve, and preserve will determine the story our grandchildren inherit.</p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/join" className="inline-flex min-h-12 items-center justify-center bg-[#76B900] px-7 py-3 text-sm font-bold text-[#00120B] transition-colors hover:bg-[#A3D75B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Become a Member</Link><Link href="/donate" className="inline-flex min-h-12 items-center justify-center border border-white/35 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-[#A3D75B] hover:text-[#A3D75B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Support the Mission</Link></div>
+            <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#D4AF37]">Join the story</p><h2 className="font-serif text-4xl leading-[1.05] tracking-[-.03em] text-white sm:text-5xl lg:text-6xl">The next chapter<br /><span className="text-[#D4AF37]">is yours to write.</span></h2>
+            <div className="mx-auto my-8 h-px w-14 bg-[#D4AF37]" /><p className="mx-auto max-w-2xl text-base leading-relaxed text-[#D1D5DB] sm:text-lg">Three thousand years of Orakzai history brought us here. How we connect, serve, and preserve will determine the story our grandchildren inherit.</p>
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/join" className="inline-flex min-h-12 items-center justify-center bg-[#D4AF37] px-7 py-3 text-sm font-bold text-[#00120B] transition-colors hover:bg-[#f0d878] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Become a Member</Link><Link href="/donate" className="inline-flex min-h-12 items-center justify-center border border-white/35 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Support the Mission</Link></div>
             <p className="mt-12 font-serif text-lg text-white">One Nation. One Identity. One Shared Future.</p>
           </div>
         </section>
