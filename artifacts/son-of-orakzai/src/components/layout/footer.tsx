@@ -51,8 +51,8 @@ export function Footer() {
         </div>
 
         <div className="pt-16">
-          <Link href="/" aria-label="Orakzai Foundation home" className="group relative block w-fit overflow-hidden">
-            <span className="block text-[clamp(5rem,19vw,13rem)] font-semibold leading-[0.78] tracking-[-0.08em] text-white/95 transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Orakzai</span>
+          <Link href="/" aria-label="Orakzai Foundation home" className="group relative block w-full overflow-hidden">
+            <span className="block whitespace-nowrap text-[clamp(5.5rem,22vw,16rem)] font-bold leading-[0.76] tracking-[-0.085em] text-white transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "Inter, Arial, sans-serif" }}>Orakzai</span>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black via-black/75 to-transparent blur-[5px]" />
           </Link>
           <p className="mt-8 max-w-2xl font-mono text-xs leading-7 text-white/45">Orakzai Foundation connects communities through education, humanitarian assistance, opportunity and collective progress. Information on this website is provided for general informational purposes.</p>
