@@ -36,25 +36,31 @@ try {
     const values = [
       ["name", "description", route.description],
       ["name", "robots", route.indexable ? "index, follow" : "noindex, follow"],
-      ["name", "keywords", "Orakzai Foundation, community development, education, humanitarian support"],
+      ["name", "keywords", route.keywords?.join(", ") ?? "Orakzai Foundation, community development, education, humanitarian support"],
       ["property", "og:type", "website"],
       ["property", "og:title", route.title],
       ["property", "og:description", route.description],
       ["property", "og:url", canonical],
       ["property", "og:site_name", seo.SITE_NAME],
-      ["property", "og:image", seo.SOCIAL_IMAGE],
-      ["property", "og:image:alt", "Orakzai Foundation logo on a dark green background"],
+      ["property", "og:image", route.socialImage ?? seo.SOCIAL_IMAGE],
+      ["property", "og:image:secure_url", route.socialImage ?? seo.SOCIAL_IMAGE],
+      ["property", "og:image:alt", route.socialImageAlt ?? "Orakzai Foundation logo on a dark green background"],
+      ["property", "og:image:width", String(route.socialImageWidth ?? 1200)],
+      ["property", "og:image:height", String(route.socialImageHeight ?? 630)],
+      ["property", "og:image:type", route.socialImageType ?? "image/png"],
       ["name", "twitter:card", "summary_large_image"],
       ["name", "twitter:title", route.title],
       ["name", "twitter:description", route.description],
       ["name", "twitter:url", canonical],
-      ["name", "twitter:image", seo.SOCIAL_IMAGE],
-      ["name", "twitter:image:alt", "Orakzai Foundation logo on a dark green background"],
+      ["name", "twitter:image", route.socialImage ?? seo.SOCIAL_IMAGE],
+      ["name", "twitter:image:alt", route.socialImageAlt ?? "Orakzai Foundation logo on a dark green background"],
     ];
     for (const [attribute, name, content] of values) html = insertMeta(html, attribute, name, content);
     html = html.replace(/<link\s+rel=["']canonical["']\s+href=["'][^"']*["']\s*\/>/i, `<link rel="canonical" href="${esc(canonical)}" />`);
     const org = JSON.stringify(seo.buildOrganizationJsonLd()).replaceAll("<", "\\u003c");
     const website = JSON.stringify(seo.buildWebsiteJsonLd()).replaceAll("<", "\\u003c");
+    const story = route.path === "/about" ? JSON.stringify(seo.buildOurStoryJsonLd()).replaceAll("<", "\\u003c") : null;
+    const storyScript = story ? `\n    <script type="application/ld+json" id="story-page-jsonld">${story}</script>` : "";
     const profile = route.path === "/team/mariahussain" ? JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
@@ -67,7 +73,7 @@ try {
       worksFor: { "@id": `${seo.SITE_ORIGIN}/#organization`, "@type": "Organization", name: seo.SITE_NAME, url: `${seo.SITE_ORIGIN}/` },
     }).replaceAll("<", "\\u003c") : null;
     const profileScript = profile ? `\n    <script type="application/ld+json" id="profile-jsonld">${profile}</script>` : "";
-    const schemas = `<script type="application/ld+json" id="organization-schema">${org}</script>\n    <script type="application/ld+json" id="website-schema">${website}</script>${profileScript}`;
+    const schemas = `<script type="application/ld+json" id="organization-schema">${org}</script>\n    <script type="application/ld+json" id="website-schema">${website}</script>${storyScript}${profileScript}`;
     html = html.replace(/<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>\s*<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>/i, schemas);
     return html;
   }

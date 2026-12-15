@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Link } from "wouter";
 import { useEffect } from "react";
+import { buildOurStoryJsonLd, OUR_STORY_SEO, SITE_ORIGIN } from "@/seo";
 
 const GOLD = "#D6B44C";
 const IVORY = "#F5F1E7";
@@ -15,6 +16,16 @@ const stats = [
   { value: "4M+", label: "Global Community" },
   { value: "1", label: "Unbreakable Identity" },
 ];
+
+const heritageImageDimensions: Record<string, { width: number; height: number }> = {
+  "/hero/heritage-frontier-jirga.jpeg": { width: 800, height: 390 },
+  "/hero/heritage-tribal-elders.jpg": { width: 725, height: 960 },
+  "/hero/heritage-dost-mohammad-khan.jpg": { width: 500, height: 629 },
+  "/global-diaspora.jpg": { width: 1614, height: 1080 },
+  "/hero-community.jpg": { width: 1920, height: 1080 },
+  "/hero-youth.jpg": { width: 1920, height: 1080 },
+};
+const imageDimensionsFor = (src: string) => heritageImageDimensions[src] ?? { width: 1200, height: 630 };
 
 const heritageStories = [
   { image: "/hero/heritage-frontier-jirga.jpeg", label: "Living governance", title: "The Jirga tradition", caption: "An existing Orakzai Foundation heritage visual representing dialogue, diplomacy, and collective memory." },
@@ -139,9 +150,9 @@ export default function About() {
   useEffect(() => {
     const previousTitle = document.title;
     const previousValues = new Map<string, string | null>();
-    const description = "Explore the living story of the Orakzai people — from the sacred valleys of Tirah through ancestral memory, Jirga tradition, displacement, global diaspora, and the future generation.";
-    const title = "Our Story — Three Thousand Years of Orakzai | Orakzai Foundation";
-    const canonical = "https://www.orakzai.org/about";
+    const description = OUR_STORY_SEO.description;
+    const title = OUR_STORY_SEO.title;
+    const canonical = `${SITE_ORIGIN}/about`;
     const setMeta = (name: string, content: string, property = false) => {
       const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let element = document.querySelector(selector) as HTMLMetaElement | null;
@@ -150,8 +161,7 @@ export default function About() {
         property ? element.setAttribute("property", name) : element.setAttribute("name", name);
         document.head.appendChild(element);
       }
-      const key = selector;
-      if (!previousValues.has(key)) previousValues.set(key, element.getAttribute("content"));
+      if (!previousValues.has(selector)) previousValues.set(selector, element.getAttribute("content"));
       element.setAttribute("content", content);
     };
     const setCanonical = () => {
@@ -164,36 +174,36 @@ export default function About() {
       if (!previousValues.has("canonical")) previousValues.set("canonical", element.getAttribute("href"));
       element.setAttribute("href", canonical);
     };
+
     document.title = title;
     setMeta("description", description);
-    setMeta("keywords", "Orakzai history, Orakzai heritage, Tirah Valley, Orakzai culture, Jirga tradition, Pashtun heritage, Orakzai diaspora, Orakzai Foundation");
-    setMeta("og:type", "article", true);
+    setMeta("keywords", OUR_STORY_SEO.keywords.join(", "));
+    setMeta("robots", "index, follow");
+    setMeta("og:type", "website", true);
     setMeta("og:url", canonical, true);
     setMeta("og:title", title, true);
     setMeta("og:description", description, true);
-    setMeta("og:image", "https://www.orakzai.org/hero/heritage-frontier-jirga.jpeg", true);
+    setMeta("og:site_name", "Orakzai Foundation", true);
+    setMeta("og:locale", "en_US", true);
+    setMeta("og:image", OUR_STORY_SEO.socialImage, true);
+    setMeta("og:image:secure_url", OUR_STORY_SEO.socialImage, true);
+    setMeta("og:image:alt", OUR_STORY_SEO.socialImageAlt, true);
+    setMeta("og:image:width", String(OUR_STORY_SEO.socialImageWidth), true);
+    setMeta("og:image:height", String(OUR_STORY_SEO.socialImageHeight), true);
+    setMeta("og:image:type", OUR_STORY_SEO.socialImageType, true);
+    setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:url", canonical);
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
-    setMeta("twitter:image", "https://www.orakzai.org/hero/heritage-frontier-jirga.jpeg");
+    setMeta("twitter:image", OUR_STORY_SEO.socialImage);
+    setMeta("twitter:image:alt", OUR_STORY_SEO.socialImageAlt);
     setCanonical();
 
     const existingSchema = document.getElementById("story-page-jsonld");
     const schema = document.createElement("script");
     schema.id = "story-page-jsonld";
     schema.type = "application/ld+json";
-    schema.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: "Three Thousand Years of Orakzai",
-      description,
-      url: canonical,
-      image: ["https://www.orakzai.org/hero/heritage-frontier-jirga.jpeg", "https://www.orakzai.org/hero/heritage-tribal-elders.jpg"],
-      author: { "@type": "Organization", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
-      publisher: { "@type": "Organization", name: "Orakzai Foundation", logo: { "@type": "ImageObject", url: "https://www.orakzai.org/orakzai-green-icon.png" } },
-      isPartOf: { "@type": "WebSite", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
-      about: ["Orakzai history", "Tirah Valley heritage", "Orakzai culture", "Global Orakzai diaspora"]
-    });
+    schema.textContent = JSON.stringify(buildOurStoryJsonLd());
     if (existingSchema) existingSchema.replaceWith(schema); else document.head.appendChild(schema);
 
     return () => {
@@ -201,11 +211,13 @@ export default function About() {
       previousValues.forEach((value, key) => {
         if (key === "canonical") {
           const link = document.querySelector('link[rel="canonical"]');
-          if (link && value) link.setAttribute("href", value);
+          if (link && value !== null) link.setAttribute("href", value);
+          else link?.remove();
           return;
         }
         const element = document.querySelector(key) as HTMLMetaElement | null;
         if (element && value !== null) element.setAttribute("content", value);
+        else element?.remove();
       });
       document.getElementById("story-page-jsonld")?.remove();
     };
@@ -219,8 +231,13 @@ export default function About() {
           <img
             src="/hero/heritage-frontier-jirga.jpeg"
             alt="Existing Orakzai Foundation heritage image representing the Jirga tradition"
+            title="The Jirga tradition"
+            width={800}
+            height={390}
+            loading="eager"
             fetchPriority="high"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-45" decoding="async"
+            decoding="async"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-45"
           />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.96)_0%,rgba(0,0,0,.84)_45%,rgba(0,0,0,.30)_100%),linear-gradient(0deg,#000_0%,transparent_48%)]" />
           <div className="absolute inset-0 -z-10 opacity-[0.10] [background-image:linear-gradient(rgba(255,255,255,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.16)_1px,transparent_1px)] [background-size:84px_84px]" />
@@ -256,7 +273,7 @@ export default function About() {
             </div>
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:grid-rows-[minmax(220px,28vw)_minmax(180px,19vw)]">
               {heritageStories.map((story, index) => <figure key={story.title} className={`group relative isolate min-h-[230px] overflow-hidden bg-black sm:min-h-[270px] lg:min-h-0 ${index === 0 ? "lg:col-span-7 lg:row-span-2" : index === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}>
-                <img src={story.image} alt={story.caption} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035] group-hover:brightness-110" />
+                <img src={story.image} alt={story.caption} title={story.title} width={imageDimensionsFor(story.image).width} height={imageDimensionsFor(story.image).height} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035] group-hover:brightness-110" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#000000]/95 via-[#000000]/5 to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-7"><span className="text-[9px] font-bold uppercase tracking-[.24em] text-[#D4AF37]">{story.label}</span><span className="mt-2 block font-serif text-xl text-white sm:text-2xl">{story.title}</span><span className="mt-2 block max-w-xl text-xs leading-relaxed text-white/75">{story.caption}</span>{index === 0 && <span className="mt-1 block text-xs leading-relaxed text-white/75">The Jirga tradition · collective responsibility</span>}</figcaption>
                 <span aria-hidden="true" className="absolute right-4 top-4 h-7 w-7 border-r border-t border-white/50 transition-all group-hover:right-5 group-hover:top-5 group-hover:border-[#D4AF37]" />
@@ -284,7 +301,7 @@ export default function About() {
                 <span aria-hidden="true" className="absolute -left-[5px] top-1 h-[9px] w-[9px] rotate-45 border border-[#D4AF37] bg-black" />
                 <div className="grid gap-5 md:grid-cols-[.85fr_1.15fr] md:gap-12 lg:gap-20">
                   <div><p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#D4AF37] sm:text-[10px]">{item.chapter}<span className="mx-2 text-white/35">/</span>{item.era}</p><h3 className="mt-3 font-serif text-2xl leading-tight text-white sm:text-3xl">{item.title}</h3></div>
-                  <div className="grid gap-4 sm:grid-cols-[170px_1fr] sm:items-start lg:grid-cols-[210px_1fr]"><img src={item.image} alt={item.title} loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-28 lg:h-32" /><p className="text-sm leading-[1.8] text-[#D1D5DB] sm:pt-1">{item.text}</p></div>
+                  <div className="grid gap-4 sm:grid-cols-[170px_1fr] sm:items-start lg:grid-cols-[210px_1fr]"><img src={item.image} alt={item.title} title={item.title} width={imageDimensionsFor(item.image).width} height={imageDimensionsFor(item.image).height} loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-28 lg:h-32" /><p className="text-sm leading-[1.8] text-[#D1D5DB] sm:pt-1">{item.text}</p></div>
                 </div>
               </motion.article>)}
             </div>
@@ -311,6 +328,7 @@ export default function About() {
             <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#D4AF37]">Join the story</p><h2 className="font-serif text-4xl leading-[1.05] tracking-[-.03em] text-white sm:text-5xl lg:text-6xl">The next chapter<br /><span className="text-[#D4AF37]">is yours to write.</span></h2>
             <div className="mx-auto my-8 h-px w-14 bg-[#D4AF37]" /><p className="mx-auto max-w-2xl text-base leading-relaxed text-[#D1D5DB] sm:text-lg">Three thousand years of Orakzai history brought us here. How we connect, serve, and preserve will determine the story our grandchildren inherit.</p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/join" className="inline-flex min-h-12 items-center justify-center bg-[#D4AF37] px-7 py-3 text-sm font-bold text-[#00120B] transition-colors hover:bg-[#f0d878] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Become a Member</Link><Link href="/donate" className="inline-flex min-h-12 items-center justify-center border border-white/35 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Support the Mission</Link></div>
+            <nav aria-label="Related Orakzai Foundation pages" className="mt-9 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/60"><Link href="/mission-vision" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#D4AF37]">Mission and vision</Link><Link href="/global-diaspora-network" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#D4AF37]">Global diaspora network</Link><Link href="/team" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#D4AF37]">Foundation leadership</Link></nav>
             <p className="mt-12 font-serif text-lg text-white">One Nation. One Identity. One Shared Future.</p>
           </div>
         </section>

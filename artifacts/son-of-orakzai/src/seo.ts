@@ -4,6 +4,25 @@ export const SITE_DESCRIPTION =
   "Orakzai Foundation is an independent humanitarian initiative working to support vulnerable communities through humanitarian assistance, education, healthcare, legal advocacy and sustainable community development.";
 export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image-v2.png`;
 export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-green-icon.png`;
+export const OUR_STORY_SEO = {
+  title: "Orakzai History & Heritage | Our Story – Orakzai Foundation",
+  description: "Explore Orakzai history and heritage through the story of Tirah, ancestral identity, Jirga tradition, displacement and the global diaspora.",
+  keywords: [
+    "Orakzai history",
+    "History of Orakzai",
+    "Orakzai heritage",
+    "Orakzai Foundation Our Story",
+    "Orakzai ancestral history",
+    "Orakzai cultural heritage",
+    "Orakzai historical chapters",
+    "Orakzai historical archive",
+  ],
+  socialImage: `${SITE_ORIGIN}/hero/heritage-frontier-jirga.jpeg`,
+  socialImageAlt: "Orakzai Foundation heritage image representing the Jirga tradition",
+  socialImageWidth: 800,
+  socialImageHeight: 390,
+  socialImageType: "image/jpeg",
+} as const;
 
 export type RouteSeo = {
   path: string;
@@ -12,11 +31,17 @@ export type RouteSeo = {
   title: string;
   description: string;
   indexable: boolean;
+  keywords?: readonly string[];
+  socialImage?: string;
+  socialImageAlt?: string;
+  socialImageWidth?: number;
+  socialImageHeight?: number;
+  socialImageType?: string;
 };
 
 export const ROUTE_SEO: RouteSeo[] = [
   { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Humanitarian Assistance & Community Development", description: SITE_DESCRIPTION, indexable: true },
-  { path: "/about", label: "About the Foundation", section: "Foundation", title: "About Orakzai Foundation | Community Initiative", description: "Learn about Orakzai Foundation, its community-focused purpose and work connecting people through education, humanitarian support and development.", indexable: true },
+  { path: "/about", label: "Our Story", section: "Foundation", ...OUR_STORY_SEO, indexable: true },
   { path: "/mission-vision", label: "Mission and vision", section: "Foundation", title: "Mission & Vision | Orakzai Foundation", description: "Read Orakzai Foundation’s mission and vision for education, humanitarian support, opportunity and long-term community development.", indexable: true },
   { path: "/services", label: "Services and programs", section: "Programs", title: "Programs & Services | Orakzai Foundation", description: "Explore Orakzai Foundation’s focus areas, including education, humanitarian support, healthcare, livelihoods and community development.", indexable: true },
   { path: "/emergency-medical-treatment", label: "Emergency medical treatment appeal", section: "Campaigns", title: "Help Two Injured Girls Receive Urgent Medical Treatment | Orakzai Foundation", description: "Support an emergency medical treatment appeal for two young girls. PKR 42,000 of the PKR 450,000+ target has been verified. View the campaign details and ways to help.", indexable: true },
@@ -117,5 +142,54 @@ export function buildWebsiteJsonLd() {
     name: SITE_NAME,
     url: `${SITE_ORIGIN}/`,
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function buildOurStoryJsonLd() {
+  const pageUrl = `${SITE_ORIGIN}/about`;
+  const heroImageId = `${OUR_STORY_SEO.socialImage}#image`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: OUR_STORY_SEO.title,
+        description: OUR_STORY_SEO.description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+        primaryImageOfPage: { "@id": heroImageId },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        about: [
+          { "@type": "Thing", name: "Orakzai history" },
+          { "@type": "Thing", name: "Orakzai heritage" },
+          { "@type": "Thing", name: "Tirah Valley" },
+          { "@type": "Thing", name: "Jirga tradition" },
+          { "@type": "Thing", name: "Orakzai diaspora" },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Our Story", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ImageObject",
+        "@id": heroImageId,
+        url: OUR_STORY_SEO.socialImage,
+        contentUrl: OUR_STORY_SEO.socialImage,
+        caption: "The Jirga tradition · collective responsibility",
+        description: OUR_STORY_SEO.socialImageAlt,
+        encodingFormat: OUR_STORY_SEO.socialImageType,
+        width: OUR_STORY_SEO.socialImageWidth,
+        height: OUR_STORY_SEO.socialImageHeight,
+        representativeOfPage: true,
+      },
+    ],
   };
 }
