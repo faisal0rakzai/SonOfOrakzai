@@ -1,0 +1,121 @@
+export const SITE_ORIGIN = "https://www.orakzai.org";
+export const SITE_NAME = "Orakzai Foundation";
+export const SITE_DESCRIPTION =
+  "Orakzai Foundation advances education, humanitarian support and community development through a connected global community.";
+export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image.png`;
+export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-org-logo.png`;
+
+export type RouteSeo = {
+  path: string;
+  label: string;
+  section: string;
+  title: string;
+  description: string;
+  indexable: boolean;
+};
+
+export const ROUTE_SEO: RouteSeo[] = [
+  { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Community & Humanitarian Work", description: SITE_DESCRIPTION, indexable: true },
+  { path: "/about", label: "About the Foundation", section: "Foundation", title: "About Orakzai Foundation | Community Initiative", description: "Learn about Orakzai Foundation, its community-focused purpose and work connecting people through education, humanitarian support and development.", indexable: true },
+  { path: "/mission-vision", label: "Mission and vision", section: "Foundation", title: "Mission & Vision | Orakzai Foundation", description: "Read Orakzai Foundation’s mission and vision for education, humanitarian support, opportunity and long-term community development.", indexable: true },
+  { path: "/services", label: "Services and programs", section: "Programs", title: "Programs & Services | Orakzai Foundation", description: "Explore Orakzai Foundation’s focus areas, including education, humanitarian support, healthcare, livelihoods and community development.", indexable: true },
+  { path: "/emergency-medical-treatment", label: "Emergency medical treatment appeal", section: "Campaigns", title: "Help Two Injured Girls Receive Urgent Medical Treatment | Orakzai Foundation", description: "Support an emergency medical treatment appeal for two young girls. PKR 42,000 of the PKR 450,000+ target has been verified. View the campaign details and ways to help.", indexable: true },
+  { path: "/community", label: "Community", section: "Community", title: "Community | Orakzai Foundation", description: "Explore Orakzai Foundation’s community initiatives and information for the people and diaspora it connects.", indexable: false },
+  { path: "/education-scholarships", label: "Education and scholarships", section: "Programs", title: "Education & Scholarships | Orakzai Foundation", description: "Explore Orakzai Foundation’s education and scholarship focus, including learning opportunities and support for students.", indexable: true },
+  { path: "/social-welfare-relief", label: "Social welfare and relief", section: "Programs", title: "Social Welfare & Relief | Orakzai Foundation", description: "Learn about Orakzai Foundation’s social welfare and humanitarian relief focus for community members and families.", indexable: true },
+  { path: "/rights-representation", label: "Rights and representation", section: "Programs", title: "Rights & Representation | Orakzai Foundation", description: "Read about Orakzai Foundation’s focus on legal awareness, advocacy and community representation.", indexable: true },
+  { path: "/migrant-welfare", label: "Migrant welfare", section: "Programs", title: "Migrant Welfare | Orakzai Foundation", description: "Find information about Orakzai Foundation’s migrant welfare and diaspora support program and its published application process.", indexable: true },
+  { path: "/economic-innovation-grants", label: "Economic innovation and grants", section: "Programs", title: "Economic Development & Grants | Orakzai Foundation", description: "Explore Orakzai Foundation’s published focus on entrepreneurship, economic opportunity and community development.", indexable: true },
+  { path: "/global-diaspora-network", label: "Global diaspora network", section: "Programs", title: "Global Diaspora Network | Orakzai Foundation", description: "Learn how Orakzai Foundation connects Orakzai community members and diaspora across countries and regions.", indexable: true },
+  { path: "/healthcare-infrastructure", label: "Healthcare access", section: "Programs", title: "Healthcare Access | Orakzai Foundation", description: "Read about Orakzai Foundation’s healthcare and public well-being focus for underserved communities.", indexable: true },
+  { path: "/women-empowerment-artisans", label: "Women and artisans", section: "Programs", title: "Women’s Opportunity & Artisans | Orakzai Foundation", description: "Explore Orakzai Foundation’s published focus on women’s opportunity, skills and artisan livelihoods.", indexable: true },
+  { path: "/youth-sports-development", label: "Youth and sports development", section: "Programs", title: "Youth & Sports Development | Orakzai Foundation", description: "Learn about Orakzai Foundation’s youth development, mentorship and sports focus.", indexable: true },
+  { path: "/clean-water-sanitation", label: "Clean water and sanitation", section: "Programs", title: "Clean Water & Sanitation | Orakzai Foundation", description: "Read about Orakzai Foundation’s clean water and sanitation focus and its published community support information.", indexable: true },
+  { path: "/impact", label: "Impact areas", section: "Accountability", title: "Community Impact Areas | Orakzai Foundation", description: "Explore Orakzai Foundation’s stated areas of community and humanitarian work and the information it publishes about progress.", indexable: true },
+  { path: "/impact-reports", label: "Impact reports", section: "Accountability", title: "Impact Reports | Orakzai Foundation", description: "Read Orakzai Foundation’s published reports and information about its community and humanitarian work.", indexable: true },
+  { path: "/financial-transparency", label: "Financial transparency", section: "Accountability", title: "Financial Transparency | Orakzai Foundation", description: "Review the financial transparency information and disclosures published by Orakzai Foundation.", indexable: true },
+  { path: "/field-operations", label: "Field operations", section: "Accountability", title: "Field Operations & Projects | Orakzai Foundation", description: "See the field operations and project information published by Orakzai Foundation.", indexable: true },
+  { path: "/community-stories", label: "Community stories", section: "Community", title: "Community Stories | Orakzai Foundation", description: "Read stories published on the Orakzai Foundation website about community members and local development.", indexable: false },
+  { path: "/team", label: "Leadership team", section: "Leadership", title: "Leadership Team | Orakzai Foundation", description: "Meet the people presented on Orakzai Foundation’s leadership and team pages.", indexable: true },
+  { path: "/team/mariahussain", label: "Maria Hussain", section: "Leadership", title: "Maria Hussain, Chief Executive Officer | Orakzai Foundation", description: "Read Maria Hussain’s executive profile and the leadership responsibilities described by Orakzai Foundation.", indexable: true },
+  { path: "/board-advisor", label: "Board and advisors", section: "Leadership", title: "Board & Advisors | Orakzai Foundation", description: "View the board and advisor information published by Orakzai Foundation.", indexable: true },
+  { path: "/orakzai-representative", label: "Orakzai representatives", section: "Leadership", title: "Orakzai Representatives | Orakzai Foundation", description: "View representative information published by Orakzai Foundation.", indexable: true },
+  { path: "/global-leadership", label: "Global leadership", section: "Leadership", title: "Global Leadership | Orakzai Foundation", description: "Meet the global leadership members presented on Orakzai Foundation’s website.", indexable: true },
+  { path: "/beneficiary-member", label: "Beneficiary members", section: "Community", title: "Community Membership | Orakzai Foundation", description: "Learn about community membership information published by Orakzai Foundation.", indexable: false },
+  { path: "/press-room", label: "Press room", section: "News", title: "Press Room | Orakzai Foundation", description: "Read official Orakzai Foundation announcements and press releases for media and community readers.", indexable: true },
+  { path: "/press-room/maria-hussain-appointed-ceo", label: "Maria Hussain CEO announcement", section: "News", title: "Maria Hussain Appointed CEO | Orakzai Foundation", description: "Orakzai Foundation announces Maria Hussain’s appointment as Chief Executive Officer and outlines her executive responsibilities.", indexable: true },
+  { path: "/latest-news", label: "Latest news", section: "News", title: "Latest News | Orakzai Foundation", description: "Read the latest news and articles published by Orakzai Foundation.", indexable: true },
+  { path: "/blog", label: "News and articles", section: "News", title: "News & Articles | Orakzai Foundation", description: "Browse articles and updates published on the Orakzai Foundation website.", indexable: false },
+  { path: "/events", label: "Events", section: "News", title: "Events | Orakzai Foundation", description: "Find events and community gatherings listed by Orakzai Foundation.", indexable: true },
+  { path: "/announcements", label: "Announcements", section: "News", title: "Announcements | Orakzai Foundation", description: "Read announcements published by Orakzai Foundation.", indexable: true },
+  { path: "/contact", label: "Contact", section: "Foundation", title: "Contact Orakzai Foundation", description: "Contact Orakzai Foundation using the published contact information and enquiry form.", indexable: true },
+  { path: "/site-map", label: "HTML sitemap", section: "Foundation", title: "Site Map | Orakzai Foundation", description: "Browse the main public pages on the Orakzai Foundation website.", indexable: true },
+  { path: "/join", label: "Join the community", section: "Community", title: "Join the Community | Orakzai Foundation", description: "Find the community membership information and application form published by Orakzai Foundation.", indexable: false },
+  { path: "/donate", label: "Donate", section: "Community", title: "Donation Information | Orakzai Foundation", description: "Review the donation information and available payment options shown by Orakzai Foundation.", indexable: false },
+];
+
+const routeByPath = new Map(ROUTE_SEO.map((route) => [route.path, route]));
+
+export function normalizePath(path: string): string {
+  const pathname = path.split("?")[0].split("#")[0] || "/";
+  if (pathname === "/") return "/";
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
+export function getRouteSeo(path: string): RouteSeo {
+  const normalized = normalizePath(path);
+  const exact = routeByPath.get(normalized);
+  if (exact) return exact;
+
+  const profileMatch = normalized.match(/^\/(team|board-advisor|orakzai-representative|beneficiary-member|global-leadership)\/([^/]+)$/);
+  if (profileMatch) {
+    return {
+      path: normalized,
+      label: "Leadership profile",
+      section: "Leadership",
+      title: "Leadership Profile | Orakzai Foundation",
+      description: "Read the profile information published by Orakzai Foundation.",
+      indexable: false,
+    };
+  }
+
+  if (/^\/verify\/[^/]+$/.test(normalized)) {
+    return { path: normalized, label: "Member verification", section: "Utility", title: "Member Verification | Orakzai Foundation", description: "Use Orakzai Foundation’s member verification page.", indexable: false };
+  }
+
+  return { path: normalized, label: "Page not found", section: "Utility", title: "Page Not Found | Orakzai Foundation", description: "The requested page could not be found on the Orakzai Foundation website.", indexable: false };
+}
+
+export function getIndexableRoutes(): RouteSeo[] {
+  return ROUTE_SEO.filter((route) => route.indexable);
+}
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_ORIGIN}/#organization`,
+    name: SITE_NAME,
+    url: `${SITE_ORIGIN}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: SITE_LOGO,
+    },
+    description: SITE_DESCRIPTION,
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: "info@orakzai.org",
+    },
+  };
+}
+
+export function buildWebsiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_ORIGIN}/#website`,
+    name: SITE_NAME,
+    url: `${SITE_ORIGIN}/`,
+    publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+  };
+}

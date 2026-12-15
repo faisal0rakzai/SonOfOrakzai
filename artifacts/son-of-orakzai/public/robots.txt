@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-
+Disallow: /dashboard
+Disallow: /verify/
 Sitemap: https://www.orakzai.org/sitemap.xml

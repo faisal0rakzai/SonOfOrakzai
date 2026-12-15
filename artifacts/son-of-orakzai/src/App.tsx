@@ -2,7 +2,9 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { RouteSeoHead } from "@/seo-head";
 import NotFound from "@/pages/not-found";
+import SiteMap from "@/pages/site-map";
 import Home from "@/pages/home";
 import About from "@/pages/about";
 import Services from "@/pages/services";
@@ -88,17 +90,19 @@ function Router() {
       <Route path="/events" component={Events} />
       <Route path="/announcements" component={Announcements} />
       <Route path="/contact" component={Contact} />
+      <Route path="/site-map" component={SiteMap} />
       <Route path="/dashboard" component={Dashboard} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-function App() {
+function App({ ssrPath }: { ssrPath?: string } = {}) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")} ssrPath={ssrPath ?? (typeof window === "undefined" ? "/" : window.location.pathname)}>
+          <RouteSeoHead />
           <Router />
         </WouterRouter>
         <Toaster />

@@ -363,6 +363,7 @@ export default function Community() {
     <MainLayout>
       <div className='min-h-screen bg-[#022c22] text-white pt-6 pb-20'>
         <div className='container mx-auto px-4 max-w-7xl'>
+          <h1 className='text-2xl sm:text-3xl font-bold text-white mb-5'>Orakzai Community</h1>
           <div className='grid grid-cols-1 lg:grid-cols-12 gap-6'>
 
             {/* LEFT SIDEBAR */}

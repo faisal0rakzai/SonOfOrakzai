@@ -2,14 +2,35 @@
   "buildCommand": "corepack enable && corepack prepare pnpm@10.33.3 --activate && pnpm install --frozen-lockfile=false && cd artifacts/son-of-orakzai && BASE_PATH=/ NODE_ENV=production pnpm run build",
   "outputDirectory": "artifacts/son-of-orakzai/dist/public",
   "framework": null,
+  "cleanUrls": true,
   "installCommand": "echo skip",
   "rewrites": [
     {
-      "source": "/emergency-medical-treatment",
-      "destination": "/emergency-medical-treatment/index.html"
+      "source": "/dashboard",
+      "destination": "/index.html"
     },
     {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|manus-routes\\.json$|favicon\\.svg$|favicon\\.ico$|favicon-48\\.png$|apple-touch-icon\\.png$|og-image\\.png$|hero-poster\\.jpg$).*)",
+      "source": "/verify/:memberId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/team/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/board-advisor/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/orakzai-representative/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/beneficiary-member/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/global-leadership/:slug",
       "destination": "/index.html"
     }
   ]

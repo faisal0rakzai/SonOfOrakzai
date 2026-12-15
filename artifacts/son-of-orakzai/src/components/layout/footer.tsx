@@ -318,7 +318,8 @@ export function Footer() {
           <p className="text-xs tracking-wide text-white/35">
             &copy; {new Date().getFullYear()} Orakzai Foundation — Digital Embassy. All rights reserved.
           </p>
-          <div className="text-xs tracking-wide text-white/30 md:text-right">
+          <div className="flex flex-wrap items-center gap-4 text-xs tracking-wide text-white/30 md:text-right">
+            <Link href="/site-map" className="underline decoration-white/20 underline-offset-4 hover:text-[#D4AF37]">Site map</Link>
             Powered by{' '}
             <span className="font-semibold" style={{ color: `${GOLD}88` }}>Orakzai Group</span>
           </div>

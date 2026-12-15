@@ -551,6 +551,10 @@ export default function Home() {
         <div aria-hidden="true" className="absolute inset-0">
           <img
             src="/pashtun-community-hero.webp"
+            srcSet="/pashtun-community-hero-768.webp 768w, /pashtun-community-hero-1280.webp 1280w, /pashtun-community-hero-1920.webp 1920w, /pashtun-community-hero.webp 2200w"
+            sizes="100vw"
+            width="2200"
+            height="1238"
             alt=""
             className="h-full w-full object-cover object-[70%_center] sm:object-[64%_center] lg:object-[66%_center]"
             loading="eager"

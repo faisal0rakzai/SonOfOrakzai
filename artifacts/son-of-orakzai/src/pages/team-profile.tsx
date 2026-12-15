@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion } from "framer-motion";
+import { getRouteSeo, SITE_NAME, SITE_ORIGIN } from "@/seo";
 import { MapPin, Star, Linkedin, Twitter, Globe, Mail, ArrowLeft, Crown, BadgeCheck } from "lucide-react";
 import {
   SUPREME_LEADERS, BOARD_MEMBERS, BOARD_ADVISORS, GLOBAL_LEADERSHIP,
@@ -40,12 +41,24 @@ export default function TeamProfile() {
   const member = ALL_PROFILEABLE.find((m) => (m.slug ?? toSlug(m.name)) === slug);
 
   useEffect(() => {
+    const profileUrl = `${SITE_ORIGIN}${location}`;
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = profileUrl;
+    if (!canonical.isConnected) document.head.appendChild(canonical);
+
     if (!member) {
       document.title = "Profile Not Found | Orakzai Foundation";
+      const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      if (robots) robots.content = "noindex, follow";
       return;
     }
 
-    document.title = `${member.name} — ${member.title} | Orakzai Foundation`;
+    const routeSeo = getRouteSeo(location);
+    document.title = routeSeo.path === "/team/mariahussain"
+      ? routeSeo.title
+      : `${member.name} — ${member.title} | ${SITE_NAME}`;
+    const profileTitle = document.title;
 
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -58,16 +71,20 @@ export default function TeamProfile() {
       el.setAttribute("content", content);
     };
 
-    const desc = member.bio.slice(0, 200).replace(/\n/g, " ") + "…";
+    const desc = routeSeo.path === "/team/mariahussain"
+      ? routeSeo.description
+      : `${member.name} is listed as ${member.title} on the Orakzai Foundation website.`;
+    const imageUrl = `${SITE_ORIGIN}${member.photo}`;
     setMeta("description", desc);
-    setMeta("keywords", `${member.name}, Orakzai, ${member.title}, www.orakzai.org, Orakzai team`);
-    setMeta("og:title", `${member.name} — ${member.title} | Orakzai Foundation`, true);
+    setMeta("keywords", `${member.name}, Orakzai, ${member.title}, orakzai.org, Orakzai team`);
+    setMeta("og:title", profileTitle, true);
     setMeta("og:description", desc, true);
-    setMeta("og:image", `https://www.orakzai.org${member.photo}`, true);
-    setMeta("og:url", `https://www.orakzai.org${pillarBase}/${slug}`, true);
-    setMeta("twitter:title", `${member.name} | Orakzai Foundation`);
+    setMeta("og:image", imageUrl, true);
+    setMeta("og:url", profileUrl, true);
+    setMeta("twitter:title", profileTitle);
     setMeta("twitter:description", desc);
-    setMeta("twitter:image", `https://www.orakzai.org${member.photo}`);
+    setMeta("twitter:url", profileUrl);
+    setMeta("twitter:image", imageUrl);
 
     // JSON-LD Person
     const existing = document.getElementById("profile-jsonld");
@@ -81,9 +98,10 @@ export default function TeamProfile() {
       "name": member.name,
       "jobTitle": member.title,
       "description": member.bio.replace(/\n/g, " "),
-      "image": `https://www.orakzai.org${member.photo}`,
-      "url": `https://www.orakzai.org${pillarBase}/${slug}`,
-      "worksFor": { "@type": "Organization", "name": "Orakzai Foundation", "url": "https://www.orakzai.org" },
+      "@id": `${profileUrl}#person`,
+      "image": imageUrl,
+      "url": profileUrl,
+      "worksFor": { "@id": `${SITE_ORIGIN}/#organization`, "@type": "Organization", "name": SITE_NAME, "url": `${SITE_ORIGIN}/` },
       ...(member.linkedin && member.linkedin !== "#" ? { "sameAs": [member.linkedin] } : {}),
       ...(member.location ? { "address": { "@type": "PostalAddress", "addressLocality": member.location } } : {}),
     });
