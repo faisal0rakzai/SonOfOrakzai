@@ -1,4 +1,3 @@
-import { Link } from "wouter";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 function FacebookIcon() { return <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" /></svg>; }
@@ -31,8 +30,8 @@ export function Footer() {
           <h2 className="text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Build a stronger future, together.</h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-white/55">Explore the work, people and ideas shaping a more connected Orakzai community.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/services" className="group flex min-h-14 flex-1 items-center justify-between rounded-full border border-white/20 px-6 text-sm text-white transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] sm:max-w-[300px]">Explore our work <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
-            <Link href="/contact" className="group flex min-h-14 flex-1 items-center justify-between rounded-full border border-white/20 px-6 text-sm text-white transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] sm:max-w-[300px]">Start a conversation <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
+            <a href="/services" className="group flex min-h-14 flex-1 items-center justify-between rounded-full border border-white/20 px-6 text-sm text-white transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] sm:max-w-[300px]">Explore our work <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
+            <a href="/contact" className="group flex min-h-14 flex-1 items-center justify-between rounded-full border border-white/20 px-6 text-sm text-white transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] sm:max-w-[300px]">Start a conversation <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
           </div>
         </div>
 
@@ -47,16 +46,16 @@ export function Footer() {
         </div>
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 border-b border-white/10 py-14 sm:grid-cols-4 lg:gap-12">
-          {footerColumns.map((column) => <div key={column.title}><h3 className="mb-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#76B900]">{column.title}</h3><ul className="space-y-4">{column.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm text-white/55 transition-colors hover:text-white">{link.label}</Link></li>)}</ul></div>)}
+          {footerColumns.map((column) => <div key={column.title}><h3 className="mb-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#76B900]">{column.title}</h3><ul className="space-y-4">{column.links.map((link) => <li key={link.href}><a href={link.href} className="text-sm text-white/55 transition-colors hover:text-white">{link.label}</a></li>)}</ul></div>)}
         </div>
 
         <div className="pt-16">
-          <Link href="/" aria-label="Orakzai Foundation home" className="group relative block w-full overflow-hidden">
+          <a href="/" aria-label="Orakzai Foundation home" className="group relative block w-full overflow-hidden">
             <span className="relative block whitespace-nowrap bg-gradient-to-b from-[#76B900] via-[#76B900] to-[#182700] bg-clip-text text-[clamp(6rem,25vw,18rem)] font-black leading-[0.74] tracking-[-0.1em] text-transparent transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "Inter, Arial, sans-serif" }}>Orakzai</span>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-black/75 via-black/30 to-transparent blur-[5px]" />
-          </Link>
+          </a>
           <p className="mt-8 max-w-2xl font-mono text-xs leading-7 text-white/45">Orakzai Foundation connects communities through education, humanitarian assistance, opportunity and collective progress. Information on this website is provided for general informational purposes.</p>
-          <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.14em] text-white/35 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} Orakzai Foundation. All rights reserved.</span><span className="flex items-center gap-5"><a href="tel:+923360854603" className="inline-flex items-center gap-2 hover:text-white"><Phone className="h-3 w-3" /> +92 336 0854603</a><Link href="/site-map" className="hover:text-white">Site map</Link></span></div>
+          <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.14em] text-white/35 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} Orakzai Foundation. All rights reserved.</span><span className="flex items-center gap-5"><a href="tel:+923360854603" className="inline-flex items-center gap-2 hover:text-white"><Phone className="h-3 w-3" /> +92 336 0854603</a><a href="/site-map" className="hover:text-white">Site map</a></span></div>
         </div>
       </div>
     </footer>
