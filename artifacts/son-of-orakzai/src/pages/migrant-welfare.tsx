@@ -133,11 +133,11 @@ function usePortalSeo() {
     setMeta("og:url", CANONICAL, true);
     setMeta("og:type", "website", true);
     setMeta("og:site_name", "Orakzai Foundation", true);
-    setMeta("og:image", "https://www.orakzai.org/orakzai-org-logo.png", true);
+    setMeta("og:image", "https://www.orakzai.org/orakzai-green-icon.png", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", TITLE);
     setMeta("twitter:description", DESCRIPTION);
-    setMeta("twitter:image", "https://www.orakzai.org/orakzai-org-logo.png");
+    setMeta("twitter:image", "https://www.orakzai.org/orakzai-green-icon.png");
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     const oldCanonical = canonical?.href;
     if (!canonical) {
@@ -152,7 +152,7 @@ function usePortalSeo() {
     schema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "Organization", name: "Orakzai Foundation", url: "https://www.orakzai.org", logo: "https://www.orakzai.org/orakzai-org-logo.png" },
+        { "@type": "Organization", name: "Orakzai Foundation", url: "https://www.orakzai.org", logo: "https://www.orakzai.org/orakzai-green-icon.png" },
         { "@type": "WebPage", url: CANONICAL, name: TITLE, description: DESCRIPTION, isPartOf: { "@type": "WebSite", name: "Orakzai Foundation", url: "https://www.orakzai.org" } },
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.orakzai.org/" }, { "@type": "ListItem", position: 2, name: "Migrant Welfare", item: CANONICAL }] },
       ],

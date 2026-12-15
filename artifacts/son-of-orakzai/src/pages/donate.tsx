@@ -516,7 +516,7 @@ function WalletModal({ onClose, onConnect }: { onClose: () => void; onConnect: (
                 className="w-12 h-12 rounded-2xl flex items-center justify-center"
                 style={{ background: "rgba(212,175,55,0.10)", border: "1px solid rgba(212,175,55,0.28)" }}
               >
-                <img src="/orakzai-org-logo.png" alt="Orakzai Foundation" className="w-8 h-8 rounded-full object-cover" />
+                <img src="/orakzai-green-icon.png" alt="Orakzai Foundation" className="w-8 h-8 rounded-full object-cover" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">

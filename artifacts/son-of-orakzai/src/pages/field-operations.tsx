@@ -111,13 +111,13 @@ function useFieldOperationsSeo() {
     setMeta("og:url", CANONICAL_URL, true);
     setMeta("og:title", PAGE_TITLE, true);
     setMeta("og:description", PAGE_DESCRIPTION, true);
-    setMeta("og:image", "https://www.orakzai.org/orakzai-org-logo.png", true);
+    setMeta("og:image", "https://www.orakzai.org/orakzai-green-icon.png", true);
     setMeta("og:site_name", "Orakzai Foundation", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:url", CANONICAL_URL);
     setMeta("twitter:title", PAGE_TITLE);
     setMeta("twitter:description", PAGE_DESCRIPTION);
-    setMeta("twitter:image", "https://www.orakzai.org/orakzai-org-logo.png");
+    setMeta("twitter:image", "https://www.orakzai.org/orakzai-green-icon.png");
 
     const schemaId = "field-operations-jsonld";
     const existingSchema = document.getElementById(

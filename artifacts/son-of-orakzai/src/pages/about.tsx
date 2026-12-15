@@ -190,7 +190,7 @@ export default function About() {
       url: canonical,
       image: ["https://www.orakzai.org/hero/heritage-frontier-jirga.jpeg", "https://www.orakzai.org/hero/heritage-tribal-elders.jpg"],
       author: { "@type": "Organization", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
-      publisher: { "@type": "Organization", name: "Orakzai Foundation", logo: { "@type": "ImageObject", url: "https://www.orakzai.org/orakzai-org-logo.png" } },
+      publisher: { "@type": "Organization", name: "Orakzai Foundation", logo: { "@type": "ImageObject", url: "https://www.orakzai.org/orakzai-green-icon.png" } },
       isPartOf: { "@type": "WebSite", name: "Orakzai Foundation", url: "https://www.orakzai.org" },
       about: ["Orakzai history", "Tirah Valley heritage", "Orakzai culture", "Global Orakzai diaspora"]
     });

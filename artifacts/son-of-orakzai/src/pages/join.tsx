@@ -428,7 +428,7 @@ function MemberCard({ data }: { data: MemberData }) {
             {/* Logo (top-left of header) */}
             <div className="flex flex-col items-center flex-shrink-0" style={{ width: 56 }}>
               <div className="rounded-full overflow-hidden" style={{ width:40, height:40, border:"1.5px solid rgba(212,175,55,0.75)" }}>
-                <img src="/orakzai-org-logo.png" alt="Logo" className="w-full h-full object-cover" onError={(e)=>{(e.target as HTMLImageElement).style.display="none";}}/>
+                <img src="/orakzai-green-icon.png" alt="Logo" className="w-full h-full object-cover" onError={(e)=>{(e.target as HTMLImageElement).style.display="none";}}/>
               </div>
               <span className="text-[6px] font-bold mt-0.5 tracking-widest" style={{ color:"rgba(212,175,55,0.8)" }}>Orakzai Foundation</span>
             </div>
