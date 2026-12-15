@@ -2,7 +2,7 @@ export const SITE_ORIGIN = "https://www.orakzai.org";
 export const SITE_NAME = "Orakzai Foundation";
 export const SITE_DESCRIPTION =
   "Orakzai Foundation is an independent humanitarian initiative working to support vulnerable communities through humanitarian assistance, education, healthcare, legal advocacy and sustainable community development.";
-export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image.png`;
+export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image-v2.png`;
 export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-green-icon.png`;
 
 export type RouteSeo = {
