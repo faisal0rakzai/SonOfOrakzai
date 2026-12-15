@@ -1,7 +1,7 @@
 export const SITE_ORIGIN = "https://www.orakzai.org";
 export const SITE_NAME = "Orakzai Foundation";
 export const SITE_DESCRIPTION =
-  "Orakzai Foundation advances education, humanitarian support and community development through a connected global community.";
+  "Orakzai Foundation supports education, community development, humanitarian assistance and diaspora connection for Orakzai communities in Pakistan and around the world.";
 export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-org-logo.png`;
 
@@ -15,7 +15,7 @@ export type RouteSeo = {
 };
 
 export const ROUTE_SEO: RouteSeo[] = [
-  { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Community & Humanitarian Work", description: SITE_DESCRIPTION, indexable: true },
+  { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Community & Humanitarian Action", description: SITE_DESCRIPTION, indexable: true },
   { path: "/about", label: "About the Foundation", section: "Foundation", title: "About Orakzai Foundation | Community Initiative", description: "Learn about Orakzai Foundation, its community-focused purpose and work connecting people through education, humanitarian support and development.", indexable: true },
   { path: "/mission-vision", label: "Mission and vision", section: "Foundation", title: "Mission & Vision | Orakzai Foundation", description: "Read Orakzai Foundation’s mission and vision for education, humanitarian support, opportunity and long-term community development.", indexable: true },
   { path: "/services", label: "Services and programs", section: "Programs", title: "Programs & Services | Orakzai Foundation", description: "Explore Orakzai Foundation’s focus areas, including education, humanitarian support, healthcare, livelihoods and community development.", indexable: true },
