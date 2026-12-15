@@ -139,7 +139,7 @@ export function Navbar() {
     <header
       className={cn("fixed top-0 left-0 right-0 z-50", isHome ? "transition-colors duration-300" : "transition-all duration-500")}
       style={{
-        background: isHome ? "#F5F2E8" : isScrolled ? "rgba(1,18,10,0.88)" : "rgba(1,18,10,0.22)",
+        background: isHome ? "#FFFFFF" : isScrolled ? "rgba(1,18,10,0.88)" : "rgba(1,18,10,0.22)",
         backdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
         WebkitBackdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
         borderBottom: isHome ? "1px solid rgba(0,41,29,0.12)" : isScrolled ? "1px solid rgba(212,175,55,0.20)" : "1px solid rgba(212,175,55,0.07)",
