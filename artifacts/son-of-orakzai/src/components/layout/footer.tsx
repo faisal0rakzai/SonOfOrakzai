@@ -51,9 +51,9 @@ export function Footer() {
         </div>
 
         <div className="pt-16">
-          <Link href="/" className="group inline-flex items-end gap-5">
-            <img src="/orakzai-foundation-mark.webp" alt="Orakzai Foundation logo" className="h-20 w-20 rounded-full object-contain transition-transform group-hover:scale-105" loading="lazy" />
-            <span className="pb-1 text-4xl font-semibold tracking-[-0.06em] text-white/90 sm:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Orakzai Foundation</span>
+          <Link href="/" aria-label="Orakzai Foundation home" className="group relative block w-fit overflow-hidden">
+            <span className="block text-[clamp(5rem,19vw,13rem)] font-semibold leading-[0.78] tracking-[-0.08em] text-white/95 transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Orakzai</span>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black via-black/75 to-transparent blur-[5px]" />
           </Link>
           <p className="mt-8 max-w-2xl font-mono text-xs leading-7 text-white/45">Orakzai Foundation connects communities through education, humanitarian assistance, opportunity and collective progress. Information on this website is provided for general informational purposes.</p>
           <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.14em] text-white/35 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} Orakzai Foundation. All rights reserved.</span><span className="flex items-center gap-5"><a href="tel:+923360854603" className="inline-flex items-center gap-2 hover:text-white"><Phone className="h-3 w-3" /> +92 336 0854603</a><Link href="/site-map" className="hover:text-white">Site map</Link></span></div>
