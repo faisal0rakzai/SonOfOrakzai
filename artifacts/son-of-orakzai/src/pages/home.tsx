@@ -75,7 +75,7 @@ export default function Home() {
         <div className="relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1440px] items-end px-5 pb-14 pt-24 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-6 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-[#D4AF37] sm:text-xs"><span className="h-px w-10 bg-[#D4AF37]" aria-hidden="true" />Orakzai Foundation</p>
-            <h1 id="home-hero-title" className="max-w-3xl text-[clamp(2.8rem,7vw,6.5rem)] font-medium leading-[0.98] tracking-[-0.055em]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Building a stronger future, together.</h1>
+            <h1 id="home-hero-title" className="max-w-3xl text-[clamp(2.8rem,7vw,6.5rem)] font-medium leading-[0.98] tracking-[-0.055em]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Building a Stronger and More Equitable Global Community</h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-white/78 sm:text-lg sm:leading-8">Connecting communities through education, humanitarian assistance, opportunity and collective progress.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href="/services" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#D4AF37] px-7 py-3 text-sm font-bold text-[#00120B] transition-colors hover:bg-[#f0d878] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Explore our work <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
