@@ -3,7 +3,7 @@ export const SITE_NAME = "Orakzai Foundation";
 export const SITE_DESCRIPTION =
   "Orakzai Foundation supports education, community development, humanitarian assistance and diaspora connection for Orakzai communities in Pakistan and around the world.";
 export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image.png`;
-export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-org-logo.png`;
+export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-green-icon.png`;
 
 export type RouteSeo = {
   path: string;
