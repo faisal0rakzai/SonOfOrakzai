@@ -90,6 +90,7 @@ function Router() {
       <Route path="/press-room/maria-hussain-appointed-ceo" component={PressReleaseMariaHussainCEO} />
       <Route path="/press-room" component={PressRoom} />
       <Route path="/events" component={Events} />
+      <Route path="/announcements/:slug" component={Announcements} />
       <Route path="/announcements" component={Announcements} />
       <Route path="/contact" component={Contact} />
       <Route path="/site-map" component={SiteMap} />

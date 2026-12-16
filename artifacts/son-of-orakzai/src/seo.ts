@@ -1,4 +1,5 @@
 import { newsArticles } from "./lib/news-data";
+import { announcements } from "./lib/announcement-data";
 export const SITE_ORIGIN = "https://www.orakzai.org";
 export const SITE_NAME = "Orakzai Foundation";
 export const SITE_DESCRIPTION =
@@ -124,6 +125,16 @@ const NEWS_ARTICLE_SEO: RouteSeo[] = newsArticles.map((article) => ({
   socialImageAlt: article.imageAlt,
 }));
 
+const ANNOUNCEMENT_SEO: RouteSeo[] = announcements.map((announcement) => ({
+  path: `/announcements/${announcement.slug}`,
+  label: announcement.title,
+  section: "Official Announcements",
+  title: `${announcement.title} | Orakzai Foundation`,
+  description: announcement.body,
+  indexable: true,
+  keywords: [announcement.category, "Orakzai Foundation Announcements", "Official Orakzai Foundation Updates"],
+}));
+
 export const ROUTE_SEO: RouteSeo[] = [
   { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Humanitarian Assistance & Community Development", description: SITE_DESCRIPTION, indexable: true },
   { path: "/about", label: "Our Story", section: "Foundation", ...OUR_STORY_SEO, indexable: true },
@@ -158,7 +169,8 @@ export const ROUTE_SEO: RouteSeo[] = [
   ...NEWS_ARTICLE_SEO,
   { path: "/blog", label: "News and articles", section: "News", title: "News & Articles | Orakzai Foundation", description: "Browse articles and updates published on the Orakzai Foundation website.", indexable: false },
   { path: "/events", label: "Events", section: "News", title: "Global Events & Summits | Orakzai Foundation", description: "Explore Orakzai Foundation events, global diaspora summits, community conferences, workshops and development forums.", indexable: true, keywords: ["Orakzai Foundation Events", "Global Diaspora Summits", "Orakzai Community Events", "Community Development Conferences", "Global Community Summits", "Diaspora Networking Events", "Khyber Pakhtunkhwa Community Events", "Humanitarian Conferences", "Youth Development Forums", "Community Workshops"] },
-  { path: "/announcements", label: "Announcements", section: "News", title: "Announcements | Orakzai Foundation", description: "Read announcements published by Orakzai Foundation.", indexable: true },
+  { path: "/announcements", label: "Announcements", section: "News", title: "Official Announcements | Orakzai Foundation", description: "Read official Orakzai Foundation announcements, leadership updates, governance notices, programme information and important public communications.", indexable: true, keywords: ["Orakzai Foundation Announcements", "Official Orakzai Foundation Updates", "Orakzai Foundation Notices", "Foundation Leadership Updates", "Governance Announcements", "Humanitarian Programme Notices", "Official Community Updates", "Organizational Statements", "Public Information Notices"] },
+  ...ANNOUNCEMENT_SEO,
   { path: "/contact", label: "Contact", section: "Foundation", title: "Contact Orakzai Foundation", description: "Contact Orakzai Foundation using the published contact information and enquiry form.", indexable: true },
   { path: "/site-map", label: "HTML sitemap", section: "Foundation", title: "Site Map | Orakzai Foundation", description: "Browse the main public pages on the Orakzai Foundation website.", indexable: true },
   { path: "/join", label: "Join the community", section: "Community", title: "Join the Community | Orakzai Foundation", description: "Find the community membership information and application form published by Orakzai Foundation.", indexable: false },
