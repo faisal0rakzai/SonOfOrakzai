@@ -21,6 +21,7 @@ function applyRouteMetadata(path: string) {
 
   document.title = route.title;
   ensureMeta("description", route.description);
+  ensureMeta("keywords", route.keywords?.join(", ") ?? "");
   ensureMeta("robots", robots);
   ensureMeta("og:type", "website", true);
   ensureMeta("og:title", route.title, true);
