@@ -83,7 +83,7 @@ export default async function handler(req: any, res: any) {
     // not a function-initialization crash or a false success.
     const [{ db }, { contactMessagesTable }] = await Promise.all([
       import("@workspace/db"),
-      import("@workspace/db/schema"),
+      import("@workspace/db/schema/contact_messages"),
     ]);
     const [saved] = await db
       .insert(contactMessagesTable)

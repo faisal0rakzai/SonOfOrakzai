@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./schema": "./src/schema/index.ts"
+    "./schema": "./src/schema/index.ts",
+    "./schema/contact_messages": "./src/schema/contact_messages.ts"
   },
   "scripts": {
     "push": "drizzle-kit push --config ./drizzle.config.ts",
