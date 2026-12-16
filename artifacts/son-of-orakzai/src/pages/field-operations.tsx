@@ -19,6 +19,7 @@ import {
   Waves,
 } from "lucide-react";
 import { MainLayout } from "@/components/layout/main-layout";
+import { buildFieldOperationsJsonLd, FIELD_OPERATIONS_SEO, SITE_ORIGIN } from "@/seo";
 
 const COLORS = {
   black: "#050505",
@@ -31,10 +32,9 @@ const COLORS = {
   border: "#292929",
 } as const;
 
-const PAGE_TITLE = "Orakzai Foundation Field Operations | Projects & Community Impact";
-const PAGE_DESCRIPTION =
-  "Explore Orakzai Foundation field operations, active projects, completed initiatives and community development across six districts and four countries.";
-const CANONICAL_URL = "https://www.orakzai.org/field-operations";
+const PAGE_TITLE = FIELD_OPERATIONS_SEO.title;
+const PAGE_DESCRIPTION = FIELD_OPERATIONS_SEO.description;
+const CANONICAL_URL = `${SITE_ORIGIN}/field-operations`;
 
 const projects = [
   {
@@ -122,19 +122,20 @@ function useFieldOperationsSeo() {
     canonical.setAttribute("href", CANONICAL_URL);
     document.title = PAGE_TITLE;
     setMeta("description", PAGE_DESCRIPTION);
+    setMeta("keywords", FIELD_OPERATIONS_SEO.keywords.join(", "));
     setMeta("robots", "index, follow");
     setMeta("og:type", "website", true);
     setMeta("og:url", CANONICAL_URL, true);
     setMeta("og:title", PAGE_TITLE, true);
     setMeta("og:description", PAGE_DESCRIPTION, true);
-    setMeta("og:image", "https://www.orakzai.org/og-image-v2.png", true);
-    setMeta("og:image:alt", "Orakzai Foundation field operations and community projects", true);
+    setMeta("og:image", FIELD_OPERATIONS_SEO.socialImage, true);
+    setMeta("og:image:alt", FIELD_OPERATIONS_SEO.socialImageAlt, true);
     setMeta("og:site_name", "Orakzai Foundation", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:url", CANONICAL_URL);
     setMeta("twitter:title", PAGE_TITLE);
     setMeta("twitter:description", PAGE_DESCRIPTION);
-    setMeta("twitter:image", "https://www.orakzai.org/og-image-v2.png");
+    setMeta("twitter:image", FIELD_OPERATIONS_SEO.socialImage);
 
     const schemaId = "field-operations-jsonld";
     const existingSchema = document.getElementById(schemaId) as HTMLScriptElement | null;
@@ -142,48 +143,7 @@ function useFieldOperationsSeo() {
     const schema = existingSchema ?? document.createElement("script");
     schema.id = schemaId;
     schema.type = "application/ld+json";
-    schema.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": `${CANONICAL_URL}#webpage`,
-          url: CANONICAL_URL,
-          name: PAGE_TITLE,
-          description: PAGE_DESCRIPTION,
-          isPartOf: { "@id": "https://www.orakzai.org/#website" },
-          publisher: { "@id": "https://www.orakzai.org/#organization" },
-          breadcrumb: { "@id": `${CANONICAL_URL}#breadcrumb` },
-          mainEntity: { "@id": `${CANONICAL_URL}#projects` },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${CANONICAL_URL}#breadcrumb`,
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.orakzai.org/" },
-            { "@type": "ListItem", position: 2, name: "Field Operations & Projects", item: CANONICAL_URL },
-          ],
-        },
-        {
-          "@type": "ItemList",
-          "@id": `${CANONICAL_URL}#projects`,
-          name: "Active and Completed Projects",
-          numberOfItems: projects.length,
-          itemListElement: projects.map((project, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            item: {
-              "@type": "CreativeWork",
-              name: project.title,
-              description: project.desc,
-              locationCreated: project.location,
-              image: `https://www.orakzai.org${project.image}`,
-              additionalProperty: { "@type": "PropertyValue", name: "Project status", value: project.status },
-            },
-          })),
-        },
-      ],
-    });
+    schema.textContent = JSON.stringify(buildFieldOperationsJsonLd());
     if (!existingSchema) document.head.appendChild(schema);
 
     return () => {
@@ -235,7 +195,7 @@ function ProjectCard({ project, index, featured = false }: { project: (typeof pr
       className={`group overflow-hidden border border-[#292929] bg-[#151515] ${featured ? "lg:grid lg:grid-cols-[1.05fr_.95fr]" : ""}`}
     >
       <div className={`relative overflow-hidden ${featured ? "min-h-[280px] lg:min-h-full" : "aspect-[16/9]"}`}>
-        <img src={project.image} alt={`${project.title} programme photography`} loading={featured ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
+        <img src={project.image} alt={`Programme photograph: ${project.title} in ${project.location}`} loading={featured ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
         <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
         <div className="absolute left-5 top-5"><StatusChip status={project.status} /></div>
       </div>
@@ -272,7 +232,7 @@ export default function FieldOperations() {
                 <p className="mt-8 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">On-the-ground programmes making a direct difference — from water infrastructure to emergency relief, education, and healthcare.</p>
                 <div className="mt-9 flex flex-wrap gap-3"><a href="#active-projects" className="inline-flex items-center gap-2 bg-[#76B900] px-5 py-3 text-sm font-bold text-black transition-transform hover:-translate-y-0.5">View project record <ArrowDownRight className="h-4 w-4" /></a><a href="/contact" className="inline-flex items-center gap-2 border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#76B900] hover:text-[#76B900]">Get in touch <ArrowUpRight className="h-4 w-4" /></a></div>
               </div>
-              <div className="border-l-2 border-[#76B900] pl-5 text-sm leading-7 text-white/65">A structured view of the active and completed projects currently published by Orakzai Foundation.</div>
+                <div className="border-l-2 border-[#76B900] pl-5 text-sm leading-7 text-white/65">A structured view of the humanitarian projects and community development initiatives currently published by Orakzai Foundation.</div>
             </div>
           </div>
         </section>
@@ -297,7 +257,7 @@ export default function FieldOperations() {
 
         <section className="bg-[#050505]" aria-labelledby="documentation-title"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28"><div className="flex flex-col justify-between gap-8 border-b border-[#292929] pb-10 lg:flex-row lg:items-end"><SectionIntro eyebrow="09 / Field documentation" title="Programme photography"><p>Existing programme imagery is presented as a visual index of the foundation’s published focus areas.</p></SectionIntro><p id="documentation-title" className="max-w-sm text-sm leading-6 text-[#A3A3A3]">Images are descriptive programme assets; no additional field claim is inferred from the photograph.</p></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[["/clean-water-sanitation.jpg", "Clean water & sanitation"], ["/healthcare-infrastructure.jpg", "Healthcare access"], ["/education-scholarships.jpg", "Education & skills"], ["/hero-relief.jpg", "Emergency relief"]].map(([src, label]) => <figure key={src} className="group overflow-hidden border border-[#292929] bg-[#151515]"><img src={src} alt={`${label} programme photography`} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-100" /><figcaption className="border-t border-[#292929] px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#A3A3A3]">{label}</figcaption></figure>)}</div></div></section>
 
-        <section className="bg-[#000000]" aria-labelledby="cta-title"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-24"><div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-end"><div><p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#76B900]">10 / Get involved</p><h2 id="cta-title" className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl">Support the work behind the record.</h2><p className="mt-6 max-w-xl text-base leading-7 text-[#A3A3A3]">Explore the foundation’s programmes, contact the team, or review the published impact and transparency information.</p></div><div className="flex flex-col gap-3 sm:flex-row lg:flex-col"><a href="/services" className="inline-flex items-center justify-between bg-[#76B900] px-5 py-3.5 text-sm font-bold text-black transition-transform hover:-translate-y-0.5">Explore programs <ChevronRight className="h-4 w-4" /></a><a href="/contact" className="inline-flex items-center justify-between border border-[#292929] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#76B900] hover:text-[#76B900]">Contact the foundation <ChevronRight className="h-4 w-4" /></a><a href="/impact-reports" className="inline-flex items-center justify-between border border-[#292929] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#76B900] hover:text-[#76B900]">Impact reports <ChevronRight className="h-4 w-4" /></a></div></div></div></section>
+        <section className="bg-[#000000]" aria-labelledby="cta-title"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-24"><div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-end"><div><p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#76B900]">10 / Get involved</p><h2 id="cta-title" className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl">Support the work behind the record.</h2><p className="mt-6 max-w-xl text-base leading-7 text-[#A3A3A3]">Explore the foundation’s programmes, contact the team, or review the published impact and transparency information.</p><nav aria-label="Related foundation pages" className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-[0.14em] text-[#A3A3A3]"><a href="/" className="transition-colors hover:text-[#76B900]">Home</a><a href="/about" className="transition-colors hover:text-[#76B900]">About</a><a href="/mission-vision" className="transition-colors hover:text-[#76B900]">Mission &amp; Vision</a><a href="/contact" className="transition-colors hover:text-[#76B900]">Get involved</a></nav></div><div className="flex flex-col gap-3 sm:flex-row lg:flex-col"><a href="/services" className="inline-flex items-center justify-between bg-[#76B900] px-5 py-3.5 text-sm font-bold text-black transition-transform hover:-translate-y-0.5">Explore programs <ChevronRight className="h-4 w-4" /></a><a href="/contact" className="inline-flex items-center justify-between border border-[#292929] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#76B900] hover:text-[#76B900]">Contact the foundation <ChevronRight className="h-4 w-4" /></a><a href="/impact-reports" className="inline-flex items-center justify-between border border-[#292929] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:border-[#76B900] hover:text-[#76B900]">Impact reports <ChevronRight className="h-4 w-4" /></a></div></div></div></section>
 
         <footer className="bg-black px-5 py-5 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-white/35 sm:px-8"><p>Orakzai Foundation · Field operations &amp; projects</p></footer>
       </main>

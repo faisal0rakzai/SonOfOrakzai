@@ -63,6 +63,26 @@ export const IMPACT_REPORTS_SEO = {
   socialImageType: "image/png",
 } as const;
 
+export const FIELD_OPERATIONS_SEO = {
+  title: "Orakzai Foundation | Field Operations & Humanitarian Projects",
+  description: "Explore Orakzai Foundation's field operations, humanitarian projects and community development initiatives, including project activities, progress and operational updates.",
+  keywords: [
+    "Orakzai Foundation Projects",
+    "Orakzai Foundation Field Operations",
+    "Humanitarian Projects",
+    "Community Development Projects",
+    "Humanitarian Field Activities",
+    "Community Support Initiatives",
+    "Orakzai Development Projects",
+    "Humanitarian Project Updates",
+  ],
+  socialImage: `${SITE_ORIGIN}/og-image-v2.png`,
+  socialImageAlt: "Orakzai Foundation field operations and humanitarian projects",
+  socialImageWidth: 1200,
+  socialImageHeight: 630,
+  socialImageType: "image/png",
+} as const;
+
 export type RouteSeo = {
   path: string;
   label: string;
@@ -98,7 +118,7 @@ export const ROUTE_SEO: RouteSeo[] = [
   { path: "/impact", label: "Impact areas", section: "Accountability", title: "Community Impact Areas | Orakzai Foundation", description: "Explore Orakzai Foundation’s stated areas of community and humanitarian work and the information it publishes about progress.", indexable: true },
   { path: "/impact-reports", label: "Impact reports and metrics", section: "Accountability", ...IMPACT_REPORTS_SEO, indexable: true },
   { path: "/financial-transparency", label: "Financial transparency", section: "Accountability", title: "Financial Transparency | Orakzai Foundation", description: "Review the financial transparency information and disclosures published by Orakzai Foundation.", indexable: true },
-  { path: "/field-operations", label: "Field operations", section: "Accountability", title: "Field Operations & Projects | Orakzai Foundation", description: "See the field operations and project information published by Orakzai Foundation.", indexable: true },
+  { path: "/field-operations", label: "Field operations", section: "Accountability", ...FIELD_OPERATIONS_SEO, indexable: true },
   { path: "/community-stories", label: "Community stories", section: "Community", title: "Community Stories | Orakzai Foundation", description: "Read stories published on the Orakzai Foundation website about community members and local development.", indexable: false },
   { path: "/team", label: "Leadership team", section: "Leadership", title: "Leadership Team | Orakzai Foundation", description: "Meet the people presented on Orakzai Foundation’s leadership and team pages.", indexable: true },
   { path: "/team/mariahussain", label: "Maria Hussain", section: "Leadership", title: "Maria Hussain, Chief Executive Officer | Orakzai Foundation", description: "Read Maria Hussain’s executive profile and the leadership responsibilities described by Orakzai Foundation.", indexable: true },
@@ -322,6 +342,106 @@ export function buildImpactReportsJsonLd() {
         encodingFormat: IMPACT_REPORTS_SEO.socialImageType,
         width: IMPACT_REPORTS_SEO.socialImageWidth,
         height: IMPACT_REPORTS_SEO.socialImageHeight,
+        representativeOfPage: true,
+      },
+    ],
+  };
+}
+
+export function buildFieldOperationsJsonLd() {
+  const pageUrl = `${SITE_ORIGIN}/field-operations`;
+  const projectRecords = [
+    {
+      name: "Clean Water Infrastructure — Orakzai District",
+      description: "Installing water purification units and hand pumps across 14 villages to provide safe drinking water.",
+      location: "Orakzai, KPK",
+      status: "Ongoing",
+      image: `${SITE_ORIGIN}/clean-water-sanitation.jpg`,
+    },
+    {
+      name: "Vocational Training Centre — Hangu",
+      description: "Established a fully operational training centre delivering IT, tailoring, and carpentry programs to 200+ youth.",
+      location: "Hangu, KPK",
+      status: "Completed",
+      image: `${SITE_ORIGIN}/education-scholarships.jpg`,
+    },
+    {
+      name: "Mobile Health Clinic Deployment",
+      description: "Monthly mobile clinic visits covering maternal health, vaccinations, and general medicine for remote communities.",
+      location: "Multiple Districts",
+      status: "Ongoing",
+      image: `${SITE_ORIGIN}/healthcare-infrastructure.jpg`,
+    },
+    {
+      name: "Emergency Relief — Flood Response",
+      description: "Distributed food packages, tarpaulins, and emergency cash grants to 480 flood-affected families.",
+      location: "South Orakzai",
+      status: "Completed",
+      image: `${SITE_ORIGIN}/hero-relief.jpg`,
+    },
+    {
+      name: "School Rehabilitation Programme",
+      description: "Rebuilding 6 government primary schools, furnishing classrooms, and installing solar power units.",
+      location: "Central Orakzai",
+      status: "Ongoing",
+      image: `${SITE_ORIGIN}/hero-education.jpg`,
+    },
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationJsonLd(),
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: FIELD_OPERATIONS_SEO.title,
+        description: FIELD_OPERATIONS_SEO.description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+        about: { "@id": `${SITE_ORIGIN}/#organization` },
+        keywords: FIELD_OPERATIONS_SEO.keywords.join(", "),
+        primaryImageOfPage: { "@id": `${FIELD_OPERATIONS_SEO.socialImage}#image` },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#projects` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Field Operations & Projects", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${pageUrl}#projects`,
+        name: "Published humanitarian project records",
+        numberOfItems: projectRecords.length,
+        itemListElement: projectRecords.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.name,
+            description: project.description,
+            locationCreated: project.location,
+            image: project.image,
+            additionalProperty: { "@type": "PropertyValue", name: "Project status", value: project.status },
+          },
+        })),
+      },
+      {
+        "@type": "ImageObject",
+        "@id": `${FIELD_OPERATIONS_SEO.socialImage}#image`,
+        url: FIELD_OPERATIONS_SEO.socialImage,
+        contentUrl: FIELD_OPERATIONS_SEO.socialImage,
+        description: FIELD_OPERATIONS_SEO.socialImageAlt,
+        encodingFormat: FIELD_OPERATIONS_SEO.socialImageType,
+        width: FIELD_OPERATIONS_SEO.socialImageWidth,
+        height: FIELD_OPERATIONS_SEO.socialImageHeight,
         representativeOfPage: true,
       },
     ],
