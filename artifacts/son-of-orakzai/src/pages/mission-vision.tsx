@@ -8,10 +8,10 @@ import {
 } from "lucide-react";
 
 const BRAND_GREEN = "#76B900";
-const DEEP_GREEN = "#001B0D";
+const DEEP_GREEN = "#050505";
 const INK = "#F4F8F3";
 const MUTED = "#9AAEA0";
-const PALE_GREEN = "#07140B";
+const PALE_GREEN = "#050505";
 const LINE = "rgba(255,255,255,0.14)";
 
 function Reveal({
@@ -80,7 +80,7 @@ function MandateCard({ card, index }: { card: typeof MANDATES[number]; index: nu
   const Icon = card.icon;
   return (
     <Reveal delay={index * 0.1} className="h-full">
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-[2px] border border-white/15 bg-white/[0.055] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-transform duration-500 hover:-translate-y-1 md:p-10">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-[2px] border border-white/15 bg-[#0A0A0A] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.38)] transition-transform duration-500 hover:-translate-y-1 md:p-10">
         <div className="absolute inset-x-0 top-0 h-1" style={{ background: card.accent }} aria-hidden="true" />
         <div className="mb-8 flex items-start justify-between gap-5">
           <div className="flex h-14 w-14 items-center justify-center rounded-full border" style={{ borderColor: `${card.accent}66`, backgroundColor: `${card.accent}15` }}>
@@ -148,7 +148,7 @@ function PillarCard({ pillar, index }: { pillar: typeof PILLARS[number]; index: 
   const Icon = pillar.icon;
   return (
     <Reveal delay={index * 0.08} className="h-full">
-      <article className="group relative flex h-full flex-col border-t-2 bg-[#07120B] pt-6 transition-transform duration-500 hover:-translate-y-1" style={{ borderColor: pillar.color }}>
+      <article className="group relative flex h-full flex-col border-t-2 bg-[#0A0A0A] pt-6 transition-transform duration-500 hover:-translate-y-1" style={{ borderColor: pillar.color }}>
         <div className="mb-8 flex items-start justify-between">
           <div className="flex h-12 w-12 items-center justify-center rounded-full" style={{ backgroundColor: `${pillar.color}14`, color: pillar.color }}>
             <Icon className="h-5 w-5" aria-hidden="true" />
@@ -243,8 +243,8 @@ export default function MissionVision() {
   return (
     <MotionConfig reducedMotion="user">
       <MainLayout>
-        <div className="min-h-screen bg-[#050705] text-white" style={{ color: INK }}>
-          <header className="relative overflow-hidden bg-[#001B0D] text-white">
+        <div className="min-h-screen bg-[#050505] text-white" style={{ color: INK }}>
+          <header className="relative overflow-hidden bg-[#050505] text-white">
             <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 78% 24%, rgba(118,185,0,0.35), transparent 28%), radial-gradient(circle at 12% 100%, rgba(118,185,0,0.18), transparent 30%)" }} aria-hidden="true" />
             <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 sm:px-10 md:pb-28 md:pt-28 lg:px-16">
               <div className="grid items-end gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
@@ -267,7 +267,7 @@ export default function MissionVision() {
           </header>
 
           <main>
-            <section className="bg-[#001B0D] px-5 pb-24 text-white sm:px-10 md:pb-32 lg:px-16" aria-labelledby="dual-mandate-title">
+            <section className="bg-[#050505] px-5 pb-24 text-white sm:px-10 md:pb-32 lg:px-16" aria-labelledby="dual-mandate-title">
               <div className="mx-auto max-w-7xl">
                 <Reveal className="mb-10 max-w-2xl">
                   <SectionKicker icon={Target} label="Core Mandate" light />
@@ -279,14 +279,14 @@ export default function MissionVision() {
               </div>
             </section>
 
-            <section className="bg-[#001B0D] px-5 pb-24 text-white sm:px-10 md:pb-28 lg:px-16" aria-labelledby="impact-stats-title">
+            <section className="bg-[#050505] px-5 pb-24 text-white sm:px-10 md:pb-28 lg:px-16" aria-labelledby="impact-stats-title">
               <div className="mx-auto max-w-7xl border-t border-white/15 pt-8">
                 <h2 id="impact-stats-title" className="sr-only">Real-World Impact</h2>
                 <StatBar />
               </div>
             </section>
 
-            <section className="bg-[#050705] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="pillars-title">
+            <section className="bg-[#050505] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="pillars-title">
               <div className="mx-auto max-w-7xl">
                 <Reveal className="mb-14 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
                   <div><SectionKicker icon={ShieldCheck} label="Core Institutional Values" /><h2 id="pillars-title" className="mt-5 text-4xl font-medium leading-tight tracking-[-0.05em] md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Four Pillars of Conduct</h2></div>
@@ -296,7 +296,7 @@ export default function MissionVision() {
               </div>
             </section>
 
-            <section className="bg-[#07120B] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="roadmap-title">
+            <section className="bg-[#050505] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="roadmap-title">
               <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
                 <Reveal>
                   <SectionKicker icon={Eye} label="Vision 2030 Roadmap" />
@@ -308,10 +308,10 @@ export default function MissionVision() {
               </div>
             </section>
 
-            <section className="bg-[#050705] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="commitment-title">
+            <section className="bg-[#050505] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="commitment-title">
               <div className="mx-auto max-w-5xl">
                 <Reveal>
-                  <div className="relative overflow-hidden bg-[#001B0D] px-6 py-14 text-center text-white shadow-[0_25px_80px_rgba(0,27,13,0.2)] sm:px-12 md:py-20">
+                  <div className="relative overflow-hidden bg-[#050505] px-6 py-14 text-center text-white shadow-[0_25px_80px_rgba(0,0,0,0.5)] sm:px-12 md:py-20">
                     <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 50% 0%, rgba(118,185,0,0.5), transparent 48%)" }} aria-hidden="true" />
                     <div className="relative">
                       <div className="mb-5 text-6xl font-medium leading-none text-[#76B900]/40 select-none" style={{ fontFamily: "'Playfair Display', Georgia, serif" }} aria-hidden="true">&quot;</div>
