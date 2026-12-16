@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { MotionConfig, motion, useInView } from "framer-motion";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Link } from "wouter";
 import {
@@ -7,23 +7,22 @@ import {
   ArrowRight, CheckCircle2, Globe, BookOpen, HeartHandshake,
 } from "lucide-react";
 
-/* ─────────────────────── Design tokens ─────────────────────── */
-const GOLD = "#D4AF37";
-const DARK_BG = "#011a10";
-const CARD_BG = "rgba(5,26,16,0.92)";
-const BORDER = "rgba(212,175,55,0.22)";
-const BLUR = "blur(20px)";
+const BRAND_GREEN = "#76B900";
+const DEEP_GREEN = "#001B0D";
+const INK = "#102219";
+const MUTED = "#5E6D64";
+const PALE_GREEN = "#EEF5E9";
+const LINE = "#D9E5D9";
 
-/* ─────────────────────── Fade-in wrapper ───────────────────── */
 function Reveal({
   children, delay = 0, className = "",
 }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "-70px" });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay, duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
       className={className}
@@ -33,39 +32,26 @@ function Reveal({
   );
 }
 
-/* ─────────────────────── Gold divider ─────────────────────── */
-function GoldDivider({ className = "" }: { className?: string }) {
-  return (
-    <div
-      className={`h-px w-24 mx-auto ${className}`}
-      style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }}
-    />
-  );
+function BrandRule({ className = "" }: { className?: string }) {
+  return <div className={`h-px w-24 ${className}`} style={{ background: `linear-gradient(90deg, transparent, ${BRAND_GREEN}, transparent)` }} aria-hidden="true" />;
 }
 
-/* ─────────────────────── Section label pill ───────────────── */
-function Pill({ icon: Icon, label }: { icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; label: string }) {
+function SectionKicker({ icon: Icon, label, light = false }: { icon: React.ComponentType<{ className?: string }>; label: string; light?: boolean }) {
   return (
-    <div
-      className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em]"
-      style={{ background: "rgba(212,175,55,0.09)", border: `1px solid ${GOLD}55`, color: GOLD }}
-    >
-      <Icon className="w-3.5 h-3.5" />
-      {label}
+    <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em]" style={{ color: light ? "#B9E978" : BRAND_GREEN }}>
+      <Icon className="h-4 w-4" aria-hidden="true" />
+      <span>{label}</span>
     </div>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   MANDATE CARDS — Mission + Vision 2030
-═══════════════════════════════════════════════════════════════ */
 const MANDATES = [
   {
     id: "mission",
     icon: Target,
     label: "Our Mission",
     headline: "What We Do",
-    accent: "#34d399",
+    accent: BRAND_GREEN,
     body: "To establish a sovereign digital sanctuary and global humanitarian platform that protects vulnerable individuals, funds higher education, delivers pro-bono legal aid, and provides interest-free economic grants across borders.",
     bullets: [
       "Pro-bono legal protection for the displaced",
@@ -79,7 +65,7 @@ const MANDATES = [
     icon: Eye,
     label: "Our Vision 2030",
     headline: "Where We're Going",
-    accent: GOLD,
+    accent: "#B9E978",
     body: "To build a fully interconnected, self-sustaining global diaspora ecosystem where every family has access to justice, healthcare, quality education, and clean infrastructure — regardless of geographic location.",
     bullets: [
       "Universal access to justice & legal counsel",
@@ -90,108 +76,41 @@ const MANDATES = [
   },
 ];
 
-function MandateCard({
-  card, index,
-}: { card: typeof MANDATES[number]; index: number }) {
+function MandateCard({ card, index }: { card: typeof MANDATES[number]; index: number }) {
   const Icon = card.icon;
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.15, duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="relative rounded-[24px] p-8 md:p-10 flex flex-col h-full"
-      style={{
-        background: CARD_BG,
-        backdropFilter: BLUR,
-        WebkitBackdropFilter: BLUR,
-        border: `1px solid ${BORDER}`,
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 16px 48px rgba(0,0,0,0.4)",
-      }}
-    >
-      {/* Top hairline */}
-      <div
-        className="absolute top-0 left-0 right-0 h-[2px] rounded-t-[24px]"
-        style={{ background: `linear-gradient(90deg, transparent, ${card.accent}, transparent)`, opacity: 0.7 }}
-      />
-
-      {/* Corner glow */}
-      <div
-        className="absolute -top-16 -right-16 w-52 h-52 rounded-full pointer-events-none blur-3xl"
-        style={{ background: card.accent, opacity: 0.08 }}
-      />
-
-      {/* Inner frame */}
-      <div
-        className="absolute inset-3 rounded-[18px] pointer-events-none"
-        style={{ border: "1px solid rgba(212,175,55,0.1)" }}
-      />
-
-      {/* Icon */}
-      <div
-        className="relative w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-        style={{
-          background: `linear-gradient(155deg, ${card.accent}20, ${card.accent}06)`,
-          border: `1px solid ${card.accent}50`,
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)",
-        }}
-      >
-        <Icon className="w-6 h-6" style={{ color: card.accent }} />
-      </div>
-
-      {/* Label pill */}
-      <div
-        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-extrabold uppercase tracking-[0.2em] mb-3 self-start"
-        style={{
-          background: `linear-gradient(135deg, ${GOLD}, #a9822f)`,
-          color: "#0a1f14",
-          boxShadow: "0 2px 10px rgba(212,175,55,0.3)",
-        }}
-      >
-        {card.label}
-      </div>
-
-      {/* Headline */}
-      <h3
-        className="text-2xl md:text-[26px] font-bold text-white mb-4 tracking-tight"
-        style={{ fontFamily: "'Playfair Display', serif" }}
-      >
-        {card.headline}
-      </h3>
-
-      {/* Divider */}
-      <div className="h-px mb-5 self-stretch" style={{ background: `linear-gradient(90deg, ${card.accent}40, transparent)` }} />
-
-      {/* Body text */}
-      <p className="text-white/68 leading-relaxed text-sm md:text-base mb-7 flex-1">
-        {card.body}
-      </p>
-
-      {/* Bullets */}
-      <ul className="space-y-2.5">
-        {card.bullets.map((b) => (
-          <li key={b} className="flex items-start gap-2.5 text-sm text-emerald-100/72">
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: card.accent }} />
-            {b}
-          </li>
-        ))}
-      </ul>
-    </motion.div>
+    <Reveal delay={index * 0.1} className="h-full">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-[2px] border border-white/15 bg-white/[0.055] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-transform duration-500 hover:-translate-y-1 md:p-10">
+        <div className="absolute inset-x-0 top-0 h-1" style={{ background: card.accent }} aria-hidden="true" />
+        <div className="mb-8 flex items-start justify-between gap-5">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border" style={{ borderColor: `${card.accent}66`, backgroundColor: `${card.accent}15` }}>
+            <Icon className="h-6 w-6" style={{ color: card.accent }} aria-hidden="true" />
+          </div>
+          <span className="pt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">0{index + 1}</span>
+        </div>
+        <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: card.accent }}>{card.label}</p>
+        <h3 className="mb-5 text-3xl font-medium tracking-[-0.035em] text-white md:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{card.headline}</h3>
+        <div className="mb-6 h-px w-full" style={{ background: `linear-gradient(90deg, ${card.accent}88, transparent)` }} aria-hidden="true" />
+        <p className="flex-1 text-sm leading-7 text-white/70 md:text-base">{card.body}</p>
+        <ul className="mt-8 space-y-3 border-t border-white/10 pt-6">
+          {card.bullets.map((bullet) => (
+            <li key={bullet} className="flex items-start gap-3 text-sm leading-6 text-white/75">
+              <CheckCircle2 className="mt-1 h-4 w-4 shrink-0" style={{ color: card.accent }} aria-hidden="true" />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </Reveal>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   FOUR CORE PILLARS / VALUES
-═══════════════════════════════════════════════════════════════ */
 const PILLARS = [
   {
     icon: ShieldCheck,
     number: "01",
     title: "Sovereign Integrity",
-    color: "#34d399",
+    color: BRAND_GREEN,
     description:
       "Uncompromising transparency, equity, and protection of community rights — every decision anchored in institutional accountability and zero tolerance for corruption.",
     tags: ["Transparency", "Equity", "Rights"],
@@ -200,7 +119,7 @@ const PILLARS = [
     icon: Coins,
     number: "02",
     title: "Economic Self-Reliance",
-    color: GOLD,
+    color: "#557F00",
     description:
       "Riba-free micro-grants and innovation pathways to eradicate poverty — empowering families with the capital and skills to build lasting financial independence.",
     tags: ["Interest-Free Grants", "Innovation", "Poverty Eradication"],
@@ -209,7 +128,7 @@ const PILLARS = [
     icon: Landmark,
     number: "03",
     title: "Cultural Preservation",
-    color: "#818cf8",
+    color: "#456B55",
     description:
       "Honoring ancestral heritage, unity, and tribal honor on the world stage — ensuring that identity, language, and tradition survive across generations and borders.",
     tags: ["Heritage", "Unity", "Identity"],
@@ -218,7 +137,7 @@ const PILLARS = [
     icon: Zap,
     number: "04",
     title: "Rapid Crisis Intervention",
-    color: "#f97316",
+    color: "#9A5A16",
     description:
       "Unwavering commitment to emergency relief and human safety — a standing rapid-response framework that deploys within hours when communities face displacement or disaster.",
     tags: ["Emergency Relief", "Rapid Response", "Human Safety"],
@@ -227,102 +146,25 @@ const PILLARS = [
 
 function PillarCard({ pillar, index }: { pillar: typeof PILLARS[number]; index: number }) {
   const Icon = pillar.icon;
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 36 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.1, duration: 0.62, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="group relative rounded-[20px] p-7 flex flex-col overflow-hidden"
-      style={{
-        background: CARD_BG,
-        backdropFilter: BLUR,
-        WebkitBackdropFilter: BLUR,
-        border: `1px solid ${BORDER}`,
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.3)",
-        transition: "border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = pillar.color + "70";
-        e.currentTarget.style.transform = "translateY(-6px)";
-        e.currentTarget.style.boxShadow = `0 0 32px ${pillar.color}18, 0 16px 40px rgba(0,0,0,0.4)`;
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = BORDER;
-        e.currentTarget.style.transform = "translateY(0)";
-        e.currentTarget.style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.3)";
-      }}
-    >
-      {/* Top color hairline */}
-      <div
-        className="absolute top-0 left-0 right-0 h-[2px] rounded-t-[20px] opacity-60 group-hover:opacity-100 transition-opacity duration-350"
-        style={{ background: `linear-gradient(90deg, transparent, ${pillar.color}, transparent)` }}
-      />
-
-      {/* Ambient glow (top-right) */}
-      <div
-        className="absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-20 transition-opacity duration-400"
-        style={{ background: pillar.color }}
-      />
-
-      {/* Ordinal */}
-      <span
-        className="absolute top-6 right-6 text-[11px] font-bold tracking-[0.25em] opacity-25 group-hover:opacity-55 transition-opacity duration-350"
-        style={{ color: pillar.color, fontFamily: "'Playfair Display', serif" }}
-      >
-        {pillar.number}
-      </span>
-
-      {/* Icon */}
-      <div
-        className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-transform duration-350 group-hover:scale-110 group-hover:-rotate-3"
-        style={{
-          background: `linear-gradient(155deg, ${pillar.color}1A, ${pillar.color}06)`,
-          border: `1px solid ${pillar.color}44`,
-        }}
-      >
-        <Icon className="w-5 h-5" style={{ color: pillar.color }} />
-      </div>
-
-      {/* Title */}
-      <h4
-        className="text-lg font-bold text-white mb-3 tracking-tight"
-        style={{ fontFamily: "'Playfair Display', serif" }}
-      >
-        {pillar.title}
-      </h4>
-
-      {/* Description */}
-      <p className="text-sm text-emerald-100/60 leading-relaxed flex-1 mb-5">
-        {pillar.description}
-      </p>
-
-      {/* Tags */}
-      <div className="flex flex-wrap gap-1.5">
-        {pillar.tags.map((t) => (
-          <span
-            key={t}
-            className="text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full"
-            style={{
-              background: `${pillar.color}12`,
-              border: `1px solid ${pillar.color}35`,
-              color: pillar.color,
-            }}
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-    </motion.div>
+    <Reveal delay={index * 0.08} className="h-full">
+      <article className="group relative flex h-full flex-col border-t-2 bg-white pt-6 transition-transform duration-500 hover:-translate-y-1" style={{ borderColor: pillar.color }}>
+        <div className="mb-8 flex items-start justify-between">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full" style={{ backgroundColor: `${pillar.color}14`, color: pillar.color }}>
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <span className="text-4xl font-medium tracking-[-0.08em] text-[#DCE8DB]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{pillar.number}</span>
+        </div>
+        <h3 className="mb-3 text-2xl font-medium tracking-[-0.03em]" style={{ color: INK, fontFamily: "'Playfair Display', Georgia, serif" }}>{pillar.title}</h3>
+        <p className="flex-1 text-sm leading-7" style={{ color: MUTED }}>{pillar.description}</p>
+        <div className="mt-7 flex flex-wrap gap-2 border-t pt-5" style={{ borderColor: LINE }}>
+          {pillar.tags.map((tag) => <span key={tag} className="rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.1em]" style={{ borderColor: `${pillar.color}45`, color: pillar.color }}>{tag}</span>)}
+        </div>
+      </article>
+    </Reveal>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   IMPACT STATS BAR
-═══════════════════════════════════════════════════════════════ */
 const STATS = [
   { icon: Globe, value: "12+", label: "Countries Reached" },
   { icon: BookOpen, value: "500+", label: "Scholarships Granted" },
@@ -332,34 +174,14 @@ const STATS = [
 
 function StatBar() {
   return (
-    <div
-      className="rounded-[20px] p-7 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x"
-      style={{
-        background: CARD_BG,
-        backdropFilter: BLUR,
-        WebkitBackdropFilter: BLUR,
-        border: `1px solid ${BORDER}`,
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 8px 24px rgba(0,0,0,0.3)",
-        divideColor: "rgba(212,175,55,0.15)",
-      }}
-    >
-      {STATS.map((s, i) => {
-        const Icon = s.icon;
+    <div className="grid grid-cols-2 border-y border-white/15 md:grid-cols-4 md:divide-x md:divide-white/15">
+      {STATS.map((stat, index) => {
+        const Icon = stat.icon;
         return (
-          <Reveal key={s.label} delay={i * 0.1} className="flex flex-col items-center text-center md:px-6">
-            <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
-              style={{ background: "rgba(212,175,55,0.1)", border: `1px solid ${GOLD}35` }}
-            >
-              <Icon className="w-4.5 h-4.5 w-[18px] h-[18px]" style={{ color: GOLD }} />
-            </div>
-            <span
-              className="text-2xl md:text-3xl font-bold text-white mb-1"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {s.value}
-            </span>
-            <span className="text-[11px] text-emerald-100/50 uppercase tracking-[0.15em] font-semibold">{s.label}</span>
+          <Reveal key={stat.label} delay={index * 0.08} className="border-b border-white/10 px-4 py-7 text-center last:border-b-0 even:border-l md:border-b-0 md:px-7 md:py-9 md:even:border-l-0">
+            <Icon className="mx-auto mb-4 h-5 w-5 text-[#B9E978]" aria-hidden="true" />
+            <span className="block text-3xl font-medium tracking-[-0.04em] text-white md:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{stat.value}</span>
+            <span className="mt-2 block text-[10px] font-bold uppercase tracking-[0.15em] text-white/50">{stat.label}</span>
           </Reveal>
         );
       })}
@@ -367,9 +189,6 @@ function StatBar() {
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   COMMITMENT TIMELINE  — milestones toward Vision 2030
-═══════════════════════════════════════════════════════════════ */
 const MILESTONES = [
   { year: "2022", label: "Platform Founded", detail: "Digital sanctuary launched; first diaspora network activated." },
   { year: "2024", label: "Legal Aid Wing", detail: "Pro-bono legal framework operational across 5 jurisdictions." },
@@ -378,69 +197,29 @@ const MILESTONES = [
   { year: "2030", label: "Vision Complete", detail: "Fully self-sustaining global diaspora ecosystem — no family left behind." },
 ];
 
-function MilestoneRow({ m, index, total }: { m: typeof MILESTONES[number]; index: number; total: number }) {
+function MilestoneRow({ milestone, index, total }: { milestone: typeof MILESTONES[number]; index: number; total: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const isLast = index === total - 1;
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -24 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ delay: index * 0.1, duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="flex items-start gap-5"
-    >
-      {/* Timeline spine */}
-      <div className="flex flex-col items-center flex-shrink-0">
-        <div
-          className="w-10 h-10 rounded-full flex items-center justify-center z-10 flex-shrink-0"
-          style={{
-            background: isLast ? `linear-gradient(135deg, ${GOLD}, #a9822f)` : "rgba(212,175,55,0.1)",
-            border: `2px solid ${isLast ? GOLD : "rgba(212,175,55,0.35)"}`,
-            boxShadow: isLast ? "0 0 24px rgba(212,175,55,0.4)" : "none",
-          }}
-        >
-          {isLast ? (
-            <Eye className="w-4 h-4 text-emerald-950" />
-          ) : (
-            <div className="w-2 h-2 rounded-full" style={{ background: GOLD }} />
-          )}
+    <motion.div ref={ref} initial={{ opacity: 0, x: -18 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ delay: index * 0.08, duration: 0.55 }} className="grid grid-cols-[52px_1fr] gap-5 md:grid-cols-[76px_1fr] md:gap-7">
+      <div className="relative flex justify-center">
+        {!isLast && <div className="absolute top-12 h-[calc(100%+1rem)] w-px bg-[#76B900]/35" aria-hidden="true" />}
+        <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2" style={{ backgroundColor: isLast ? BRAND_GREEN : DEEP_GREEN, borderColor: isLast ? BRAND_GREEN : `${BRAND_GREEN}66` }}>
+          {isLast ? <Eye className="h-4 w-4 text-[#001B0D]" aria-hidden="true" /> : <span className="h-2 w-2 rounded-full bg-[#76B900]" aria-hidden="true" />}
         </div>
-        {!isLast && (
-          <div className="w-px flex-1 mt-1 min-h-[48px]" style={{ background: "rgba(212,175,55,0.2)" }} />
-        )}
       </div>
-
-      {/* Content */}
-      <div className="pb-8">
-        <div className="flex items-center gap-3 mb-1">
-          <span
-            className="text-xs font-extrabold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full"
-            style={{
-              background: isLast ? `linear-gradient(135deg, ${GOLD}, #a9822f)` : "rgba(212,175,55,0.1)",
-              color: isLast ? "#0a1f14" : GOLD,
-              border: isLast ? "none" : `1px solid ${GOLD}40`,
-            }}
-          >
-            {m.year}
-          </span>
-          <h5
-            className="text-base font-bold text-white"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            {m.label}
-          </h5>
+      <div className="pb-9">
+        <div className="mb-2 flex flex-wrap items-center gap-3">
+          <span className="text-xs font-bold tracking-[0.16em] text-[#B9E978]">{milestone.year}</span>
+          <h3 className="text-lg font-medium text-white md:text-xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{milestone.label}</h3>
         </div>
-        <p className="text-sm text-emerald-100/55 leading-relaxed">{m.detail}</p>
+        <p className="text-sm leading-7 text-white/60">{milestone.detail}</p>
       </div>
     </motion.div>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   PAGE
-═══════════════════════════════════════════════════════════════ */
 export default function MissionVision() {
   useEffect(() => {
     document.title = "Mission & Vision | Orakzai Foundation — Digital Embassy";
@@ -454,8 +233,7 @@ export default function MissionVision() {
       }
       el.setAttribute("content", content);
     };
-    const desc =
-      "Orakzai Foundation's Mission & Vision — building a sovereign digital sanctuary, funding higher education, delivering pro-bono legal aid, and forging a self-sustaining global diaspora ecosystem by 2030.";
+    const desc = "Orakzai Foundation's Mission & Vision — building a sovereign digital sanctuary, funding higher education, delivering pro-bono legal aid, and forging a self-sustaining global diaspora ecosystem by 2030.";
     setMeta("description", desc);
     setMeta("og:title", "Mission & Vision | Orakzai Foundation", true);
     setMeta("og:description", desc, true);
@@ -463,263 +241,96 @@ export default function MissionVision() {
   }, []);
 
   return (
-    <MainLayout>
-      <div
-        className="min-h-screen"
-        style={{ background: `linear-gradient(135deg, ${DARK_BG} 0%, #022c22 50%, ${DARK_BG} 100%)` }}
-      >
-        {/* ════════════════════════════════════════
-            HERO
-        ════════════════════════════════════════ */}
-        <div className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 text-center px-4">
-          {/* Background texture blobs */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full blur-[120px] opacity-[0.07]"
-              style={{ background: GOLD }}
-            />
-            <div
-              className="absolute -top-32 -right-32 w-80 h-80 rounded-full blur-3xl opacity-[0.06]"
-              style={{ background: "#34d399" }}
-            />
-            <div
-              className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full blur-3xl opacity-[0.05]"
-              style={{ background: GOLD }}
-            />
-          </div>
-
-          {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.4em] mb-5"
-            style={{ color: GOLD, letterSpacing: "0.4em" }}
-          >
-            P U R P O S E &nbsp;•&nbsp; D I R E C T I O N &nbsp;•&nbsp; I M P A C T
-          </motion.p>
-
-          {/* Main Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.72, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
-            style={{ fontFamily: "'Playfair Display', serif", textShadow: "0 4px 40px rgba(0,0,0,0.5)" }}
-          >
-            Our Mission &<br className="hidden sm:block" /> Vision
-          </motion.h1>
-
-          {/* Gold rule */}
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ delay: 0.28, duration: 0.5 }}
-          >
-            <GoldDivider className="mb-6" />
-          </motion.div>
-
-          {/* Sub-headline */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.65 }}
-            className="text-white/68 max-w-2xl mx-auto text-base md:text-lg leading-relaxed"
-          >
-            Guiding our global community towards systemic dignity, economic self-reliance, and borderless solidarity.
-          </motion.p>
-
-          {/* Breadcrumb pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.5 }}
-            className="mt-8 flex items-center justify-center gap-2 text-xs text-white/35"
-          >
-            <Link href="/" className="hover:text-white/60 transition-colors">Home</Link>
-            <span>/</span>
-            <span style={{ color: GOLD }}>Mission &amp; Vision</span>
-          </motion.div>
-        </div>
-
-        {/* ════════════════════════════════════════
-            CONTENT
-        ════════════════════════════════════════ */}
-        <div className="container mx-auto px-4 md:px-8 pb-28 max-w-6xl space-y-24">
-
-          {/* ── 1. MANDATE CARDS ── */}
-          <section>
-            <Reveal className="text-center mb-10">
-              <Pill icon={Target} label="Core Mandate" />
-              <h2
-                className="text-3xl md:text-4xl font-bold text-white mt-5 mb-3"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                The Dual Mandate
-              </h2>
-              <GoldDivider className="mb-4" />
-              <p className="text-white/52 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-                Two declarations — one of present action, one of future horizon — that together define every decision Orakzai Foundation makes.
-              </p>
-            </Reveal>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-7">
-              {MANDATES.map((card, i) => (
-                <MandateCard key={card.id} card={card} index={i} />
-              ))}
-            </div>
-          </section>
-
-          {/* ── 2. IMPACT STATS ── */}
-          <section>
-            <Reveal className="text-center mb-8">
-              <Pill icon={Globe} label="Real-World Impact" />
-            </Reveal>
-            <Reveal delay={0.1}>
-              <StatBar />
-            </Reveal>
-          </section>
-
-          {/* ── 3. FOUR CORE PILLARS ── */}
-          <section>
-            <Reveal className="text-center mb-10">
-              <Pill icon={ShieldCheck} label="Core Institutional Values" />
-              <h2
-                className="text-3xl md:text-4xl font-bold text-white mt-5 mb-3"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                Four Pillars of Conduct
-              </h2>
-              <GoldDivider className="mb-4" />
-              <p className="text-white/52 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-                The values that govern how we act — non-negotiable commitments that underpin every program, decision, and partnership.
-              </p>
-            </Reveal>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
-              {PILLARS.map((p, i) => (
-                <PillarCard key={p.title} pillar={p} index={i} />
-              ))}
-            </div>
-          </section>
-
-          {/* ── 4. ROADMAP TO 2030 ── */}
-          <section>
-            <Reveal className="text-center mb-10">
-              <Pill icon={Eye} label="Vision 2030 Roadmap" />
-              <h2
-                className="text-3xl md:text-4xl font-bold text-white mt-5 mb-3"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                The Path Forward
-              </h2>
-              <GoldDivider className="mb-4" />
-              <p className="text-white/52 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-                Concrete milestones on the journey from today's platform to a fully self-sustaining global diaspora ecosystem.
-              </p>
-            </Reveal>
-
-            <div
-              className="rounded-[24px] p-8 md:p-10 max-w-2xl mx-auto"
-              style={{
-                background: CARD_BG,
-                backdropFilter: BLUR,
-                WebkitBackdropFilter: BLUR,
-                border: `1px solid ${BORDER}`,
-                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 16px 48px rgba(0,0,0,0.35)",
-              }}
-            >
-              {/* Top accent */}
-              <div
-                className="h-[2px] w-full rounded-full mb-8"
-                style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }}
-              />
-              {MILESTONES.map((m, i) => (
-                <MilestoneRow key={m.year} m={m} index={i} total={MILESTONES.length} />
-              ))}
-            </div>
-          </section>
-
-          {/* ── 5. CLOSING COMMITMENT BLOCK ── */}
-          <section>
-            <Reveal>
-              <div
-                className="relative rounded-[24px] p-10 md:p-14 text-center overflow-hidden"
-                style={{
-                  background: "linear-gradient(160deg, rgba(6,55,36,0.88) 0%, rgba(2,20,13,0.94) 100%)",
-                  backdropFilter: BLUR,
-                  WebkitBackdropFilter: BLUR,
-                  border: `1px solid ${GOLD}40`,
-                  boxShadow: `0 0 80px rgba(212,175,55,0.08), 0 24px 64px rgba(0,0,0,0.45)`,
-                }}
-              >
-                {/* Ambient glow */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{ background: "radial-gradient(ellipse at center top, rgba(212,175,55,0.08) 0%, transparent 65%)" }}
-                />
-                {/* Inner frame */}
-                <div
-                  className="absolute inset-4 rounded-[18px] pointer-events-none"
-                  style={{ border: "1px solid rgba(212,175,55,0.1)" }}
-                />
-
-                <div className="relative">
-                  {/* Quote mark */}
-                  <div
-                    className="text-7xl font-bold opacity-15 leading-none mb-4 select-none"
-                    style={{ color: GOLD, fontFamily: "'Playfair Display', serif" }}
-                  >
-                    "
-                  </div>
-
-                  <p
-                    className="text-xl md:text-2xl font-bold text-white mb-4 max-w-2xl mx-auto leading-relaxed"
-                    style={{ fontFamily: "'Playfair Display', serif" }}
-                  >
-                    If the mountains could no longer hold us together,<br className="hidden md:block" />
-                    we would build something that could.
-                  </p>
-
-                  <GoldDivider className="mb-4" />
-
-                  <p className="text-sm text-white/50 mb-10 tracking-widest uppercase">
-                    — Founding Principle, Orakzai Foundation
-                  </p>
-
-                  <div className="flex flex-wrap gap-4 justify-center">
-                    <Link href="/join">
-                      <span
-                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-[0.14em] cursor-pointer transition-all hover:scale-105"
-                        style={{
-                          background: `linear-gradient(135deg, ${GOLD}, #a9822f)`,
-                          color: "#04140e",
-                          boxShadow: "0 6px 22px rgba(212,175,55,0.4)",
-                        }}
-                      >
-                        Become a Member
-                        <ArrowRight className="w-4 h-4" />
-                      </span>
-                    </Link>
-                    <Link href="/donate">
-                      <span
-                        className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-[0.14em] cursor-pointer transition-all hover:scale-105"
-                        style={{
-                          background: "rgba(212,175,55,0.07)",
-                          border: `1px solid ${GOLD}55`,
-                          color: GOLD,
-                        }}
-                      >
-                        Support the Mission
-                      </span>
-                    </Link>
+    <MotionConfig reducedMotion="user">
+      <MainLayout>
+        <div className="min-h-screen bg-white" style={{ color: INK }}>
+          <header className="relative overflow-hidden bg-[#001B0D] text-white">
+            <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 78% 24%, rgba(118,185,0,0.35), transparent 28%), radial-gradient(circle at 12% 100%, rgba(118,185,0,0.18), transparent 30%)" }} aria-hidden="true" />
+            <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 sm:px-10 md:pb-28 md:pt-28 lg:px-16">
+              <div className="grid items-end gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
+                <div>
+                  <div className="mb-8 flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.25em] text-[#B9E978]"><span className="h-px w-10 bg-[#76B900]" aria-hidden="true" />Purpose • Direction • Impact</div>
+                  <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }} className="max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-6xl lg:text-8xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Our Mission &amp; Vision</motion.h1>
+                  <BrandRule className="my-8" />
+                  <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }} className="max-w-2xl text-base leading-8 text-white/70 md:text-xl">Guiding our global community towards systemic dignity, economic self-reliance, and borderless solidarity.</motion.p>
+                  <nav className="mt-10 flex items-center gap-3 text-xs text-white/45" aria-label="Breadcrumb"><Link href="/" className="transition-colors hover:text-white">Home</Link><span aria-hidden="true">/</span><span className="text-[#B9E978]">Mission &amp; Vision</span></nav>
+                </div>
+                <div className="hidden lg:block" aria-hidden="true">
+                  <div className="relative ml-auto flex aspect-square max-w-[360px] items-center justify-center rounded-full border border-[#76B900]/35">
+                    <div className="absolute inset-8 rounded-full border border-white/10" />
+                    <div className="absolute inset-20 rounded-full border border-[#76B900]/20" />
+                    <span className="relative text-[10rem] font-medium leading-none tracking-[-0.1em] text-[#76B900]/20" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>2030</span>
                   </div>
                 </div>
               </div>
-            </Reveal>
-          </section>
+            </div>
+          </header>
+
+          <main>
+            <section className="bg-[#001B0D] px-5 pb-24 text-white sm:px-10 md:pb-32 lg:px-16" aria-labelledby="dual-mandate-title">
+              <div className="mx-auto max-w-7xl">
+                <Reveal className="mb-10 max-w-2xl">
+                  <SectionKicker icon={Target} label="Core Mandate" light />
+                  <h2 id="dual-mandate-title" className="mt-5 text-4xl font-medium tracking-[-0.04em] md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>The Dual Mandate</h2>
+                  <BrandRule className="mt-7" />
+                  <p className="mt-6 text-sm leading-7 text-white/60 md:text-base">Two declarations — one of present action, one of future horizon — that together define every decision Orakzai Foundation makes.</p>
+                </Reveal>
+                <div className="grid gap-5 lg:grid-cols-2 lg:gap-7">{MANDATES.map((card, index) => <MandateCard key={card.id} card={card} index={index} />)}</div>
+              </div>
+            </section>
+
+            <section className="bg-[#001B0D] px-5 pb-24 text-white sm:px-10 md:pb-28 lg:px-16" aria-labelledby="impact-stats-title">
+              <div className="mx-auto max-w-7xl border-t border-white/15 pt-8">
+                <h2 id="impact-stats-title" className="sr-only">Real-World Impact</h2>
+                <StatBar />
+              </div>
+            </section>
+
+            <section className="bg-white px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="pillars-title">
+              <div className="mx-auto max-w-7xl">
+                <Reveal className="mb-14 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+                  <div><SectionKicker icon={ShieldCheck} label="Core Institutional Values" /><h2 id="pillars-title" className="mt-5 text-4xl font-medium leading-tight tracking-[-0.05em] md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Four Pillars of Conduct</h2></div>
+                  <div className="max-w-xl lg:justify-self-end"><BrandRule /><p className="mt-6 text-base leading-8" style={{ color: MUTED }}>The values that govern how we act — non-negotiable commitments that underpin every program, decision, and partnership.</p></div>
+                </Reveal>
+                <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{PILLARS.map((pillar, index) => <PillarCard key={pillar.title} pillar={pillar} index={index} />)}</div>
+              </div>
+            </section>
+
+            <section className="bg-[#EEF5E9] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="roadmap-title">
+              <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+                <Reveal>
+                  <SectionKicker icon={Eye} label="Vision 2030 Roadmap" />
+                  <h2 id="roadmap-title" className="mt-5 text-4xl font-medium leading-tight tracking-[-0.05em] md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>The Path Forward</h2>
+                  <BrandRule className="my-7" />
+                  <p className="max-w-md text-base leading-8" style={{ color: MUTED }}>Concrete milestones on the journey from today's platform to a fully self-sustaining global diaspora ecosystem.</p>
+                </Reveal>
+                <div className="border-t border-[#BFD2BC] pt-8">{MILESTONES.map((milestone, index) => <MilestoneRow key={milestone.year} milestone={milestone} index={index} total={MILESTONES.length} />)}</div>
+              </div>
+            </section>
+
+            <section className="bg-white px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="commitment-title">
+              <div className="mx-auto max-w-5xl">
+                <Reveal>
+                  <div className="relative overflow-hidden bg-[#001B0D] px-6 py-14 text-center text-white shadow-[0_25px_80px_rgba(0,27,13,0.2)] sm:px-12 md:py-20">
+                    <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 50% 0%, rgba(118,185,0,0.5), transparent 48%)" }} aria-hidden="true" />
+                    <div className="relative">
+                      <div className="mb-5 text-6xl font-medium leading-none text-[#76B900]/40 select-none" style={{ fontFamily: "'Playfair Display', Georgia, serif" }} aria-hidden="true">&quot;</div>
+                      <h2 id="commitment-title" className="sr-only">Founding Principle</h2>
+                      <p className="mx-auto mb-6 max-w-3xl text-2xl font-medium leading-relaxed tracking-[-0.02em] md:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>If the mountains could no longer hold us together,<br className="hidden md:block" /> we would build something that could.</p>
+                      <BrandRule className="mx-auto mb-5" />
+                      <p className="mb-10 text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">— Founding Principle, Orakzai Foundation</p>
+                      <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                        <Link href="/join" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#76B900] px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#001B0D] transition-colors hover:bg-[#B9E978] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Become a Member <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                        <Link href="/donate" className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#76B900]/60 px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#B9E978] transition-colors hover:border-[#B9E978] hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Support the Mission</Link>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </section>
+          </main>
         </div>
-      </div>
-    </MainLayout>
+      </MainLayout>
+    </MotionConfig>
   );
 }
