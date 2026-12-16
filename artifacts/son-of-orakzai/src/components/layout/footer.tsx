@@ -17,7 +17,7 @@ const socialLinks = [
 ];
 
 const footerColumns = [
-  { title: "About us", links: [{ href: "/about", label: "About Foundation" }, { href: "/mission-vision", label: "Mission & Vision" }, { href: "/team", label: "Leadership" }, { href: "/contact", label: "Contact Us" }] },
+  { title: "About us", links: [{ href: "/about", label: "About Foundation" }, { href: "/mission-vision", label: "Mission & Vision" }, { href: "/team", label: "Leadership" }, { href: "https://faisalorakzai.com/founder", label: "Founder — Faisal Orakzai" }, { href: "/contact", label: "Contact Us" }] },
   { title: "Our work", links: [{ href: "/services", label: "Programs & Services" }, { href: "/impact", label: "Our Impact" }, { href: "/field-operations", label: "Field Operations" }, { href: "/global-diaspora-network", label: "Global Diaspora" }] },
   { title: "Connect", links: [{ href: "/join", label: "Join the Community" }, { href: "/latest-news", label: "Latest News" }, { href: "/press-room", label: "Press Room" }, { href: "/events", label: "Events" }] },
   { title: "Trust & support", links: [{ href: "/impact-reports", label: "Impact Reports" }, { href: "/financial-transparency", label: "Financial Transparency" }, { href: "/donate", label: "Donation Information" }, { href: "/site-map", label: "Site Map" }] },
