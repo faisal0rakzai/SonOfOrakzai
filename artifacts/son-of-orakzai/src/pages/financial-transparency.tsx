@@ -32,12 +32,12 @@ const TITLE = "Orakzai Foundation Financial Transparency | Annual Report 2025";
 const DESCRIPTION = "Explore Orakzai Foundation financial transparency, annual financial reporting, fund allocation, expenditure disclosures, governance and 2025 accountability report.";
 
 const disclosures = [
-  { title: "Income & funding sources", status: "Not published", detail: "A verified 2025 income statement is not currently published on this page." },
-  { title: "Programme expenditure", status: "Not published", detail: "Programme-level expenditure figures are unavailable until supported by an approved 2025 statement." },
-  { title: "Administrative costs", status: "Not published", detail: "No 2025 administrative-cost figure is displayed without a verified source." },
-  { title: "Operational expenditure", status: "Not published", detail: "Operational expenditure remains unavailable in the published materials reviewed." },
+  { title: "Income & funding sources", status: "Pending verified release", detail: "A verified 2025 income statement has not yet been released on this page." },
+  { title: "Programme expenditure", status: "Pending verified release", detail: "Programme-level expenditure figures await an approved 2025 statement." },
+  { title: "Administrative costs", status: "Pending verified release", detail: "No 2025 administrative-cost figure is displayed without a verified source." },
+  { title: "Operational expenditure", status: "Evidence pending", detail: "Operational expenditure awaits verified supporting records in the published materials." },
   { title: "Financial governance", status: "Framework", detail: "The organization presents accountability as a commitment; specific approval records should be published with the underlying policy." },
-  { title: "Independent audit status", status: "Unavailable", detail: "No independently verified 2025 audit statement is asserted here." },
+  { title: "Independent audit status", status: "Evidence pending", detail: "No independently verified 2025 audit statement is asserted here." },
 ];
 
 const commitments = [
@@ -48,11 +48,11 @@ const commitments = [
 ];
 
 const reportStatuses = [
-  ["Income and donations", "Unavailable", "Bank and donor schedules required"],
-  ["Programme expenditure", "Unavailable", "General ledger by programme required"],
-  ["Administration and operations", "Unavailable", "Expense ledger and allocation policy required"],
-  ["Financial position", "Unavailable", "Assets, liabilities and fund balances required"],
-  ["Audit assurance", "Unavailable", "Signed independent audit report required"],
+  ["Income and donations", "Evidence pending", "Bank and donor schedules required"],
+  ["Programme expenditure", "Evidence pending", "General ledger by programme required"],
+  ["Administration and operations", "Evidence pending", "Expense ledger and allocation policy required"],
+  ["Financial position", "Evidence pending", "Assets, liabilities and fund balances required"],
+  ["Audit assurance", "Evidence pending", "Signed independent audit report required"],
 ] as const;
 
 const programmePortfolio = ["Humanitarian assistance", "Legal protection and migrant support", "Education and scholarships", "Healthcare initiatives", "Economic empowerment", "Water and infrastructure", "Community and diaspora engagement"];
