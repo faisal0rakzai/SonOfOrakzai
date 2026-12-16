@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 
 const GOLD = "#D6B44C";
-const DEEP_GREEN = "#001B0D";
-const DARK_GREEN = "#00120B";
+const DEEP_GREEN = "#0B0D0B";
+const DARK_GREEN = "#000000";
 const MUTED_GREEN = "#C7D3C9";
 
 const HERO_SLIDES = [
@@ -142,16 +142,16 @@ export const SUPREME_LEADERS: TeamMember[] = [
   {
     id: 2,
     name: "Malak Speen Gul Orakzai",
-    title: "Co-Founder & Chairman of CSR (Former MNA)",
+    title: "Vice Chairman",
     focus: "Regional Governance, National Legislative Advocacy & Institutional CSR Strategy",
-    intro: "Distinguished statesman, Former Member of National Assembly (MNA) for Hangu, and Co-Founder anchoring national governance and CSR frameworks for the Orakzai nation.",
+    intro: "Distinguished statesman and Former Member of the National Assembly (MNA) for Hangu, serving as Vice Chairman of Orakzai Foundation.",
     photo: "/malak-speen-gul.jpg",
     linkedin: "#",
     twitter: "#",
     isSupreme: true,
-    supremeTitle: "Co-Founder",
+    supremeTitle: "Vice Chairman",
     mission: "To establish structural pathways for regional empowerment—anchoring national governance frameworks and corporate social responsibility to build sustainable, high-impact socio-economic foundations.",
-    bio: "Malak Speen Gul Orakzai is a distinguished statesman, prominent regional leader, and the Co-Founder of Orakzai Foundation. Bringing a powerful legacy of public service, legislative oversight, and national governance as a Former Member of the National Assembly (MNA) for Hangu, his strategic leadership bridges high-level policy frameworks in Islamabad with impactful developmental deployment across the Orakzai and Hangu regions. Functioning as the Chairman of Corporate Social Responsibility (CSR), he orchestrates the organization's institutional welfare architectures, regional integration initiatives, and sustainable development portfolios. His decades of unmatched tribal diplomacy, state-level legislative acumen, and dedication to structural enablement form the foundational bedrock of the group's socio-economic strategy, driving long-term stability and progress across national and regional frontiers.",
+    bio: "Malak Speen Gul Orakzai is a distinguished statesman, prominent regional leader, and Vice Chairman of Orakzai Foundation. Bringing a powerful legacy of public service, legislative oversight, and national governance as a Former Member of the National Assembly (MNA) for Hangu, his strategic leadership bridges high-level policy frameworks in Islamabad with impactful developmental deployment across the Orakzai and Hangu regions. As Vice Chairman, he supports the organization's institutional welfare architectures, regional integration initiatives, and sustainable development portfolios. His decades of unmatched tribal diplomacy, state-level legislative acumen, and dedication to structural enablement form the foundational bedrock of the group's socio-economic strategy, driving long-term stability and progress across national and regional frontiers.",
     location: "Orakzai District & Hangu, Khyber Pakhtunkhwa, Pakistan",
   },
   {
@@ -914,7 +914,7 @@ const CATEGORY_META: Record<Exclude<ScreenId, "home" | "qoum">, {
 }> = {
   executive: {
     title: "Executive Team",
-    subtitle: "Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain lead the executive team.",
+    subtitle: "Founder and Chairman Faisal Orakzai, Vice Chairman Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain lead the executive team.",
     icon: Users,
     count: `${SUPREME_LEADERS.length + BOARD_MEMBERS.length} Members`,
   },
@@ -1075,7 +1075,7 @@ const PILLAR_ROUTES: Record<Exclude<ScreenId, "home" | "qoum">, string> = {
 const PILLAR_SEO: Record<Exclude<ScreenId, "home" | "qoum">, { title: string; description: string }> = {
   executive: {
     title: "Orakzai Foundation Leadership Team | Executive Leadership & Governance",
-    description: "Meet Orakzai Foundation leadership: Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain.",
+    description: "Meet Orakzai Foundation leadership: Founder and Chairman Faisal Orakzai, Vice Chairman Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain.",
   },
   board: {
     title: "Board of Directors & Senior Advisory | Orakzai",
@@ -1133,7 +1133,7 @@ export default function Team({
     const description = seo ? seo.description : "Meet the leadership team of Orakzai Foundation, including executive leaders, board advisors, institutional representatives, and global community leadership.";
 
     setMeta("description", description);
-    setMeta("keywords", "Faisal Orakzai, Malak Speen Gul Orakzai, Orakzai leadership, Orakzai team, Orakzai Foundation team, Orakzai chairman, Orakzai co-founder, MNA Hangu, Orakzai board, Maria Hussain Orakzai, Dr Asma Orakzai");
+    setMeta("keywords", "Faisal Orakzai, Malak Speen Gul Orakzai, Orakzai leadership, Orakzai team, Orakzai Foundation team, Orakzai chairman, Orakzai vice chairman, MNA Hangu, Orakzai board, Maria Hussain Orakzai, Dr Asma Orakzai");
     setMeta("og:title", seo ? seo.title : "Orakzai Foundation Leadership Team | Executive Leadership & Governance", true);
     setMeta("og:description", description, true);
     setMeta("og:url", `https://www.orakzai.org${path}`, true);
@@ -1189,9 +1189,9 @@ export default function Team({
           "@context": "https://schema.org",
           "@type": "Person",
           "name": "Malak Speen Gul Orakzai",
-          "jobTitle": "Co-Founder & Chairman of CSR",
+          "jobTitle": "Vice Chairman",
           "worksFor": { "@type": "Organization", "name": "Orakzai Foundation" },
-          "description": "Malak Speen Gul Orakzai is the Co-Founder of Orakzai Foundation and Former Member of the National Assembly (MNA) for Hangu. A distinguished statesman anchoring national governance frameworks and CSR strategy for the Orakzai nation.",
+          "description": "Malak Speen Gul Orakzai is the Vice Chairman of Orakzai Foundation and a Former Member of the National Assembly (MNA) for Hangu. A distinguished statesman with a public service background.",
           "url": "https://www.orakzai.org/team",
           "image": "https://www.orakzai.org/malak-speen-gul.jpg",
           "nationality": "Pakistani",
@@ -1252,10 +1252,10 @@ export default function Team({
 
   return (
     <MainLayout>
-      <div className="min-h-screen" style={{ background: view.screen === "home" ? DARK_GREEN : "linear-gradient(135deg, #011a10 0%, #022c22 50%, #011a10 100%)" }}>
+      <div className="min-h-screen" style={{ background: view.screen === "home" ? DARK_GREEN : "linear-gradient(135deg, #000000 0%, #0B0D0B 50%, #000000 100%)" }}>
         {view.screen === "home" ? (
-          <section aria-labelledby="team-title" className="relative isolate overflow-hidden border-b border-[#76B900]/20 bg-[#00120B]">
-            <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(ellipse at 82% 8%, rgba(118,185,0,0.15), transparent 34%), linear-gradient(135deg, ${DARK_GREEN} 0%, ${DEEP_GREEN} 68%, ${DARK_GREEN} 100%)` }} />
+          <section aria-labelledby="team-title" className="relative isolate overflow-hidden border-b border-[#76B900]/20 bg-black">
+            <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(ellipse at 82% 8%, rgba(118,185,0,0.10), transparent 34%), linear-gradient(135deg, ${DARK_GREEN} 0%, ${DEEP_GREEN} 68%, ${DARK_GREEN} 100%)` }} />
             <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-12 md:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pb-20 lg:pt-16">
               <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
                 <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#C7D3C9]/70">
@@ -1276,7 +1276,7 @@ export default function Team({
                 </div>
               </motion.div>
 
-              <motion.aside initial={false} animate={{ opacity: 1, y: 0 }} aria-label="Leadership at a glance" className="relative overflow-hidden border border-white/10 bg-[#001B0D]/90 p-5 sm:p-7 lg:p-8">
+              <motion.aside initial={false} animate={{ opacity: 1, y: 0 }} aria-label="Leadership at a glance" className="relative overflow-hidden border border-white/10 bg-[#0B0D0B]/95 p-5 sm:p-7 lg:p-8">
                 <div className="absolute right-0 top-0 h-1 w-24 bg-[#76B900]" aria-hidden="true" />
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -1306,7 +1306,7 @@ export default function Team({
             </div>
           </section>
         ) : (
-          <section className="relative overflow-hidden border-b border-[#D6B44C]/20 bg-[#031B13]" style={{ backgroundImage: "linear-gradient(118deg, rgba(6,39,27,0.96), rgba(3,27,19,0.98)), repeating-linear-gradient(135deg, transparent 0, transparent 118px, rgba(214,180,76,0.035) 119px, transparent 120px)" }}>
+          <section className="relative overflow-hidden border-b border-[#D6B44C]/20 bg-[#050505]" style={{ backgroundImage: "linear-gradient(118deg, rgba(0,0,0,0.98), rgba(11,13,11,0.98)), repeating-linear-gradient(135deg, transparent 0, transparent 118px, rgba(214,180,76,0.025) 119px, transparent 120px)" }}>
             <div className="absolute right-[8%] top-20 hidden h-40 w-40 border-r border-t border-[#D6B44C]/25 md:block" />
             <div className="absolute bottom-10 left-[8%] hidden h-20 w-20 border-b border-l border-[#D6B44C]/20 md:block" />
             <div className="relative mx-auto grid min-h-[520px] max-w-6xl items-center gap-12 px-5 pb-16 pt-32 sm:px-8 md:grid-cols-[1.12fr_0.88fr] md:gap-16 md:px-12 md:pb-20 md:pt-40">
@@ -1328,7 +1328,7 @@ export default function Team({
             {/* ═══ HOME: five institutional leadership sections ═══ */}
             {view.screen === "home" && (
               <motion.div key="home" initial={false} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? undefined : { opacity: 0 }} transition={{ duration: prefersReducedMotion ? 0 : 0.24 }} className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-                <aside aria-label="Organizational status" className="mt-5 flex items-start gap-3 border-l-2 border-[#76B900] bg-[#001B0D] px-4 py-3 sm:items-center sm:px-5">
+                <aside aria-label="Organizational status" className="mt-5 flex items-start gap-3 border-l-2 border-[#76B900] bg-[#101210] px-4 py-3 sm:items-center sm:px-5">
                   <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#76B900] sm:mt-0" aria-hidden="true" />
                   <p className="text-xs leading-relaxed text-[#C7D3C9] sm:text-sm"><strong className="font-semibold text-white">Organizational status:</strong> independent humanitarian initiative; registration approval pending.</p>
                 </aside>
@@ -1343,7 +1343,7 @@ export default function Team({
                     <p className="hidden shrink-0 pb-1 text-xs uppercase tracking-[0.16em] text-[#C7D3C9]/60 md:block">Choose a pathway to explore</p>
                   </div>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
-                    <CategoryCard id="executive" index={0} iconOverride={Crown} onClick={() => goCategory("executive")} title="Executive Leadership" subtitle="Founder, co-founder, and CEO leadership shaping the institution’s vision, public mandate, and strategic direction." count={`${SUPREME_LEADERS.length} Executive Leaders`} />
+                    <CategoryCard id="executive" index={0} iconOverride={Crown} onClick={() => goCategory("executive")} title="Executive Leadership" subtitle="Founder and Chairman, Vice Chairman, and CEO leadership shaping the institution’s vision, public mandate, and strategic direction." count={`${SUPREME_LEADERS.length} Executive Leaders`} />
                     <CategoryCard id="board" index={1} iconOverride={Shield} onClick={() => goCategory("board")} title="Board of Directors & Advisors" subtitle="Senior counsel supporting governance, policy, legal, economic, tribal, and institutional decisions." count={`${BOARD_ADVISORS.length} Advisors`} />
                     <CategoryCard id="global" index={2} iconOverride={Globe} onClick={() => goCategory("global")} title="Global Leadership" subtitle="Professionals and representatives connecting Orakzai communities across countries and disciplines." count={`${GLOBAL_LEADERSHIP.length} Leaders`} />
                     <CategoryCard id="representatives" index={3} iconOverride={Landmark} onClick={() => goCategory("representatives")} title="Institutional Representatives" subtitle="The qoum councils and regional representatives connecting households to the wider institution." count={`${QOUMS.length} Qoums`} />
@@ -1356,7 +1356,7 @@ export default function Team({
                     <div>
                       <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#76B900]">Executive leadership</p>
                       <h2 id="executive-preview-heading" className="font-serif text-3xl text-white sm:text-4xl">Meet the executive team.</h2>
-                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C7D3C9]/80">Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain lead the executive team.</p>
+                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C7D3C9]/80">Founder and Chairman Faisal Orakzai, Vice Chairman Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain lead the executive team.</p>
                     </div>
                     <button type="button" onClick={() => goCategory("executive")} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#76B900] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">
                       Explore executive leadership <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -1364,8 +1364,8 @@ export default function Team({
                   </div>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {SUPREME_LEADERS.map((member) => (
-                      <button key={member.id} type="button" onClick={() => openBio(member)} aria-label={`View profile: ${member.name}, ${member.title}`} className="group overflow-hidden border border-white/10 bg-[#001B0D] text-left transition-colors hover:border-[#76B900]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] motion-reduce:transition-none">
-                        <div className="aspect-[4/3] overflow-hidden bg-[#00120B]">
+                      <button key={member.id} type="button" onClick={() => openBio(member)} aria-label={`View profile: ${member.name}, ${member.title}`} className="group overflow-hidden border border-white/10 bg-[#101210] text-left transition-colors hover:border-[#76B900]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] motion-reduce:transition-none">
+                        <div className="aspect-[4/3] overflow-hidden bg-black">
                           <img src={member.photo} alt={member.name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
                         </div>
                         <div className="p-5 sm:p-6">
@@ -1379,37 +1379,37 @@ export default function Team({
                   </div>
                 </section>
 
-                <section aria-labelledby="governance-heading" className="my-14 bg-[#F2F6EF] p-5 text-[#00120B] sm:my-16 sm:p-8 lg:p-10">
+                <section aria-labelledby="governance-heading" className="my-14 border border-white/10 bg-[#0B0D0B] p-5 text-white sm:my-16 sm:p-8 lg:p-10">
                   <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
                     <div>
-                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#406711]">Governance framework</p>
-                      <h2 id="governance-heading" className="font-serif text-3xl leading-tight text-[#001B0D] sm:text-4xl">A clear structure for shared responsibility.</h2>
-                      <p className="mt-4 text-sm leading-relaxed text-[#001B0D]/75">This overview describes the initiative’s current working structure; it is not a statement of government registration or statutory approval.</p>
+                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#76B900]">Governance framework</p>
+                      <h2 id="governance-heading" className="font-serif text-3xl leading-tight text-white sm:text-4xl">A clear structure for shared responsibility.</h2>
+                      <p className="mt-4 text-sm leading-relaxed text-[#C7D3C9]/80">This overview describes the initiative’s current working structure; it is not a statement of government registration or statutory approval.</p>
                     </div>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">01 · Direction</p>
-                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Executive leadership</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Sets the vision and carries the public mandate.</p>
+                      <article className="border border-white/10 bg-[#151815] p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#76B900]">01 · Direction</p>
+                        <h3 className="mt-2 font-serif text-xl text-white">Executive leadership</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#C7D3C9]/80">Sets the vision and carries the public mandate.</p>
                       </article>
-                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">02 · Counsel</p>
-                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Boards and advisors</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Provide specialist counsel and institutional oversight.</p>
+                      <article className="border border-white/10 bg-[#151815] p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#76B900]">02 · Counsel</p>
+                        <h3 className="mt-2 font-serif text-xl text-white">Boards and advisors</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#C7D3C9]/80">Provide specialist counsel and institutional oversight.</p>
                       </article>
-                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">03 · Connection</p>
-                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Global and regional representation</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Global leadership connects professionals and diaspora chapters; representatives maintain regional and qoum-level connection.</p>
+                      <article className="border border-white/10 bg-[#151815] p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#76B900]">03 · Connection</p>
+                        <h3 className="mt-2 font-serif text-xl text-white">Global and regional representation</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#C7D3C9]/80">Global leadership connects professionals and diaspora chapters; representatives maintain regional and qoum-level connection.</p>
                       </article>
-                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">04 · Delivery</p>
-                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Departments</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Translate shared direction into education, health, welfare, culture, technology, finance, and field service.</p>
+                      <article className="border border-white/10 bg-[#151815] p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#76B900]">04 · Delivery</p>
+                        <h3 className="mt-2 font-serif text-xl text-white">Departments</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#C7D3C9]/80">Translate shared direction into education, health, welfare, culture, technology, finance, and field service.</p>
                       </article>
                     </div>
                   </div>
-                  <p className="mt-6 border-t border-[#001B0D]/10 pt-5 text-sm leading-relaxed text-[#001B0D]/75">Explore a section to meet the people and read profiles related to each responsibility. Orakzai Foundation is an independent humanitarian initiative; registration approval is pending.</p>
+                  <p className="mt-6 border-t border-white/10 pt-5 text-sm leading-relaxed text-[#C7D3C9]/80">Explore a section to meet the people and read profiles related to each responsibility. Orakzai Foundation is an independent humanitarian initiative; registration approval is pending.</p>
                 </section>
               </motion.div>
             )}
