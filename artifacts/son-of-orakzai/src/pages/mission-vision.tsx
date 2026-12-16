@@ -6,6 +6,7 @@ import {
   Target, Eye, ShieldCheck, Coins, Landmark, Zap,
   ArrowRight, CheckCircle2, Globe, BookOpen, HeartHandshake,
 } from "lucide-react";
+import { MISSION_VISION_SEO, SITE_ORIGIN } from "@/seo";
 
 const BRAND_GREEN = "#76B900";
 const DEEP_GREEN = "#050505";
@@ -222,7 +223,7 @@ function MilestoneRow({ milestone, index, total }: { milestone: typeof MILESTONE
 
 export default function MissionVision() {
   useEffect(() => {
-    document.title = "Mission & Vision | Orakzai Foundation — Digital Embassy";
+    document.title = MISSION_VISION_SEO.title;
     const setMeta = (name: string, content: string, prop = false) => {
       const sel = prop ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let el = document.querySelector(sel) as HTMLMetaElement | null;
@@ -233,10 +234,24 @@ export default function MissionVision() {
       }
       el.setAttribute("content", content);
     };
-    const desc = "Orakzai Foundation's Mission & Vision — building a sovereign digital sanctuary, funding higher education, delivering pro-bono legal aid, and forging a self-sustaining global diaspora ecosystem by 2030.";
-    setMeta("description", desc);
-    setMeta("og:title", "Mission & Vision | Orakzai Foundation", true);
-    setMeta("og:description", desc, true);
+    setMeta("description", MISSION_VISION_SEO.description);
+    setMeta("keywords", MISSION_VISION_SEO.keywords.join(", "));
+    setMeta("og:title", MISSION_VISION_SEO.title, true);
+    setMeta("og:description", MISSION_VISION_SEO.description, true);
+    setMeta("og:url", `${SITE_ORIGIN}/mission-vision`, true);
+    setMeta("og:image", MISSION_VISION_SEO.socialImage, true);
+    setMeta("og:image:alt", MISSION_VISION_SEO.socialImageAlt, true);
+    setMeta("twitter:title", MISSION_VISION_SEO.title);
+    setMeta("twitter:description", MISSION_VISION_SEO.description);
+    setMeta("twitter:url", `${SITE_ORIGIN}/mission-vision`);
+    setMeta("twitter:image", MISSION_VISION_SEO.socialImage);
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `${SITE_ORIGIN}/mission-vision`;
     return () => { document.title = "Orakzai Foundation — Digital Embassy"; };
   }, []);
 
@@ -253,7 +268,14 @@ export default function MissionVision() {
                   <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }} className="max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-6xl lg:text-8xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Our Mission &amp; Vision</motion.h1>
                   <BrandRule className="my-8" />
                   <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }} className="max-w-2xl text-base leading-8 text-white/70 md:text-xl">Guiding our global community towards systemic dignity, economic self-reliance, and borderless solidarity.</motion.p>
-                  <nav className="mt-10 flex items-center gap-3 text-xs text-white/45" aria-label="Breadcrumb"><Link href="/" className="transition-colors hover:text-white">Home</Link><span aria-hidden="true">/</span><span className="text-[#B9E978]">Mission &amp; Vision</span></nav>
+                  <nav className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-white/45" aria-label="Breadcrumb"><Link href="/" className="transition-colors hover:text-white">Home</Link><span aria-hidden="true">/</span><span className="text-[#B9E978]">Mission &amp; Vision</span></nav>
+                  <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white/45" aria-label="Related foundation pages">
+                    <Link href="/" className="transition-colors hover:text-[#B9E978]">Home</Link>
+                    <Link href="/about" className="transition-colors hover:text-[#B9E978]">About</Link>
+                    <Link href="/about" className="transition-colors hover:text-[#B9E978]">Our Story</Link>
+                    <Link href="/services" className="transition-colors hover:text-[#B9E978]">Programs</Link>
+                    <Link href="/team" className="transition-colors hover:text-[#B9E978]">Leadership</Link>
+                  </nav>
                 </div>
                 <div className="hidden lg:block" aria-hidden="true">
                   <div className="relative ml-auto flex aspect-square max-w-[360px] items-center justify-center rounded-full border border-[#76B900]/35">

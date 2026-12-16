@@ -60,7 +60,9 @@ try {
     const org = JSON.stringify(seo.buildOrganizationJsonLd()).replaceAll("<", "\\u003c");
     const website = JSON.stringify(seo.buildWebsiteJsonLd()).replaceAll("<", "\\u003c");
     const story = route.path === "/about" ? JSON.stringify(seo.buildOurStoryJsonLd()).replaceAll("<", "\\u003c") : null;
+    const missionVision = route.path === "/mission-vision" ? JSON.stringify(seo.buildMissionVisionJsonLd()).replaceAll("<", "\\u003c") : null;
     const storyScript = story ? `\n    <script type="application/ld+json" id="story-page-jsonld">${story}</script>` : "";
+    const missionVisionScript = missionVision ? `\n    <script type="application/ld+json" id="mission-vision-page-jsonld">${missionVision}</script>` : "";
     const profile = route.path === "/team/mariahussain" ? JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
@@ -73,7 +75,7 @@ try {
       worksFor: { "@id": `${seo.SITE_ORIGIN}/#organization`, "@type": "Organization", name: seo.SITE_NAME, url: `${seo.SITE_ORIGIN}/` },
     }).replaceAll("<", "\\u003c") : null;
     const profileScript = profile ? `\n    <script type="application/ld+json" id="profile-jsonld">${profile}</script>` : "";
-    const schemas = `<script type="application/ld+json" id="organization-schema">${org}</script>\n    <script type="application/ld+json" id="website-schema">${website}</script>${storyScript}${profileScript}`;
+    const schemas = `<script type="application/ld+json" id="organization-schema">${org}</script>\n    <script type="application/ld+json" id="website-schema">${website}</script>${storyScript}${missionVisionScript}${profileScript}`;
     html = html.replace(/<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>\s*<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>/i, schemas);
     return html;
   }

@@ -23,6 +23,26 @@ export const OUR_STORY_SEO = {
   socialImageType: "image/jpeg",
 } as const;
 
+export const MISSION_VISION_SEO = {
+  title: "Orakzai Foundation | Mission, Vision & Humanitarian Goals",
+  description: "Discover Orakzai Foundation's mission and vision for humanitarian assistance, education, healthcare, community development and a more equitable global future.",
+  keywords: [
+    "Orakzai Foundation Mission",
+    "Orakzai Foundation Vision",
+    "Humanitarian Mission",
+    "Global Community Development",
+    "Humanitarian Assistance",
+    "Education and Healthcare",
+    "Sustainable Community Development",
+    "Community Empowerment",
+  ],
+  socialImage: `${SITE_ORIGIN}/og-image-v2.png`,
+  socialImageAlt: "Orakzai Foundation logo representing humanitarian mission and community development",
+  socialImageWidth: 1200,
+  socialImageHeight: 630,
+  socialImageType: "image/png",
+} as const;
+
 export type RouteSeo = {
   path: string;
   label: string;
@@ -41,7 +61,7 @@ export type RouteSeo = {
 export const ROUTE_SEO: RouteSeo[] = [
   { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Humanitarian Assistance & Community Development", description: SITE_DESCRIPTION, indexable: true },
   { path: "/about", label: "Our Story", section: "Foundation", ...OUR_STORY_SEO, indexable: true },
-  { path: "/mission-vision", label: "Mission and vision", section: "Foundation", title: "Mission & Vision | Orakzai Foundation", description: "Read Orakzai Foundation’s mission and vision for education, humanitarian support, opportunity and long-term community development.", indexable: true },
+  { path: "/mission-vision", label: "Mission and vision", section: "Foundation", ...MISSION_VISION_SEO, indexable: true },
   { path: "/services", label: "Services and programs", section: "Programs", title: "Programs & Services | Orakzai Foundation", description: "Explore Orakzai Foundation’s focus areas, including education, humanitarian support, healthcare, livelihoods and community development.", indexable: true },
   { path: "/emergency-medical-treatment", label: "Emergency medical treatment appeal", section: "Campaigns", title: "Help Two Injured Girls Receive Urgent Medical Treatment | Orakzai Foundation", description: "Support an emergency medical treatment appeal for two young girls. PKR 42,000 of the PKR 450,000+ target has been verified. View the campaign details and ways to help.", indexable: true },
   { path: "/community", label: "Community", section: "Community", title: "Community | Orakzai Foundation", description: "Explore Orakzai Foundation’s community initiatives and information for the people and diaspora it connects.", indexable: false },
@@ -186,6 +206,48 @@ export function buildOurStoryJsonLd() {
         encodingFormat: OUR_STORY_SEO.socialImageType,
         width: OUR_STORY_SEO.socialImageWidth,
         height: OUR_STORY_SEO.socialImageHeight,
+        representativeOfPage: true,
+      },
+    ],
+  };
+}
+
+export function buildMissionVisionJsonLd() {
+  const pageUrl = `${SITE_ORIGIN}/mission-vision`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: MISSION_VISION_SEO.title,
+        description: MISSION_VISION_SEO.description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+        about: { "@id": `${SITE_ORIGIN}/#organization` },
+        keywords: MISSION_VISION_SEO.keywords.join(", "),
+        primaryImageOfPage: { "@id": `${MISSION_VISION_SEO.socialImage}#image` },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Mission & Vision", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ImageObject",
+        "@id": `${MISSION_VISION_SEO.socialImage}#image`,
+        url: MISSION_VISION_SEO.socialImage,
+        contentUrl: MISSION_VISION_SEO.socialImage,
+        description: MISSION_VISION_SEO.socialImageAlt,
+        encodingFormat: MISSION_VISION_SEO.socialImageType,
+        width: MISSION_VISION_SEO.socialImageWidth,
+        height: MISSION_VISION_SEO.socialImageHeight,
         representativeOfPage: true,
       },
     ],
