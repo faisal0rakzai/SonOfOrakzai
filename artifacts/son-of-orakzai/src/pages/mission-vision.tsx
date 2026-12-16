@@ -9,10 +9,10 @@ import {
 
 const BRAND_GREEN = "#76B900";
 const DEEP_GREEN = "#001B0D";
-const INK = "#102219";
-const MUTED = "#5E6D64";
-const PALE_GREEN = "#EEF5E9";
-const LINE = "#D9E5D9";
+const INK = "#F4F8F3";
+const MUTED = "#9AAEA0";
+const PALE_GREEN = "#07140B";
+const LINE = "rgba(255,255,255,0.14)";
 
 function Reveal({
   children, delay = 0, className = "",
@@ -148,12 +148,12 @@ function PillarCard({ pillar, index }: { pillar: typeof PILLARS[number]; index: 
   const Icon = pillar.icon;
   return (
     <Reveal delay={index * 0.08} className="h-full">
-      <article className="group relative flex h-full flex-col border-t-2 bg-white pt-6 transition-transform duration-500 hover:-translate-y-1" style={{ borderColor: pillar.color }}>
+      <article className="group relative flex h-full flex-col border-t-2 bg-[#07120B] pt-6 transition-transform duration-500 hover:-translate-y-1" style={{ borderColor: pillar.color }}>
         <div className="mb-8 flex items-start justify-between">
           <div className="flex h-12 w-12 items-center justify-center rounded-full" style={{ backgroundColor: `${pillar.color}14`, color: pillar.color }}>
             <Icon className="h-5 w-5" aria-hidden="true" />
           </div>
-          <span className="text-4xl font-medium tracking-[-0.08em] text-[#DCE8DB]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{pillar.number}</span>
+          <span className="text-4xl font-medium tracking-[-0.08em] text-white/10" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{pillar.number}</span>
         </div>
         <h3 className="mb-3 text-2xl font-medium tracking-[-0.03em]" style={{ color: INK, fontFamily: "'Playfair Display', Georgia, serif" }}>{pillar.title}</h3>
         <p className="flex-1 text-sm leading-7" style={{ color: MUTED }}>{pillar.description}</p>
@@ -243,7 +243,7 @@ export default function MissionVision() {
   return (
     <MotionConfig reducedMotion="user">
       <MainLayout>
-        <div className="min-h-screen bg-white" style={{ color: INK }}>
+        <div className="min-h-screen bg-[#050705] text-white" style={{ color: INK }}>
           <header className="relative overflow-hidden bg-[#001B0D] text-white">
             <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 78% 24%, rgba(118,185,0,0.35), transparent 28%), radial-gradient(circle at 12% 100%, rgba(118,185,0,0.18), transparent 30%)" }} aria-hidden="true" />
             <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 sm:px-10 md:pb-28 md:pt-28 lg:px-16">
@@ -286,7 +286,7 @@ export default function MissionVision() {
               </div>
             </section>
 
-            <section className="bg-white px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="pillars-title">
+            <section className="bg-[#050705] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="pillars-title">
               <div className="mx-auto max-w-7xl">
                 <Reveal className="mb-14 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
                   <div><SectionKicker icon={ShieldCheck} label="Core Institutional Values" /><h2 id="pillars-title" className="mt-5 text-4xl font-medium leading-tight tracking-[-0.05em] md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Four Pillars of Conduct</h2></div>
@@ -296,7 +296,7 @@ export default function MissionVision() {
               </div>
             </section>
 
-            <section className="bg-[#EEF5E9] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="roadmap-title">
+            <section className="bg-[#07120B] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="roadmap-title">
               <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
                 <Reveal>
                   <SectionKicker icon={Eye} label="Vision 2030 Roadmap" />
@@ -304,11 +304,11 @@ export default function MissionVision() {
                   <BrandRule className="my-7" />
                   <p className="max-w-md text-base leading-8" style={{ color: MUTED }}>Concrete milestones on the journey from today's platform to a fully self-sustaining global diaspora ecosystem.</p>
                 </Reveal>
-                <div className="border-t border-[#BFD2BC] pt-8">{MILESTONES.map((milestone, index) => <MilestoneRow key={milestone.year} milestone={milestone} index={index} total={MILESTONES.length} />)}</div>
+                <div className="border-t border-white/15 pt-8">{MILESTONES.map((milestone, index) => <MilestoneRow key={milestone.year} milestone={milestone} index={index} total={MILESTONES.length} />)}</div>
               </div>
             </section>
 
-            <section className="bg-white px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="commitment-title">
+            <section className="bg-[#050705] px-5 py-24 sm:px-10 md:py-32 lg:px-16" aria-labelledby="commitment-title">
               <div className="mx-auto max-w-5xl">
                 <Reveal>
                   <div className="relative overflow-hidden bg-[#001B0D] px-6 py-14 text-center text-white shadow-[0_25px_80px_rgba(0,27,13,0.2)] sm:px-12 md:py-20">
