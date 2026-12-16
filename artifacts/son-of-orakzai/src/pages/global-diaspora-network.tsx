@@ -792,7 +792,7 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function GlobalDiasporaNetwork() {
-  useServiceSeo({ slug: "global-diaspora-network", title: "Global Diaspora Network | Orakzai Foundation", description: "A connection and collaboration platform for Orakzai families, professionals, entrepreneurs and organizations across the world.", keywords: "Orakzai diaspora, global community network, professional connection, diaspora support", serviceType: "Diaspora connection and community networking" });
+  useServiceSeo({ slug: "global-diaspora-network", title: "Global Diaspora Network | Orakzai Foundation", description: "Connect with the Global Diaspora Network and explore Orakzai diaspora community support for families, professionals and organizations worldwide.", keywords: "Orakzai diaspora, global community network, professional connection, diaspora support", serviceType: "Diaspora connection and community networking" });
 
   return (
     <MainLayout>

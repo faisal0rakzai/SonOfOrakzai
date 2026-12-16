@@ -840,7 +840,7 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function HealthcareInfrastructure() {
-  useServiceSeo({ slug: "healthcare-infrastructure", title: "Healthcare Infrastructure & Access | Orakzai Foundation", description: "Healthcare access, preventive care and infrastructure priorities for underserved Orakzai communities and remote regions.", keywords: "Orakzai healthcare, medical access, preventive care, health infrastructure", serviceType: "Healthcare access and infrastructure" });
+  useServiceSeo({ slug: "healthcare-infrastructure", title: "Healthcare Access & Infrastructure | Orakzai", description: "Explore healthcare access, community healthcare, medical assistance and health infrastructure priorities for underserved Orakzai communities.", keywords: "Orakzai healthcare, medical access, preventive care, health infrastructure", serviceType: "Healthcare access and infrastructure" });
 
   return (
     <MainLayout>

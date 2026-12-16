@@ -83,6 +83,19 @@ export const FIELD_OPERATIONS_SEO = {
   socialImageType: "image/png",
 } as const;
 
+const SERVICE_SEO: Record<string, { path: string; label: string; section: string; title: string; description: string; indexable: boolean; keywords: readonly string[]; serviceType: string }> = {
+  "/migrant-welfare": { path: "/migrant-welfare", label: "Migrant welfare and diaspora protection", section: "Programs", title: "Migrant Welfare & Diaspora Protection | Orakzai", description: "Explore migrant welfare, diaspora support, migrant protection and rights-focused services for Orakzai communities in Pakistan and worldwide.", indexable: true, keywords: ["Migrant Welfare", "Migrant Protection", "Diaspora Support", "Migrant Rights", "Orakzai migrant welfare"], serviceType: "Migrant welfare and diaspora protection" },
+  "/rights-representation": { path: "/rights-representation", label: "Rights and representation", section: "Programs", title: "Human Rights Advocacy & Representation | Orakzai", description: "Learn about human rights advocacy, legal awareness and community representation focused on the rights and voice of Orakzai communities.", indexable: true, keywords: ["Human Rights Advocacy", "Community Representation", "Legal Awareness", "Community Rights", "Orakzai rights"], serviceType: "Human rights advocacy and community representation" },
+  "/education-scholarships": { path: "/education-scholarships", label: "Education and global scholarships", section: "Programs", title: "Global Scholarships & Education Access | Orakzai", description: "Explore global scholarships, educational support, scholarship opportunities and education access pathways for Orakzai students and learners.", indexable: true, keywords: ["Global Scholarships", "Educational Support", "Scholarship Opportunities", "Education Access", "Orakzai scholarships"], serviceType: "Education access and scholarship support" },
+  "/social-welfare-relief": { path: "/social-welfare-relief", label: "Social welfare and crisis relief", section: "Programs", title: "Humanitarian Relief & Crisis Support | Orakzai", description: "Learn about humanitarian relief, emergency assistance, social welfare and crisis support priorities for vulnerable Orakzai families.", indexable: true, keywords: ["Humanitarian Relief", "Emergency Assistance", "Social Welfare", "Crisis Support", "Orakzai humanitarian aid"], serviceType: "Humanitarian relief and crisis support" },
+  "/economic-innovation-grants": { path: "/economic-innovation-grants", label: "Economic innovation and grants", section: "Programs", title: "Economic Empowerment & Community Grants | Orakzai", description: "Explore economic empowerment, community grants, innovation support and sustainable livelihood pathways for Orakzai communities.", indexable: true, keywords: ["Economic Empowerment", "Community Grants", "Innovation Support", "Sustainable Livelihoods", "Orakzai entrepreneurship"], serviceType: "Economic empowerment and innovation support" },
+  "/global-diaspora-network": { path: "/global-diaspora-network", label: "Global diaspora network", section: "Programs", title: "Global Diaspora Network | Orakzai Foundation", description: "Connect with the Global Diaspora Network and explore Orakzai diaspora community support for families, professionals and organizations worldwide.", indexable: true, keywords: ["Global Diaspora Network", "Orakzai Diaspora", "Diaspora Community Support", "Orakzai global network"], serviceType: "Global diaspora community networking" },
+  "/healthcare-infrastructure": { path: "/healthcare-infrastructure", label: "Healthcare infrastructure and access", section: "Programs", title: "Healthcare Access & Infrastructure | Orakzai", description: "Explore healthcare access, community healthcare, medical assistance and health infrastructure priorities for underserved Orakzai communities.", indexable: true, keywords: ["Healthcare Access", "Community Healthcare", "Medical Assistance", "Health Infrastructure", "Orakzai healthcare"], serviceType: "Healthcare access and infrastructure" },
+  "/women-empowerment-artisans": { path: "/women-empowerment-artisans", label: "Women empowerment and artisans", section: "Programs", title: "Women Empowerment & Artisan Support | Orakzai", description: "Learn about women empowerment, women’s economic participation, artisan support and skills development pathways for Orakzai communities.", indexable: true, keywords: ["Women Empowerment", "Women's Economic Participation", "Artisan Support", "Skills Development", "Orakzai women"], serviceType: "Women empowerment and artisan support" },
+  "/youth-sports-development": { path: "/youth-sports-development", label: "Youth and sports development", section: "Programs", title: "Youth & Sports Development | Orakzai Foundation", description: "Explore youth development, sports development, youth empowerment and community sports pathways for the next generation of Orakzai communities.", indexable: true, keywords: ["Youth Development", "Sports Development", "Youth Empowerment", "Community Sports", "Orakzai youth"], serviceType: "Youth development and community sports" },
+  "/clean-water-sanitation": { path: "/clean-water-sanitation", label: "Clean water and sanitation", section: "Programs", title: "Clean Water Access & Sanitation | Orakzai", description: "Explore clean water access, safe drinking water, sanitation and water and hygiene priorities for healthier Orakzai communities.", indexable: true, keywords: ["Clean Water Access", "Safe Drinking Water", "Sanitation", "Water and Hygiene", "Orakzai WASH"], serviceType: "Clean water, sanitation and hygiene" },
+};
+
 export type RouteSeo = {
   path: string;
   label: string;
@@ -102,19 +115,19 @@ export const ROUTE_SEO: RouteSeo[] = [
   { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Humanitarian Assistance & Community Development", description: SITE_DESCRIPTION, indexable: true },
   { path: "/about", label: "Our Story", section: "Foundation", ...OUR_STORY_SEO, indexable: true },
   { path: "/mission-vision", label: "Mission and vision", section: "Foundation", ...MISSION_VISION_SEO, indexable: true },
-  { path: "/services", label: "Services and programs", section: "Programs", title: "Programs & Services | Orakzai Foundation", description: "Explore Orakzai Foundation’s focus areas, including education, humanitarian support, healthcare, livelihoods and community development.", indexable: true },
+  { path: "/services", label: "Services and programs", section: "Programs", title: "Programs & Services | Orakzai Foundation", description: "Explore ten Orakzai Foundation service areas: migrant welfare, rights advocacy, scholarships, relief, livelihoods, healthcare, WASH and diaspora support.", indexable: true, keywords: ["Orakzai Foundation services", "humanitarian services", "migrant welfare", "scholarships", "healthcare access", "clean water", "diaspora support"] },
   { path: "/emergency-medical-treatment", label: "Emergency medical treatment appeal", section: "Campaigns", title: "Help Two Injured Girls Receive Urgent Medical Treatment | Orakzai Foundation", description: "Support an emergency medical treatment appeal for two young girls. PKR 42,000 of the PKR 450,000+ target has been verified. View the campaign details and ways to help.", indexable: true },
   { path: "/community", label: "Community", section: "Community", title: "Community | Orakzai Foundation", description: "Explore Orakzai Foundation’s community initiatives and information for the people and diaspora it connects.", indexable: false },
-  { path: "/education-scholarships", label: "Education and scholarships", section: "Programs", title: "Education & Scholarships | Orakzai Foundation", description: "Explore Orakzai Foundation’s education and scholarship focus, including learning opportunities and support for students.", indexable: true },
-  { path: "/social-welfare-relief", label: "Social welfare and relief", section: "Programs", title: "Social Welfare & Relief | Orakzai Foundation", description: "Learn about Orakzai Foundation’s social welfare and humanitarian relief focus for community members and families.", indexable: true },
-  { path: "/rights-representation", label: "Rights and representation", section: "Programs", title: "Rights & Representation | Orakzai Foundation", description: "Read about Orakzai Foundation’s focus on legal awareness, advocacy and community representation.", indexable: true },
-  { path: "/migrant-welfare", label: "Migrant welfare", section: "Programs", title: "Migrant Welfare | Orakzai Foundation", description: "Find information about Orakzai Foundation’s migrant welfare and diaspora support program and its published application process.", indexable: true },
-  { path: "/economic-innovation-grants", label: "Economic innovation and grants", section: "Programs", title: "Economic Development & Grants | Orakzai Foundation", description: "Explore Orakzai Foundation’s published focus on entrepreneurship, economic opportunity and community development.", indexable: true },
-  { path: "/global-diaspora-network", label: "Global diaspora network", section: "Programs", title: "Global Diaspora Network | Orakzai Foundation", description: "Learn how Orakzai Foundation connects Orakzai community members and diaspora across countries and regions.", indexable: true },
-  { path: "/healthcare-infrastructure", label: "Healthcare access", section: "Programs", title: "Healthcare Access | Orakzai Foundation", description: "Read about Orakzai Foundation’s healthcare and public well-being focus for underserved communities.", indexable: true },
-  { path: "/women-empowerment-artisans", label: "Women and artisans", section: "Programs", title: "Women’s Opportunity & Artisans | Orakzai Foundation", description: "Explore Orakzai Foundation’s published focus on women’s opportunity, skills and artisan livelihoods.", indexable: true },
-  { path: "/youth-sports-development", label: "Youth and sports development", section: "Programs", title: "Youth & Sports Development | Orakzai Foundation", description: "Learn about Orakzai Foundation’s youth development, mentorship and sports focus.", indexable: true },
-  { path: "/clean-water-sanitation", label: "Clean water and sanitation", section: "Programs", title: "Clean Water & Sanitation | Orakzai Foundation", description: "Read about Orakzai Foundation’s clean water and sanitation focus and its published community support information.", indexable: true },
+  SERVICE_SEO["/education-scholarships"],
+  SERVICE_SEO["/social-welfare-relief"],
+  SERVICE_SEO["/rights-representation"],
+  SERVICE_SEO["/migrant-welfare"],
+  SERVICE_SEO["/economic-innovation-grants"],
+  SERVICE_SEO["/global-diaspora-network"],
+  SERVICE_SEO["/healthcare-infrastructure"],
+  SERVICE_SEO["/women-empowerment-artisans"],
+  SERVICE_SEO["/youth-sports-development"],
+  SERVICE_SEO["/clean-water-sanitation"],
   { path: "/impact", label: "Impact areas", section: "Accountability", title: "Community Impact Areas | Orakzai Foundation", description: "Explore Orakzai Foundation’s stated areas of community and humanitarian work and the information it publishes about progress.", indexable: true },
   { path: "/impact-reports", label: "Impact reports and metrics", section: "Accountability", ...IMPACT_REPORTS_SEO, indexable: true },
   { path: "/financial-transparency", label: "Financial transparency", section: "Accountability", title: "Financial Transparency | Orakzai Foundation", description: "Review the financial transparency information and disclosures published by Orakzai Foundation.", indexable: true },
@@ -172,6 +185,21 @@ export function getRouteSeo(path: string): RouteSeo {
 
 export function getIndexableRoutes(): RouteSeo[] {
   return ROUTE_SEO.filter((route) => route.indexable);
+}
+
+export function buildServiceJsonLd(route: RouteSeo) {
+  const service = SERVICE_SEO[route.path];
+  if (!service) return null;
+  const pageUrl = `${SITE_ORIGIN}${route.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+      { "@type": "Service", "@id": `${pageUrl}#service`, name: route.label, serviceType: service.serviceType, description: route.description, url: pageUrl, provider: { "@id": `${SITE_ORIGIN}/#organization` }, areaServed: "Orakzai communities and diaspora" },
+      { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: route.title, description: route.description, isPartOf: { "@id": `${SITE_ORIGIN}/#website` }, about: { "@id": `${pageUrl}#service` }, breadcrumb: { "@id": `${pageUrl}#breadcrumb` } },
+      { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` }, { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_ORIGIN}/services` }, { "@type": "ListItem", position: 3, name: route.label, item: pageUrl }] },
+    ],
+  };
 }
 
 export function buildOrganizationJsonLd() {

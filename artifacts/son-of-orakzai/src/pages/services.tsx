@@ -30,7 +30,7 @@ function setMeta(name: string, content: string, property = false) {
 export default function Services() {
   useEffect(() => {
     const title = "Programs & Services | Orakzai Foundation";
-    const description = "Explore the ten service pillars of Orakzai Foundation, from migrant welfare and rights representation to education, healthcare, water, women’s empowerment, youth development and diaspora connection.";
+    const description = "Explore ten Orakzai Foundation service areas: migrant welfare, rights advocacy, scholarships, relief, livelihoods, healthcare, WASH and diaspora support.";
     document.title = title;
     setMeta("description", description); setMeta("keywords", "Orakzai Foundation services, migrant welfare, scholarships, humanitarian relief, healthcare, WASH, diaspora network"); setMeta("robots", "index, follow");
     setMeta("og:type", "website", true); setMeta("og:url", "https://www.orakzai.org/services", true); setMeta("og:title", title, true); setMeta("og:description", description, true); setMeta("og:site_name", "Orakzai Foundation", true);

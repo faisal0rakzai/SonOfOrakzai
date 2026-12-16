@@ -1315,7 +1315,7 @@ function CtaBanner() {
    PAGE EXPORT
 ══════════════════════════════════════════════ */
 export default function RightsRepresentation() {
-  useServiceSeo({ slug: "rights-representation", title: "Rights & Representation | Orakzai Foundation", description: "Legal advocacy, rights representation and case support for Orakzai communities worldwide. Learn how Orakzai Foundation’s representation pathway works.", keywords: "Orakzai rights representation, legal advocacy, community rights, case support", serviceType: "Rights representation and legal advocacy" });
+  useServiceSeo({ slug: "rights-representation", title: "Human Rights Advocacy & Representation | Orakzai", description: "Learn about human rights advocacy, legal awareness and community representation focused on the rights and voice of Orakzai communities.", keywords: "Orakzai rights representation, legal advocacy, community rights, case support", serviceType: "Rights representation and legal advocacy" });
 
   return (
     <MainLayout>

@@ -833,7 +833,7 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function YouthSportsDevelopment() {
-  useServiceSeo({ slug: "youth-sports-development", title: "Youth & Sports Development | Orakzai Foundation", description: "Youth mentorship, sports development and constructive recreational pathways for the next generation of Orakzai communities.", keywords: "Orakzai youth development, sports, mentorship, youth programs", serviceType: "Youth development and sports programming" });
+  useServiceSeo({ slug: "youth-sports-development", title: "Youth & Sports Development | Orakzai Foundation", description: "Explore youth development, sports development, youth empowerment and community sports pathways for the next generation of Orakzai communities.", keywords: "Orakzai youth development, sports, mentorship, youth programs", serviceType: "Youth development and sports programming" });
 
   return (
     <MainLayout>

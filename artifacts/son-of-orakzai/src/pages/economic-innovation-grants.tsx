@@ -1015,7 +1015,7 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function EconomicInnovationGrants() {
-  useServiceSeo({ slug: "economic-innovation-grants", title: "Economic Innovation & Grants | Orakzai Foundation", description: "Entrepreneurship, economic innovation and grant pathways designed to support resilient livelihoods across Orakzai communities.", keywords: "Orakzai grants, entrepreneurship, economic innovation, livelihood support", serviceType: "Economic development and entrepreneurship support" });
+  useServiceSeo({ slug: "economic-innovation-grants", title: "Economic Empowerment & Community Grants | Orakzai", description: "Explore economic empowerment, community grants, innovation support and sustainable livelihood pathways for Orakzai communities.", keywords: "Orakzai grants, entrepreneurship, economic innovation, livelihood support", serviceType: "Economic development and entrepreneurship support" });
 
   return (
     <MainLayout>

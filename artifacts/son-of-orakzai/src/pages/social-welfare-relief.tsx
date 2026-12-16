@@ -1133,7 +1133,7 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function SocialWelfareRelief() {
-  useServiceSeo({ slug: "social-welfare-relief", title: "Social Welfare & Crisis Relief | Orakzai Foundation", description: "Humanitarian relief, social welfare support and crisis-response pathways for vulnerable Orakzai families and communities.", keywords: "Orakzai social welfare, crisis relief, humanitarian assistance, family support", serviceType: "Social welfare and humanitarian relief" });
+  useServiceSeo({ slug: "social-welfare-relief", title: "Humanitarian Relief & Crisis Support | Orakzai", description: "Learn about humanitarian relief, emergency assistance, social welfare and crisis support priorities for vulnerable Orakzai families.", keywords: "Orakzai social welfare, crisis relief, humanitarian assistance, family support", serviceType: "Social welfare and humanitarian relief" });
 
   return (
     <MainLayout>

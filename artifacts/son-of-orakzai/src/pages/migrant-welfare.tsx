@@ -30,9 +30,9 @@ const COLORS = {
 } as const;
 
 const CANONICAL = "https://www.orakzai.org/migrant-welfare";
-const TITLE = "Orakzai Foundation Migrant Welfare | Membership & Protection Services";
+const TITLE = "Migrant Welfare & Diaspora Protection | Orakzai";
 const DESCRIPTION =
-  "Apply for Orakzai Foundation Migrant Welfare membership, access application tracking, submit documents and explore migrant protection and community support services.";
+  "Explore migrant welfare, diaspora support, migrant protection and rights-focused services for Orakzai communities in Pakistan and worldwide.";
 const steps = ["Personal", "Migrant profile", "Package", "Payment", "Review"];
 const packages = [
   {
@@ -126,7 +126,7 @@ function usePortalSeo() {
       el.content = content;
     };
     setMeta("description", DESCRIPTION);
-    setMeta("keywords", "migrant welfare, Orakzai diaspora, membership, application tracking, community protection");
+    setMeta("keywords", "Migrant Welfare, Migrant Protection, Diaspora Support, Migrant Rights, Orakzai migrant welfare");
     setMeta("robots", "index, follow");
     setMeta("og:title", TITLE, true);
     setMeta("og:description", DESCRIPTION, true);

@@ -818,7 +818,7 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function CleanWaterSanitation() {
-  useServiceSeo({ slug: "clean-water-sanitation", title: "Clean Water & Sanitation | Orakzai Foundation", description: "Clean water, sanitation and WASH priorities focused on healthier, more resilient Orakzai communities.", keywords: "Orakzai clean water, WASH, sanitation, water access, hygiene", serviceType: "Clean water and sanitation" });
+  useServiceSeo({ slug: "clean-water-sanitation", title: "Clean Water Access & Sanitation | Orakzai", description: "Explore clean water access, safe drinking water, sanitation and water and hygiene priorities for healthier Orakzai communities.", keywords: "Orakzai clean water, WASH, sanitation, water access, hygiene", serviceType: "Clean water and sanitation" });
 
   return (
     <MainLayout>

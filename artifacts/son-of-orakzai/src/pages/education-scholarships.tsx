@@ -1154,7 +1154,7 @@ function CtaBanner() {
    PAGE EXPORT
 ══════════════════════════════════════════════ */
 export default function EducationScholarships() {
-  useServiceSeo({ slug: "education-scholarships", title: "Education & Global Scholarships | Orakzai Foundation", description: "Education access, scholarship applications and student development pathways for Orakzai learners in Pakistan and the diaspora.", keywords: "Orakzai scholarships, education access, student support, global scholarships", serviceType: "Education and scholarship support" });
+  useServiceSeo({ slug: "education-scholarships", title: "Global Scholarships & Education Access | Orakzai", description: "Explore global scholarships, educational support, scholarship opportunities and education access pathways for Orakzai students and learners.", keywords: "Orakzai scholarships, education access, student support, global scholarships", serviceType: "Education and scholarship support" });
 
   return (
     <MainLayout>

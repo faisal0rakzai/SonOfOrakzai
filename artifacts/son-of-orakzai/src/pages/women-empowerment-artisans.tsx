@@ -836,7 +836,7 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function WomenEmpowermentArtisans() {
-  useServiceSeo({ slug: "women-empowerment-artisans", title: "Women Empowerment & Artisans | Orakzai Foundation", description: "Women’s empowerment, vocational pathways and artisan support designed around dignity, skills and community-led opportunity.", keywords: "Orakzai women empowerment, artisans, vocational training, women livelihoods", serviceType: "Women empowerment and artisan development" });
+  useServiceSeo({ slug: "women-empowerment-artisans", title: "Women Empowerment & Artisan Support | Orakzai", description: "Learn about women empowerment, women’s economic participation, artisan support and skills development pathways for Orakzai communities.", keywords: "Orakzai women empowerment, artisans, vocational training, women livelihoods", serviceType: "Women empowerment and artisan development" });
 
   return (
     <MainLayout>
