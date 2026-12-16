@@ -144,6 +144,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="bond-partnership-title" className="border-y border-white/15 bg-[#080808] px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16">
+        <div className="mx-auto grid max-w-[1240px] items-end gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-24">
+          <div>
+            <p className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]"><span className="h-px w-8 bg-[#D4AF37]" aria-hidden="true" />Institutional partnership</p>
+            <h2 id="bond-partnership-title" className="max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Supporting the mission through a transparent commercial commitment.</h2>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">Orakzai Bond has announced a commitment to allocate 10% of its net profits to support Orakzai Foundation’s humanitarian and community development initiatives.</p>
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-white/45">This is an announced commitment, not a claim of completed transfer. No contribution figures or transfer dates are published here unless they are completed and documented.</p>
+          </div>
+          <div className="border-l-2 border-[#D4AF37] pl-6"><p className="text-sm leading-7 text-white/65">Calculation methodology, reporting frequency and applicable legal, tax and charitable review must be defined and approved before financial records are presented.</p><a href="https://orakzaibond.com/foundation-partnership" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#D4AF37] underline decoration-[#D4AF37]/40 underline-offset-4 hover:text-white">View Orakzai Bond commitment <ArrowUpRight className="h-4 w-4" /></a></div>
+        </div>
+      </section>
+
       <section aria-labelledby="join-title" className="border-t border-white/15 bg-black px-5 py-16 text-white sm:px-10 sm:py-20 lg:px-16">
         <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl"><p className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]">Join the movement</p><h2 id="join-title" className="text-4xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Apni Matti, Apne Log.</h2><p className="mt-5 max-w-xl text-base leading-7 text-white/70">Join the Orakzai community in building a stronger, educated and prosperous future for every generation.</p></div>
