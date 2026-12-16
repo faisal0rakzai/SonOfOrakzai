@@ -1,130 +1,60 @@
-import { MainLayout } from "@/components/layout/main-layout";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Newspaper, Calendar, ChevronRight, Tag } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Search, Tag, TrendingUp } from "lucide-react";
+import { MainLayout } from "@/components/layout/main-layout";
+import { newsArticles, newsCategories } from "@/lib/news-data";
 
-const GOLD = "#D4AF37";
+const GREEN = "#76B900";
+const BLACK = "#050505";
+const SURFACE = "#111111";
+const PAGE_SIZE = 4;
 
-const articles = [
-  {
-    category: "Community",
-    date: "July 15, 2026",
-    title: "Orakzai Foundation Launches Largest Scholarship Drive in Organisation History",
-    excerpt:
-      "Over 120 students from across Orakzai District will benefit from the 2026 scholarship programme, covering university tuition, accommodation, and stipends.",
-  },
-  {
-    category: "Field Report",
-    date: "July 8, 2026",
-    title: "Clean Water Reaches 14 Villages in South Orakzai",
-    excerpt:
-      "The completion of Phase II of our WASH infrastructure project has delivered safe drinking water to more than 4,200 residents across remote communities.",
-  },
-  {
-    category: "Diaspora",
-    date: "June 28, 2026",
-    title: "Global Fundraising Summit Raises PKR 8.2 Million in a Single Day",
-    excerpt:
-      "Members from the UAE, UK, and Australia joined a live fundraising summit that broke previous records and will fund three new field programmes.",
-  },
-  {
-    category: "Health",
-    date: "June 14, 2026",
-    title: "Mobile Health Clinic Expands to 6 New Districts",
-    excerpt:
-      "Our mobile clinic fleet now covers six districts in Khyber Pakhtunkhwa, providing free medical consultations, vaccinations, and maternal health support.",
-  },
-  {
-    category: "Policy",
-    date: "May 30, 2026",
-    title: "Orakzai Foundation Delegation Meets Federal Minister for Overseas Pakistanis",
-    excerpt:
-      "A formal delegation presented policy recommendations on migrant protection, diaspora remittance access, and skills training at a meeting in Islamabad.",
-  },
-  {
-    category: "Education",
-    date: "May 18, 2026",
-    title: "Six Government Schools Fully Rehabilitated in Central Orakzai",
-    excerpt:
-      "Classrooms rebuilt, solar panels installed, and libraries stocked — six primary schools are now fully operational ahead of the new academic term.",
-  },
-];
-
-const categoryColors: Record<string, string> = {
-  Community: GOLD,
-  "Field Report": "#22c55e",
-  Diaspora: "#60a5fa",
-  Health: "#f97316",
-  Policy: "#a78bfa",
-  Education: "#fb7185",
-};
+function setMeta(name: string, content: string, property = false) {
+  const attr = property ? "property" : "name";
+  let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);
+  if (!element) { element = document.createElement("meta"); element.setAttribute(attr, name); document.head.appendChild(element); }
+  element.content = content;
+}
 
 export default function LatestNews() {
-  return (
-    <MainLayout>
-      {/* Hero */}
-      <section
-        className="relative py-20 text-white overflow-hidden"
-        style={{ background: "linear-gradient(135deg, #011a10 0%, #02280f 60%, #011a10 100%)" }}
-      >
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(212,175,55,0.08) 0%, transparent 70%)" }} />
-        <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}88, transparent)` }} />
-        <div className="container mx-auto px-6 max-w-4xl text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6"
-              style={{ background: "rgba(212,175,55,0.1)", border: `1px solid rgba(212,175,55,0.25)`, color: GOLD }}
-            >
-              <Newspaper className="w-3.5 h-3.5" /> News &amp; Updates
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-5" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Latest News &amp; Articles
-            </h1>
-            <p className="text-lg text-white/60 leading-relaxed">
-              Stay informed with the latest developments, field updates, and stories from across the Orakzai nation.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All categories");
+  const [page, setPage] = useState(1);
 
-      {/* Articles */}
-      <section className="py-16" style={{ background: "#011a10" }}>
-        <div className="container mx-auto px-6 max-w-4xl">
-          <div className="grid gap-5 md:grid-cols-2">
-            {articles.map((article, i) => {
-              const color = categoryColors[article.category] ?? GOLD;
-              return (
-                <motion.div
-                  key={article.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08 }}
-                  className={`rounded-2xl p-6 flex flex-col gap-3 cursor-pointer group transition-all hover:border-[rgba(212,175,55,0.35)] ${i === 0 ? "md:col-span-2" : ""}`}
-                  style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.13)" }}
-                >
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                      className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
-                      style={{ background: `${color}15`, color, border: `1px solid ${color}30` }}
-                    >
-                      <Tag className="w-2.5 h-2.5" /> {article.category}
-                    </span>
-                    <span className="flex items-center gap-1 text-xs text-white/30">
-                      <Calendar className="w-3 h-3" /> {article.date}
-                    </span>
-                  </div>
-                  <h3 className="text-white font-bold text-base leading-snug group-hover:text-yellow-200 transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    {article.title}
-                  </h3>
-                  <p className="text-white/50 text-sm leading-relaxed flex-1">{article.excerpt}</p>
-                  <div className="flex items-center gap-1 text-xs font-semibold mt-1" style={{ color: GOLD }}>
-                    Read More <ChevronRight className="w-3.5 h-3.5" />
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    </MainLayout>
-  );
+  useEffect(() => {
+    const title = "Latest News & Articles | Orakzai Foundation";
+    const description = "Read the latest Orakzai Foundation newsroom updates, field reports, community stories, diaspora news, education and healthcare articles.";
+    document.title = title;
+    setMeta("description", description); setMeta("keywords", "Orakzai Foundation news, humanitarian news, community development, diaspora, education, healthcare, human rights"); setMeta("robots", "index, follow");
+    setMeta("og:type", "website", true); setMeta("og:title", title, true); setMeta("og:description", description, true); setMeta("og:url", "https://www.orakzai.org/latest-news", true); setMeta("og:site_name", "Orakzai Foundation", true); setMeta("og:image", "https://www.orakzai.org/og-image-v2.png", true);
+    setMeta("twitter:card", "summary_large_image"); setMeta("twitter:title", title); setMeta("twitter:description", description); setMeta("twitter:image", "https://www.orakzai.org/og-image-v2.png");
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]'); if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); } canonical.href = "https://www.orakzai.org/latest-news";
+    const schema = document.createElement("script"); schema.id = "latest-news-jsonld"; schema.type = "application/ld+json"; schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: "https://www.orakzai.org/latest-news", isPartOf: { "@type": "WebSite", name: "Orakzai Foundation", url: "https://www.orakzai.org" }, mainEntity: { "@type": "ItemList", itemListElement: newsArticles.map((article, index) => ({ "@type": "ListItem", position: index + 1, url: `https://www.orakzai.org/latest-news/${article.slug}`, name: article.title })) } }); document.getElementById(schema.id)?.remove(); document.head.appendChild(schema);
+    return () => document.getElementById(schema.id)?.remove();
+  }, []);
+
+  const filteredArticles = useMemo(() => newsArticles.filter((article) => {
+    const matchesCategory = category === "All categories" || article.section === category;
+    const haystack = `${article.title} ${article.excerpt} ${article.category} ${article.section}`.toLowerCase();
+    return matchesCategory && haystack.includes(query.toLowerCase().trim());
+  }), [category, query]);
+  const pageCount = Math.max(1, Math.ceil(filteredArticles.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const visibleArticles = filteredArticles.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const featured = newsArticles[0];
+  const featuredArticles = newsArticles.slice(1, 3);
+
+  const updateQuery = (value: string) => { setQuery(value); setPage(1); };
+  const updateCategory = (value: string) => { setCategory(value); setPage(1); };
+
+  return <MainLayout><main style={{ background: BLACK, color: "#F5F7F2" }}>
+    <section className="relative isolate overflow-hidden border-b border-white/10" aria-labelledby="newsroom-title"><div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_8%,rgba(118,185,0,.12),transparent_28%),linear-gradient(135deg,#0d120d,#050505_68%)]" /><div className="mx-auto max-w-7xl px-6 pb-16 pt-16 lg:px-10 lg:pb-24 lg:pt-24"><div className="grid gap-10 lg:grid-cols-[1.1fr_.7fr] lg:items-end"><div><div className="mb-7 flex items-center gap-3"><span className="h-px w-10" style={{ background: GREEN }} /><span className="text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: GREEN }}>Orakzai newsroom</span></div><h1 id="newsroom-title" className="max-w-4xl text-5xl font-medium leading-[.95] tracking-[-.05em] md:text-7xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>The latest from the Foundation.</h1><p className="mt-7 max-w-2xl text-base leading-8 text-white/62 md:text-lg">Official updates, field reports and community-focused stories from across the Orakzai Foundation’s published newsroom.</p></div><div className="border-l border-[#76B900]/35 pl-6"><div className="flex items-center gap-2 text-xs uppercase tracking-[.2em] text-white/40"><TrendingUp className="h-4 w-4" style={{ color: GREEN }} /> Latest publication</div><p className="mt-4 text-2xl font-medium" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{newsArticles[0].date}</p><p className="mt-3 text-sm leading-7 text-white/45">Browse the archive by section or search the published headlines and summaries.</p></div></div></div></section>
+
+    <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24" aria-labelledby="featured-story-title"><div className="mb-8 flex items-end justify-between gap-5"><div><p className="text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: GREEN }}>Lead story</p><h2 id="featured-story-title" className="mt-3 text-4xl font-medium tracking-[-.035em] md:text-5xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Featured story</h2></div><span className="hidden text-xs uppercase tracking-[.2em] text-white/35 md:block">01 / {String(newsArticles.length).padStart(2, "0")}</span></div><Link href={`/latest-news/${featured.slug}`} className="group grid overflow-hidden border border-white/10 bg-[#111111] transition hover:border-[#76B900]/45 lg:grid-cols-[1.1fr_.9fr]"><div className="relative min-h-[280px] overflow-hidden lg:min-h-[420px]"><img src={featured.image} alt={featured.imageAlt} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" /><span className="absolute left-6 top-6 border border-[#76B900]/45 bg-black/65 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] text-[#76B900]">{featured.section}</span><span className="absolute bottom-5 left-6 flex items-center gap-2 text-xs text-white/65"><CalendarDays className="h-3.5 w-3.5" />{featured.date}</span></div><div className="flex flex-col justify-between p-7 md:p-10"><div><p className="text-xs uppercase tracking-[.2em] text-white/35">{featured.category} / Lead report</p><h3 className="mt-5 text-3xl font-medium leading-tight tracking-[-.03em] group-hover:text-[#76B900] md:text-5xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{featured.title}</h3><p className="mt-6 text-base leading-8 text-white/55">{featured.excerpt}</p></div><span className="mt-10 inline-flex items-center gap-3 text-sm font-semibold text-white">Read article <ArrowRight className="h-4 w-4 text-[#76B900] transition group-hover:translate-x-1" /></span></div></Link></section>
+
+    <section className="border-y border-white/10 bg-[#0d100d]" aria-labelledby="featured-articles-title"><div className="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-20"><div className="mb-8 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: GREEN }}>Editorial selection</p><h2 id="featured-articles-title" className="mt-3 text-3xl font-medium md:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Featured articles</h2></div><Link href="#archive" className="hidden text-sm text-white/55 hover:text-[#76B900] md:inline-flex md:items-center md:gap-2">View archive <ArrowRight className="h-4 w-4" /></Link></div><div className="grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">{featuredArticles.map((article) => <Link key={article.slug} href={`/latest-news/${article.slug}`} className="group bg-[#111111] p-6 transition hover:bg-[#171717] md:p-8"><div className="flex gap-5"><img src={article.image} alt={article.imageAlt} loading="lazy" className="h-24 w-28 shrink-0 object-cover grayscale transition group-hover:grayscale-0 md:h-32 md:w-40" /><div><p className="text-[10px] font-bold uppercase tracking-[.18em]" style={{ color: GREEN }}>{article.section}</p><h3 className="mt-3 text-xl font-medium leading-tight group-hover:text-[#76B900]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{article.title}</h3><p className="mt-3 text-xs text-white/40">{article.date}</p></div></div></Link>)}</div></div></section>
+
+    <section id="archive" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-16 lg:px-10 lg:py-24" aria-labelledby="archive-title"><div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr]"><aside><p className="text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: GREEN }}>News archive</p><h2 id="archive-title" className="mt-3 text-4xl font-medium tracking-[-.03em]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Browse the newsroom.</h2><p className="mt-5 text-sm leading-7 text-white/48">Search the published titles and summaries, or filter by the editorial section used by the Foundation’s newsroom.</p><div className="mt-8 flex flex-wrap gap-2" aria-label="News categories"><button onClick={() => updateCategory("All categories")} className={`border px-3 py-2 text-xs transition ${category === "All categories" ? "border-[#76B900] bg-[#76B900] text-[#061006]" : "border-white/15 text-white/55 hover:border-[#76B900]/60 hover:text-white"}`}>All categories</button>{newsCategories.map((item) => <button key={item} onClick={() => updateCategory(item)} className={`border px-3 py-2 text-xs transition ${category === item ? "border-[#76B900] bg-[#76B900] text-[#061006]" : "border-white/15 text-white/55 hover:border-[#76B900]/60 hover:text-white"}`}>{item}</button>)}</div></aside><div><label className="mb-6 flex items-center gap-3 border-b border-white/15 pb-3"><Search className="h-4 w-4 text-[#76B900]" /><span className="sr-only">Search articles</span><input value={query} onChange={(event) => updateQuery(event.target.value)} placeholder="Search headlines and summaries" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/30" /></label><div className="divide-y divide-white/10 border-y border-white/10">{visibleArticles.length ? visibleArticles.map((article, index) => <motion.article key={article.slug} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .04 }} className="group flex gap-4 py-6 md:gap-6"><img src={article.image} alt={article.imageAlt} loading="lazy" className="h-24 w-28 shrink-0 object-cover grayscale transition group-hover:grayscale-0 md:h-28 md:w-40" /><div className="min-w-0"><div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[.16em] text-white/35"><span className="text-[#76B900]">{article.section}</span><span>{article.date}</span></div><Link href={`/latest-news/${article.slug}`} className="mt-2 block text-xl font-medium leading-tight tracking-[-.02em] text-white transition group-hover:text-[#76B900]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{article.title}</Link><p className="mt-2 line-clamp-2 text-sm leading-6 text-white/45">{article.excerpt}</p><span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-white/55 group-hover:text-[#76B900]">Read article <ArrowRight className="h-3.5 w-3.5" /></span></div></motion.article>) : <div className="py-16 text-center text-sm text-white/45">No published newsroom entries match that search.</div>}</div><div className="mt-7 flex items-center justify-between"><p className="text-xs text-white/35">Showing {visibleArticles.length} of {filteredArticles.length} entries</p><div className="flex items-center gap-2"><button aria-label="Previous page" disabled={currentPage === 1} onClick={() => setPage((value) => Math.max(1, value - 1))} className="border border-white/15 p-2 text-white/55 transition hover:border-[#76B900] hover:text-[#76B900] disabled:cursor-not-allowed disabled:opacity-30"><ChevronLeft className="h-4 w-4" /></button><span className="px-2 text-xs text-white/45">{currentPage} / {pageCount}</span><button aria-label="Next page" disabled={currentPage === pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))} className="border border-white/15 p-2 text-white/55 transition hover:border-[#76B900] hover:text-[#76B900] disabled:cursor-not-allowed disabled:opacity-30"><ChevronRight className="h-4 w-4" /></button></div></div></div></div></section>
+  </main></MainLayout>;
 }

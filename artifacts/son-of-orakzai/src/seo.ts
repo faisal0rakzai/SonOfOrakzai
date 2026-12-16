@@ -1,3 +1,4 @@
+import { newsArticles } from "./lib/news-data";
 export const SITE_ORIGIN = "https://www.orakzai.org";
 export const SITE_NAME = "Orakzai Foundation";
 export const SITE_DESCRIPTION =
@@ -111,6 +112,18 @@ export type RouteSeo = {
   socialImageType?: string;
 };
 
+const NEWS_ARTICLE_SEO: RouteSeo[] = newsArticles.map((article) => ({
+  path: `/latest-news/${article.slug}`,
+  label: article.title,
+  section: "News",
+  title: `${article.title} | Orakzai Foundation`,
+  description: article.excerpt,
+  indexable: true,
+  keywords: [article.section, article.category, "Orakzai Foundation news"],
+  socialImage: `${SITE_ORIGIN}${article.image}`,
+  socialImageAlt: article.imageAlt,
+}));
+
 export const ROUTE_SEO: RouteSeo[] = [
   { path: "/", label: "Home", section: "Foundation", title: "Orakzai Foundation | Humanitarian Assistance & Community Development", description: SITE_DESCRIPTION, indexable: true },
   { path: "/about", label: "Our Story", section: "Foundation", ...OUR_STORY_SEO, indexable: true },
@@ -142,6 +155,7 @@ export const ROUTE_SEO: RouteSeo[] = [
   { path: "/press-room", label: "Press room", section: "News", title: "Press Room | Orakzai Foundation", description: "Read official Orakzai Foundation announcements and press releases for media and community readers.", indexable: true },
   { path: "/press-room/maria-hussain-appointed-ceo", label: "Maria Hussain CEO announcement", section: "News", title: "Maria Hussain Appointed CEO | Orakzai Foundation", description: "Orakzai Foundation announces Maria Hussain’s appointment as Chief Executive Officer and outlines her executive responsibilities.", indexable: true },
   { path: "/latest-news", label: "Latest news", section: "News", title: "Latest News | Orakzai Foundation", description: "Read the latest news and articles published by Orakzai Foundation.", indexable: true },
+  ...NEWS_ARTICLE_SEO,
   { path: "/blog", label: "News and articles", section: "News", title: "News & Articles | Orakzai Foundation", description: "Browse articles and updates published on the Orakzai Foundation website.", indexable: false },
   { path: "/events", label: "Events", section: "News", title: "Events | Orakzai Foundation", description: "Find events and community gatherings listed by Orakzai Foundation.", indexable: true },
   { path: "/announcements", label: "Announcements", section: "News", title: "Announcements | Orakzai Foundation", description: "Read announcements published by Orakzai Foundation.", indexable: true },
@@ -199,6 +213,24 @@ export function buildServiceJsonLd(route: RouteSeo) {
       { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: route.title, description: route.description, isPartOf: { "@id": `${SITE_ORIGIN}/#website` }, about: { "@id": `${pageUrl}#service` }, breadcrumb: { "@id": `${pageUrl}#breadcrumb` } },
       { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` }, { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_ORIGIN}/services` }, { "@type": "ListItem", position: 3, name: route.label, item: pageUrl }] },
     ],
+  };
+}
+
+export function buildNewsArticleJsonLd(route: RouteSeo) {
+  const article = newsArticles.find((item) => `/latest-news/${item.slug}` === route.path);
+  if (!article) return null;
+  const pageUrl = `${SITE_ORIGIN}${route.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.dateTime,
+    articleSection: article.section,
+    image: `${SITE_ORIGIN}${article.image}`,
+    mainEntityOfPage: pageUrl,
+    author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
   };
 }
 

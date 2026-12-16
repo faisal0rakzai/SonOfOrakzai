@@ -70,6 +70,9 @@ try {
     const impactReportsScript = impactReports ? `\n    <script type="application/ld+json" id="impact-reports-page-jsonld">${impactReports}</script>` : "";
     const fieldOperationsScript = fieldOperations ? `\n    <script type="application/ld+json" id="field-operations-page-jsonld">${fieldOperations}</script>` : "";
     const serviceScript = serviceSchema ? `\n    <script type="application/ld+json" id="service-page-jsonld">${serviceSchema}</script>` : "";
+    const newsArticle = seo.buildNewsArticleJsonLd(route);
+    const newsArticleSchema = newsArticle ? JSON.stringify(newsArticle).replaceAll("<", "\\u003c") : null;
+    const newsArticleScript = newsArticleSchema ? `\n    <script type="application/ld+json" id="news-article-jsonld">${newsArticleSchema}</script>` : "";
     const profile = route.path === "/team/mariahussain" ? JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
@@ -82,7 +85,7 @@ try {
       worksFor: { "@id": `${seo.SITE_ORIGIN}/#organization`, "@type": "Organization", name: seo.SITE_NAME, url: `${seo.SITE_ORIGIN}/` },
     }).replaceAll("<", "\\u003c") : null;
     const profileScript = profile ? `\n    <script type="application/ld+json" id="profile-jsonld">${profile}</script>` : "";
-    const schemas = `<script type="application/ld+json" id="organization-schema">${org}</script>\n    <script type="application/ld+json" id="website-schema">${website}</script>${storyScript}${missionVisionScript}${impactReportsScript}${fieldOperationsScript}${serviceScript}${profileScript}`;
+    const schemas = `<script type="application/ld+json" id="organization-schema">${org}</script>\n    <script type="application/ld+json" id="website-schema">${website}</script>${storyScript}${missionVisionScript}${impactReportsScript}${fieldOperationsScript}${serviceScript}${newsArticleScript}${profileScript}`;
     html = html.replace(/<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>\s*<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>/i, schemas);
     return html;
   }
