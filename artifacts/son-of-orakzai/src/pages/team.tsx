@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useLocation } from "wouter";
 import { MainLayout } from "@/components/layout/main-layout";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 
 /* slug helper — "Faisal Orakzai" → "faisalorakzai" */
 function toSlug(name: string): string {
@@ -14,6 +14,9 @@ import {
 } from "lucide-react";
 
 const GOLD = "#D6B44C";
+const DEEP_GREEN = "#001B0D";
+const DARK_GREEN = "#00120B";
+const MUTED_GREEN = "#C7D3C9";
 
 const HERO_SLIDES = [
   { src: "/faisal-orakzai-unitar.jpg", caption: "Chairman Faisal Orakzai — UNITAR, United Nations" },
@@ -687,48 +690,13 @@ export const GLOBAL_LEADERSHIP: TeamMember[] = [
   },
 ];
 
-/* ── The 19 Orakzai Qoums (sub-tribes) ── */
+/* ── Orakzai qoum names listed in the current source ── */
 const QOUMS: string[] = [
   "Ali Khel", "Mula Khel", "Mamozai", "Ali Sherzai", "Eisa Khel",
   "Akhund Khel", "Shikhan", "Sepoy", "Bar Muhammad Khel", "Mani Khel",
   "Feroz Khel", "Utman Khel", "Bezoti", "Stori Khel", "Alizai",
   "Muhammad Khel", "Daulatzai", "Mishti",
 ];
-
-const MALIK_FIRST_NAMES = [
-  "Zar Wali", "Nasrullah", "Rahim Dad", "Sardar Wali", "Gul Zamin",
-  "Sher Afzal", "Amanat Shah", "Dilawar Khan", "Fazal Karim", "Haji Sultan",
-];
-const MALIK_VILLAGES = [
-  "Kalaya", "Ghiljo", "Mishti Kandao", "Zeran", "Mastura Valley",
-  "Lower Orakzai", "Upper Orakzai", "Feroz Khel Banda", "Ismail Kandao", "Sturi Khel Valley",
-];
-
-/* Deterministic 4-Malik roster per qoum — illustrative representative list,
-   editable later with real elder data supplied by the organization. */
-function buildQoumMaliks(qoum: string, qoumIndex: number): TeamMember[] {
-  const roles = ["Spin Malak (Chief Elder)", "Malak — Jirga Representative", "Malak — Youth Liaison", "Malak — Welfare Coordinator"];
-  return roles.map((role, i) => {
-    const nameIdx = (qoumIndex * 4 + i) % MALIK_FIRST_NAMES.length;
-    const villageIdx = (qoumIndex + i) % MALIK_VILLAGES.length;
-    const fullName = `Malak ${MALIK_FIRST_NAMES[nameIdx]} ${qoum}`;
-    return {
-      id: 1000 + qoumIndex * 10 + i,
-      name: fullName,
-      title: role,
-      focus: `${qoum} Qoum Representation`,
-      intro: `Represents the ${qoum} qoum within Orakzai Foundation's tribal council, based in ${MALIK_VILLAGES[villageIdx]}.`,
-      photo: "/team/malik-placeholder.jpg",
-      bio: `${fullName} serves as ${role.toLowerCase()} for the ${qoum} qoum, based in ${MALIK_VILLAGES[villageIdx]}, Orakzai District. He represents the qoum's households in the organization's tribal council, relaying community needs — from welfare cases to development priorities — directly to the Executive Team, and carrying organizational updates back to the qoum's families.`,
-      location: `${MALIK_VILLAGES[villageIdx]}, Orakzai District, Khyber Pakhtunkhwa, Pakistan`,
-    };
-  });
-}
-
-const QOUM_MALIKS: Record<string, TeamMember[]> = Object.fromEntries(
-  QOUMS.map((q, i) => [q, buildQoumMaliks(q, i)])
-);
-const ALL_QOUM_MEMBERS: TeamMember[] = Object.values(QOUM_MALIKS).flat();
 
 /* Circular avatar — object-position: top crops name text at bottom.
    Clickable: opens the full profile, per "click the picture" requirement. */
@@ -958,9 +926,9 @@ const CATEGORY_META: Record<Exclude<ScreenId, "home" | "qoum">, {
   },
   representatives: {
     title: "Orakzai Representatives",
-    subtitle: "One tribal council per qoum — 19 sub-tribes of the Orakzai nation, each with its own elected Malaks.",
+    subtitle: "Qoum councils and regional representatives connect households to the wider institution.",
     icon: Landmark,
-    count: "19 Qoums",
+    count: `${QOUMS.length} Qoums`,
   },
   beneficiaries: {
     title: "Beneficiary Members",
@@ -977,109 +945,59 @@ const CATEGORY_META: Record<Exclude<ScreenId, "home" | "qoum">, {
 };
 
 function CategoryCard({
-  id, index, onClick, title, subtitle, count,
-}: { id: Exclude<ScreenId, "home" | "qoum">; index: number; onClick: () => void; title?: string; subtitle?: string; count?: string }) {
+  id, index, onClick, title, subtitle, count, iconOverride,
+}: { id: Exclude<ScreenId, "home" | "qoum">; index: number; onClick: () => void; title?: string; subtitle?: string; count?: string; iconOverride?: React.ComponentType<{ className?: string; style?: React.CSSProperties }> }) {
   const meta = CATEGORY_META[id];
   const displayTitle = title ?? meta.title;
   const displaySubtitle = subtitle ?? meta.subtitle;
   const displayCount = count ?? meta.count;
-  const Icon = meta.icon;
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const Icon = iconOverride ?? meta.icon;
+  const prefersReducedMotion = useReducedMotion();
   const ordinal = String(index + 1).padStart(2, "0");
+  const gridSpan = index < 2 ? "xl:col-span-3" : "xl:col-span-2";
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.1, duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
+    <motion.button
+      type="button"
+      initial={false}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+      transition={{ delay: prefersReducedMotion ? 0 : index * 0.06, duration: prefersReducedMotion ? 0 : 0.42, ease: [0.25, 0.46, 0.45, 0.94] }}
       onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === "Enter") onClick(); }}
-      className="group relative rounded-[22px] p-8 cursor-pointer overflow-hidden text-left h-full flex flex-col min-h-[336px]"
+      aria-label={`Explore ${displayTitle} — ${displayCount}`}
+      className={`group relative flex h-full min-h-[270px] flex-col overflow-hidden border border-white/10 bg-[#001B0D] p-6 text-left outline-none transition-colors duration-300 hover:border-[#76B900]/60 hover:bg-[#062113] focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2 focus-visible:ring-offset-[#00120B] motion-reduce:transition-none sm:p-8 ${gridSpan}`}
       style={{
-        background: "linear-gradient(160deg, rgba(5,26,16,0.94) 0%, rgba(11,17,17,0.97) 55%, rgba(4,12,9,0.98) 100%)",
-        backdropFilter: "blur(18px)",
-        border: "1px solid rgba(212,175,55,0.24)",
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 28px rgba(0,0,0,0.35)",
-        transition: "transform 0.45s cubic-bezier(0.22,1,0.36,1), border-color 0.45s ease, box-shadow 0.45s ease",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = "translateY(-10px) scale(1.02)";
-        e.currentTarget.style.borderColor = GOLD;
-        e.currentTarget.style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(212,175,55,0.35), 0 32px 60px rgba(0,0,0,0.5), 0 0 48px rgba(212,175,55,0.18)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = "translateY(0) scale(1)";
-        e.currentTarget.style.borderColor = "rgba(212,175,55,0.24)";
-        e.currentTarget.style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 28px rgba(0,0,0,0.35)";
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 10px 28px rgba(0,0,0,0.18)",
       }}
     >
-      {/* top hairline accent — brightens on hover */}
-      <div
-        className="absolute top-0 left-0 right-0 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }}
-      />
-      {/* ambient corner glow */}
-      <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full opacity-0 group-hover:opacity-30 blur-3xl transition-opacity duration-500 pointer-events-none" style={{ background: GOLD }} />
-      {/* institutional index mark */}
-      <span
-        className="absolute top-7 right-8 text-[11px] font-bold tracking-[0.2em] opacity-30 group-hover:opacity-60 transition-opacity duration-500"
-        style={{ color: GOLD, fontFamily: "'Playfair Display', serif" }}
-      >
-        {ordinal}
-      </span>
-
-      <div
-        className="relative w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
-        style={{
-          background: "linear-gradient(155deg, rgba(212,175,55,0.16), rgba(212,175,55,0.04))",
-          border: `1px solid ${GOLD}55`,
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)",
-        }}
-      >
-        <Icon className="w-7 h-7" style={{ color: GOLD }} />
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-2.5 tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>{displayTitle}</h3>
-      <p className="text-sm text-emerald-100/55 leading-relaxed mb-7 flex-1">{displaySubtitle}</p>
-
-      <div className="relative flex items-center justify-between pt-5 border-t" style={{ borderColor: "rgba(212,175,55,0.14)" }}>
-        <span
-          className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] px-3.5 py-[7px] rounded-full"
-          style={{
-            background: `linear-gradient(135deg, ${GOLD}, #a9822f)`,
-            color: "#0a1f14",
-            boxShadow: "0 2px 10px rgba(212,175,55,0.35)",
-          }}
-        >
-          {displayCount}
-        </span>
-        <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em]" style={{ color: GOLD }}>
-          Explore
-          <ChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+      <div className="absolute inset-y-0 left-0 w-1 bg-[#76B900] opacity-70 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+      <div className="relative flex items-start justify-between gap-4">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#76B900]">{ordinal} <span className="text-white/30">/ 05</span></span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#76B900]/30 bg-[#76B900]/10 text-[#76B900] transition-colors group-hover:bg-[#76B900]/15">
+          <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
       </div>
-    </motion.div>
+      <h3 className="mt-7 font-serif text-[1.65rem] leading-tight text-white sm:text-3xl">{displayTitle}</h3>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-[#C7D3C9]/80">{displaySubtitle}</p>
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+        <span className="text-xs font-medium text-[#C7D3C9]">{displayCount}</span>
+        <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#76B900]">
+          Explore <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </span>
+      </div>
+    </motion.button>
   );
 }
 
-function QoumCard({ qoum, index, onClick }: { qoum: string; index: number; onClick: () => void }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-
+function QoumCard({ qoum, onClick }: { qoum: string; onClick: () => void }) {
   return (
     <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: 0.03 * index, duration: 0.5 }}
+      initial={false}
+      animate={{ opacity: 1, y: 0 }}
       onClick={onClick}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => { if (e.key === "Enter") onClick(); }}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}
       className="group flex items-center gap-4 p-5 rounded-2xl cursor-pointer transition-all duration-300"
       style={{ background: "rgba(3,45,30,0.55)", border: `1px solid ${GOLD}30`, backdropFilter: "blur(10px)" }}
       onMouseEnter={(e) => {
@@ -1101,7 +1019,7 @@ function QoumCard({ qoum, index, onClick }: { qoum: string; index: number; onCli
       </div>
       <div className="flex-1 min-w-0">
         <h4 className="text-sm font-bold text-white truncate" style={{ fontFamily: "'Playfair Display', serif" }}>{qoum}</h4>
-        <p className="text-[11px] text-emerald-100/45">4 Malaks Represented</p>
+        <p className="text-[11px] text-emerald-100/45">Explore qoum details</p>
       </div>
       <ChevronRight className="w-4 h-4 flex-shrink-0 transition-transform group-hover:translate-x-1" style={{ color: GOLD }} />
     </motion.div>
@@ -1137,7 +1055,7 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 
 const ALL_MEMBERS: TeamMember[] = [
   ...SUPREME_LEADERS, ...BOARD_MEMBERS, ...BOARD_ADVISORS,
-  ...BENEFICIARY_MEMBERS, ...GLOBAL_LEADERSHIP, ...ALL_QOUM_MEMBERS,
+  ...BENEFICIARY_MEMBERS, ...GLOBAL_LEADERSHIP,
 ];
 const findMemberByName = (name?: string) => ALL_MEMBERS.find((m) => m.name === name);
 const getDirectReports = (name: string) => ALL_MEMBERS.filter((m) => m.reportsTo === name);
@@ -1165,7 +1083,7 @@ const PILLAR_SEO: Record<Exclude<ScreenId, "home" | "qoum">, { title: string; de
   },
   representatives: {
     title: "Orakzai Tribal Representatives & Council | Orakzai",
-    description: "One tribal council per qoum — 19 sub-tribes of the Orakzai nation, each with its own elected Malaks representing their households.",
+    description: `Qoum councils and regional representatives connect households across the ${QOUMS.length} listed Orakzai qoums.`,
   },
   beneficiaries: {
     title: "Beneficiary Members & Community Impact | Orakzai",
@@ -1190,6 +1108,7 @@ export default function Team({
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [view, setView] = useState<ViewState>({ screen: initialScreen });
+  const prefersReducedMotion = useReducedMotion();
 
   // A dedicated pillar route (anything but /team) renders exactly one
   // screen — "back to all pillars" must leave this component and go to
@@ -1333,46 +1252,164 @@ export default function Team({
 
   return (
     <MainLayout>
-      <div className="min-h-screen" style={{ background: "linear-gradient(135deg, #011a10 0%, #022c22 50%, #011a10 100%)" }}>
-        {/* Editorial leadership hero */}
-        <section className="relative overflow-hidden border-b border-[#D6B44C]/20 bg-[#031B13]" style={{ backgroundImage: "linear-gradient(118deg, rgba(6,39,27,0.96), rgba(3,27,19,0.98)), repeating-linear-gradient(135deg, transparent 0, transparent 118px, rgba(214,180,76,0.035) 119px, transparent 120px)" }}>
-          <div className="absolute right-[8%] top-20 hidden h-40 w-40 border-r border-t border-[#D6B44C]/25 md:block" />
-          <div className="absolute bottom-10 left-[8%] hidden h-20 w-20 border-b border-l border-[#D6B44C]/20 md:block" />
-          <div className="relative mx-auto grid min-h-[520px] max-w-6xl items-center gap-12 px-5 pb-16 pt-32 sm:px-8 md:grid-cols-[1.12fr_0.88fr] md:gap-16 md:px-12 md:pb-20 md:pt-40">
-            <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
-              <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#A6B3A9]"><a href="/" className="transition hover:text-[#D6B44C]">Home</a><span className="text-[#D6B44C]">/</span><span className="text-[#D6B44C]">Leadership & Governance</span></nav>
-              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D6B44C] sm:text-xs">Leadership & Governance</p>
-              <h1 className="max-w-3xl font-serif text-[3rem] font-medium leading-[0.98] tracking-[-0.04em] text-[#F5F1E7] sm:text-6xl md:text-[5.2rem]">The People Behind<br /><span className="text-[#D6B44C]">Orakzai Foundation</span></h1>
-              <div className="mt-8 h-px w-24 bg-[#D6B44C]" />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.65 }} className="border-l border-[#D6B44C]/45 pl-6 md:pl-9">
-              <p className="max-w-md font-serif text-xl leading-relaxed text-[#F5F1E7]/80 sm:text-2xl">Meet the leaders, advisors, representatives, and professionals contributing to the vision and development of Orakzai Foundation.</p>
-              <p className="mt-6 text-[10px] uppercase tracking-[0.24em] text-[#A6B3A9]">Five institutional pathways · One shared mission</p>
-            </motion.div>
-          </div>
-        </section>
-        <div className="container mx-auto px-4 md:px-8 pb-24">
+      <div className="min-h-screen" style={{ background: view.screen === "home" ? DARK_GREEN : "linear-gradient(135deg, #011a10 0%, #022c22 50%, #011a10 100%)" }}>
+        {view.screen === "home" ? (
+          <section aria-labelledby="team-title" className="relative isolate overflow-hidden border-b border-[#76B900]/20 bg-[#00120B]">
+            <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(ellipse at 82% 8%, rgba(118,185,0,0.15), transparent 34%), linear-gradient(135deg, ${DARK_GREEN} 0%, ${DEEP_GREEN} 68%, ${DARK_GREEN} 100%)` }} />
+            <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-12 md:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pb-20 lg:pt-16">
+              <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
+                <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#C7D3C9]/70">
+                  <a href="/" className="transition-colors hover:text-[#76B900]">Home</a>
+                  <span aria-hidden="true" className="text-[#76B900]">/</span>
+                  <span aria-current="page" className="text-[#C7D3C9]">Leadership &amp; Governance</span>
+                </nav>
+                <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#76B900] sm:text-xs">Leadership &amp; Governance</p>
+                <h1 id="team-title" className="max-w-3xl font-serif text-[2.7rem] font-medium leading-[0.98] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.6rem]">The People Behind<br className="hidden sm:block" /><span className="text-[#76B900]">Orakzai Foundation</span></h1>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#C7D3C9] sm:text-lg">Meet the leaders, advisors, representatives, and professionals contributing to the vision and development of Orakzai Foundation.</p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <a href="#leadership-pathways" className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#76B900] px-5 py-3 text-sm font-semibold text-[#00120B] transition-colors hover:bg-[#8DCC1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#00120B]">
+                    Explore the five pathways <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-[#76B900]/70 hover:text-[#76B900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">
+                    Contact the Foundation <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </motion.div>
+
+              <motion.aside initial={false} animate={{ opacity: 1, y: 0 }} aria-label="Leadership at a glance" className="relative overflow-hidden border border-white/10 bg-[#001B0D]/90 p-5 sm:p-7 lg:p-8">
+                <div className="absolute right-0 top-0 h-1 w-24 bg-[#76B900]" aria-hidden="true" />
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#76B900]">Leadership at a glance</p>
+                    <h2 className="mt-3 max-w-sm font-serif text-2xl leading-tight text-white sm:text-3xl">Five pathways.<br />One shared mission.</h2>
+                  </div>
+                  <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center border border-[#76B900]/30 bg-[#76B900]/10 text-[#76B900]">
+                    <span className="font-serif text-2xl leading-none">05</span>
+                    <span className="mt-1 text-[8px] uppercase tracking-[0.16em]">pathways</span>
+                  </div>
+                </div>
+                <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3">
+                  {[
+                    { value: SUPREME_LEADERS.length, label: "Executive leaders" },
+                    { value: BOARD_ADVISORS.length, label: "Advisors" },
+                    { value: GLOBAL_LEADERSHIP.length, label: "Global leaders" },
+                    { value: QOUMS.length, label: "Qoums listed" },
+                    { value: BOARD_MEMBERS.length, label: "Department leads" },
+                  ].map((stat) => (
+                    <div key={stat.label} className="border-t border-white/10 pt-3">
+                      <p className="font-serif text-2xl text-white">{String(stat.value).padStart(2, "0")}</p>
+                      <p className="mt-1 text-[11px] leading-snug" style={{ color: MUTED_GREEN }}>{stat.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.aside>
+            </div>
+          </section>
+        ) : (
+          <section className="relative overflow-hidden border-b border-[#D6B44C]/20 bg-[#031B13]" style={{ backgroundImage: "linear-gradient(118deg, rgba(6,39,27,0.96), rgba(3,27,19,0.98)), repeating-linear-gradient(135deg, transparent 0, transparent 118px, rgba(214,180,76,0.035) 119px, transparent 120px)" }}>
+            <div className="absolute right-[8%] top-20 hidden h-40 w-40 border-r border-t border-[#D6B44C]/25 md:block" />
+            <div className="absolute bottom-10 left-[8%] hidden h-20 w-20 border-b border-l border-[#D6B44C]/20 md:block" />
+            <div className="relative mx-auto grid min-h-[520px] max-w-6xl items-center gap-12 px-5 pb-16 pt-32 sm:px-8 md:grid-cols-[1.12fr_0.88fr] md:gap-16 md:px-12 md:pb-20 md:pt-40">
+              <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
+                <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#A6B3A9]"><a href="/" className="transition hover:text-[#D6B44C]">Home</a><span className="text-[#D6B44C]">/</span><span className="text-[#D6B44C]">Leadership &amp; Governance</span></nav>
+                <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#D6B44C] sm:text-xs">Leadership &amp; Governance</p>
+                <h1 className="max-w-3xl font-serif text-[3rem] font-medium leading-[0.98] tracking-[-0.04em] text-[#F5F1E7] sm:text-6xl md:text-[5.2rem]">The People Behind<br /><span className="text-[#D6B44C]">Orakzai Foundation</span></h1>
+                <div className="mt-8 h-px w-24 bg-[#D6B44C]" />
+              </motion.div>
+              <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.65 }} className="border-l border-[#D6B44C]/45 pl-6 md:pl-9">
+                <p className="max-w-md font-serif text-xl leading-relaxed text-[#F5F1E7]/80 sm:text-2xl">Meet the leaders, advisors, representatives, and professionals contributing to the vision and development of Orakzai Foundation.</p>
+                <p className="mt-6 text-[10px] uppercase tracking-[0.24em] text-[#A6B3A9]">Five institutional pathways · One shared mission</p>
+              </motion.div>
+            </div>
+          </section>
+        )}
+        <div className={view.screen === "home" ? "w-full px-0 pb-20" : "container mx-auto px-4 pb-24 md:px-8"}>
           <AnimatePresence mode="wait">
             {/* ═══ HOME: five institutional leadership sections ═══ */}
             {view.screen === "home" && (
-              <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
-                <div className="mx-auto mb-14 max-w-3xl text-center">
-                  <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#D6B44C]">The institution</p>
-                  <h2 className="font-serif text-4xl leading-tight text-[#F5F1E7] sm:text-5xl">Leadership with purpose.</h2>
-                  <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#A6B3A9]">Orakzai Foundation is structured around executive leadership, accountable governance, global representation, and departments that turn community priorities into service.</p>
-                </div>
-                <div className="mb-16 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  <CategoryCard id="executive" index={0} onClick={() => goCategory("executive")} title="Executive Leadership" subtitle="Founder, co-founder, and CEO leadership shaping the institution’s vision, public mandate, and strategic direction." count={`${SUPREME_LEADERS.length} Executive Leaders`} />
-                  <CategoryCard id="board" index={1} onClick={() => goCategory("board")} title="Board of Directors & Advisors" subtitle="Senior counsel supporting governance, policy, legal, economic, tribal, and institutional decisions." count={`${BOARD_ADVISORS.length} Advisors`} />
-                  <CategoryCard id="global" index={2} onClick={() => goCategory("global")} title="Global Leadership" subtitle="Professionals and representatives connecting Orakzai communities across countries and disciplines." count={`${GLOBAL_LEADERSHIP.length} Leaders`} />
-                  <CategoryCard id="representatives" index={3} onClick={() => goCategory("representatives")} title="Institutional Representatives" subtitle="The qoum councils and regional representatives connecting households to the wider institution." count={`${QOUMS.length} Qoums`} />
-                  <CategoryCard id="executive" index={4} onClick={() => goCategory("executive")} title="Departmental Leadership" subtitle="Department heads leading education, health, welfare, finance, culture, technology, and field operations." count={`${BOARD_MEMBERS.length} Department Leads`} />
-                </div>
-                <section aria-labelledby="governance-heading" className="mx-auto max-w-5xl border-y border-[#D6B44C]/20 py-12 md:py-16">
-                  <div className="grid gap-8 md:grid-cols-[0.72fr_1.28fr] md:gap-16">
-                    <div><p className="mb-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#D6B44C]">Governance framework</p><h2 id="governance-heading" className="font-serif text-3xl leading-tight text-[#F5F1E7] sm:text-4xl">A clear structure for shared responsibility.</h2></div>
-                    <div className="space-y-4 text-sm leading-relaxed text-[#A6B3A9]"><p><strong className="text-[#F5F1E7]">Executive leadership</strong> sets the vision and carries the public mandate. <strong className="text-[#F5F1E7]">Boards and advisors</strong> provide specialist counsel and institutional oversight.</p><p><strong className="text-[#F5F1E7]">Global leadership</strong> connects professionals and diaspora chapters, while <strong className="text-[#F5F1E7]">representatives</strong> maintain regional and qoum-level connection. <strong className="text-[#F5F1E7]">Departments</strong> translate that shared direction into education, health, welfare, culture, technology, finance, and field service.</p><p className="text-[#D6B44C]">Explore a section to meet the people and read the verified profiles behind each responsibility.</p></div>
+              <motion.div key="home" initial={false} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? undefined : { opacity: 0 }} transition={{ duration: prefersReducedMotion ? 0 : 0.24 }} className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+                <aside aria-label="Organizational status" className="mt-5 flex items-start gap-3 border-l-2 border-[#76B900] bg-[#001B0D] px-4 py-3 sm:items-center sm:px-5">
+                  <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#76B900] sm:mt-0" aria-hidden="true" />
+                  <p className="text-xs leading-relaxed text-[#C7D3C9] sm:text-sm"><strong className="font-semibold text-white">Organizational status:</strong> independent humanitarian initiative; registration approval pending.</p>
+                </aside>
+
+                <section id="leadership-pathways" aria-labelledby="pathways-heading" className="scroll-mt-24 pt-14 sm:pt-16">
+                  <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+                    <div className="max-w-3xl">
+                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#76B900]">Five institutional pathways</p>
+                      <h2 id="pathways-heading" className="font-serif text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">A structure built around shared responsibility.</h2>
+                      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#C7D3C9]/80 sm:text-base">Orakzai Foundation is structured around executive leadership, accountable governance, global representation, and departments that turn community priorities into service.</p>
+                    </div>
+                    <p className="hidden shrink-0 pb-1 text-xs uppercase tracking-[0.16em] text-[#C7D3C9]/60 md:block">Choose a pathway to explore</p>
                   </div>
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
+                    <CategoryCard id="executive" index={0} iconOverride={Crown} onClick={() => goCategory("executive")} title="Executive Leadership" subtitle="Founder, co-founder, and CEO leadership shaping the institution’s vision, public mandate, and strategic direction." count={`${SUPREME_LEADERS.length} Executive Leaders`} />
+                    <CategoryCard id="board" index={1} iconOverride={Shield} onClick={() => goCategory("board")} title="Board of Directors & Advisors" subtitle="Senior counsel supporting governance, policy, legal, economic, tribal, and institutional decisions." count={`${BOARD_ADVISORS.length} Advisors`} />
+                    <CategoryCard id="global" index={2} iconOverride={Globe} onClick={() => goCategory("global")} title="Global Leadership" subtitle="Professionals and representatives connecting Orakzai communities across countries and disciplines." count={`${GLOBAL_LEADERSHIP.length} Leaders`} />
+                    <CategoryCard id="representatives" index={3} iconOverride={Landmark} onClick={() => goCategory("representatives")} title="Institutional Representatives" subtitle="The qoum councils and regional representatives connecting households to the wider institution." count={`${QOUMS.length} Qoums`} />
+                    <CategoryCard id="executive" index={4} iconOverride={ScrollText} onClick={() => goCategory("executive")} title="Departmental Leadership" subtitle="Department heads leading education, health, welfare, finance, culture, technology, and field operations." count={`${BOARD_MEMBERS.length} Department Leads`} />
+                  </div>
+                </section>
+
+                <section aria-labelledby="executive-preview-heading" className="mt-16 border-y border-white/10 py-12 sm:py-14">
+                  <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#76B900]">Executive leadership</p>
+                      <h2 id="executive-preview-heading" className="font-serif text-3xl text-white sm:text-4xl">Meet the executive team.</h2>
+                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C7D3C9]/80">Founder and Chairman Faisal Orakzai, Co-Founder Malak Speen Gul Orakzai, and Chief Executive Officer Maria Hussain lead the executive team.</p>
+                    </div>
+                    <button type="button" onClick={() => goCategory("executive")} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#76B900] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">
+                      Explore executive leadership <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {SUPREME_LEADERS.map((member) => (
+                      <button key={member.id} type="button" onClick={() => openBio(member)} aria-label={`View profile: ${member.name}, ${member.title}`} className="group overflow-hidden border border-white/10 bg-[#001B0D] text-left transition-colors hover:border-[#76B900]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] motion-reduce:transition-none">
+                        <div className="aspect-[4/3] overflow-hidden bg-[#00120B]">
+                          <img src={member.photo} alt={member.name} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
+                        </div>
+                        <div className="p-5 sm:p-6">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#76B900]">Executive leadership</p>
+                          <h3 className="mt-3 font-serif text-2xl leading-tight text-white">{member.name}</h3>
+                          <p className="mt-2 text-xs leading-relaxed text-[#C7D3C9]">{member.title}</p>
+                          <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#76B900]">View profile <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section aria-labelledby="governance-heading" className="my-14 bg-[#F2F6EF] p-5 text-[#00120B] sm:my-16 sm:p-8 lg:p-10">
+                  <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+                    <div>
+                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#406711]">Governance framework</p>
+                      <h2 id="governance-heading" className="font-serif text-3xl leading-tight text-[#001B0D] sm:text-4xl">A clear structure for shared responsibility.</h2>
+                      <p className="mt-4 text-sm leading-relaxed text-[#001B0D]/75">This overview describes the initiative’s current working structure; it is not a statement of government registration or statutory approval.</p>
+                    </div>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">01 · Direction</p>
+                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Executive leadership</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Sets the vision and carries the public mandate.</p>
+                      </article>
+                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">02 · Counsel</p>
+                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Boards and advisors</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Provide specialist counsel and institutional oversight.</p>
+                      </article>
+                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">03 · Connection</p>
+                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Global and regional representation</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Global leadership connects professionals and diaspora chapters; representatives maintain regional and qoum-level connection.</p>
+                      </article>
+                      <article className="border border-[#001B0D]/10 bg-white/70 p-4 sm:p-5">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#406711]">04 · Delivery</p>
+                        <h3 className="mt-2 font-serif text-xl text-[#001B0D]">Departments</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#001B0D]/75">Translate shared direction into education, health, welfare, culture, technology, finance, and field service.</p>
+                      </article>
+                    </div>
+                  </div>
+                  <p className="mt-6 border-t border-[#001B0D]/10 pt-5 text-sm leading-relaxed text-[#001B0D]/75">Explore a section to meet the people and read profiles related to each responsibility. Orakzai Foundation is an independent humanitarian initiative; registration approval is pending.</p>
                 </section>
               </motion.div>
             )}
@@ -1429,32 +1466,31 @@ export default function Team({
               </motion.div>
             )}
 
-            {/* ═══ ORAKZAI REPRESENTATIVES — 19 Qoums ═══ */}
+            {/* ═══ ORAKZAI REPRESENTATIVES — listed qoums ═══ */}
             {view.screen === "representatives" && (
               <motion.div key="representatives" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
                 <BackBar label="All Pillars" onBack={goHome} />
-                <SectionHeading eyebrow="Orakzai Representatives" title="The 19 Qoums of Orakzai" description={CATEGORY_META.representatives.subtitle} />
+                <SectionHeading eyebrow="Orakzai Representatives" title={`The ${QOUMS.length} Qoums of Orakzai`} description={CATEGORY_META.representatives.subtitle} />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-                  {QOUMS.map((qoum, i) => (
-                    <QoumCard key={qoum} qoum={qoum} index={i} onClick={() => goQoum(qoum)} />
+                  {QOUMS.map((qoum) => (
+                    <QoumCard key={qoum} qoum={qoum} onClick={() => goQoum(qoum)} />
                   ))}
                 </div>
               </motion.div>
             )}
 
-            {/* ═══ SINGLE QOUM — its Malaks ═══ */}
+            {/* ═══ SINGLE QOUM — confirmed representation details only ═══ */}
             {view.screen === "qoum" && view.qoum && (
               <motion.div key={`qoum-${view.qoum}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
-                <BackBar label="All 19 Qoums" onBack={() => goCategory("representatives")} />
+                <BackBar label={`All ${QOUMS.length} Qoums`} onBack={() => goCategory("representatives")} />
                 <SectionHeading
                   eyebrow={`${view.qoum} Qoum`}
-                  title={`Malaks of ${view.qoum}`}
-                  description={`The tribal council representing the ${view.qoum} qoum within Orakzai Foundation — the direct link between this qoum's households and the Executive Team.`}
+                  title={`Representatives for ${view.qoum}`}
+                  description={CATEGORY_META.representatives.subtitle}
                 />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                  {QOUM_MALIKS[view.qoum].map((member, i) => (
-                    <MemberCard key={member.id} member={member} index={i} onOpenBio={openBio} />
-                  ))}
+                <div role="status" className="mx-auto max-w-3xl border border-white/10 bg-[#001B0D] px-5 py-6 text-center sm:px-8 sm:py-8">
+                  <p className="font-serif text-2xl text-white">Representative details are not listed yet.</p>
+                  <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#C7D3C9]">Individual names and roles are not published here until they have been confirmed for publication by Orakzai Foundation.</p>
                 </div>
               </motion.div>
             )}
