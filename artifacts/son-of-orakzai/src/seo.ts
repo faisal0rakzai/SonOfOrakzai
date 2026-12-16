@@ -43,6 +43,26 @@ export const MISSION_VISION_SEO = {
   socialImageType: "image/png",
 } as const;
 
+export const IMPACT_REPORTS_SEO = {
+  title: "Orakzai Foundation Impact Reports & Metrics | Transparency",
+  description: "Explore Orakzai Foundation's impact reports, community statistics, humanitarian initiatives and organizational transparency. Discover our reporting and accountability efforts.",
+  keywords: [
+    "Orakzai Foundation Impact Report",
+    "Orakzai Foundation Annual Report",
+    "Orakzai Foundation Transparency",
+    "Orakzai Community Impact",
+    "Humanitarian Impact Reports",
+    "Community Development Metrics",
+    "Nonprofit Accountability",
+    "Humanitarian Project Reports",
+  ],
+  socialImage: `${SITE_ORIGIN}/og-image-v2.png`,
+  socialImageAlt: "Orakzai Foundation impact reports and community accountability",
+  socialImageWidth: 1200,
+  socialImageHeight: 630,
+  socialImageType: "image/png",
+} as const;
+
 export type RouteSeo = {
   path: string;
   label: string;
@@ -76,7 +96,7 @@ export const ROUTE_SEO: RouteSeo[] = [
   { path: "/youth-sports-development", label: "Youth and sports development", section: "Programs", title: "Youth & Sports Development | Orakzai Foundation", description: "Learn about Orakzai Foundation’s youth development, mentorship and sports focus.", indexable: true },
   { path: "/clean-water-sanitation", label: "Clean water and sanitation", section: "Programs", title: "Clean Water & Sanitation | Orakzai Foundation", description: "Read about Orakzai Foundation’s clean water and sanitation focus and its published community support information.", indexable: true },
   { path: "/impact", label: "Impact areas", section: "Accountability", title: "Community Impact Areas | Orakzai Foundation", description: "Explore Orakzai Foundation’s stated areas of community and humanitarian work and the information it publishes about progress.", indexable: true },
-  { path: "/impact-reports", label: "Impact reports", section: "Accountability", title: "Impact Reports | Orakzai Foundation", description: "Read Orakzai Foundation’s published reports and information about its community and humanitarian work.", indexable: true },
+  { path: "/impact-reports", label: "Impact reports and metrics", section: "Accountability", ...IMPACT_REPORTS_SEO, indexable: true },
   { path: "/financial-transparency", label: "Financial transparency", section: "Accountability", title: "Financial Transparency | Orakzai Foundation", description: "Review the financial transparency information and disclosures published by Orakzai Foundation.", indexable: true },
   { path: "/field-operations", label: "Field operations", section: "Accountability", title: "Field Operations & Projects | Orakzai Foundation", description: "See the field operations and project information published by Orakzai Foundation.", indexable: true },
   { path: "/community-stories", label: "Community stories", section: "Community", title: "Community Stories | Orakzai Foundation", description: "Read stories published on the Orakzai Foundation website about community members and local development.", indexable: false },
@@ -248,6 +268,60 @@ export function buildMissionVisionJsonLd() {
         encodingFormat: MISSION_VISION_SEO.socialImageType,
         width: MISSION_VISION_SEO.socialImageWidth,
         height: MISSION_VISION_SEO.socialImageHeight,
+        representativeOfPage: true,
+      },
+    ],
+  };
+}
+
+export function buildImpactReportsJsonLd() {
+  const pageUrl = `${SITE_ORIGIN}/impact-reports`;
+  const reportUrl = `${SITE_ORIGIN}/Orakzai_Annual_Impact_Report_2025.pdf`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationJsonLd(),
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: IMPACT_REPORTS_SEO.title,
+        description: IMPACT_REPORTS_SEO.description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+        about: { "@id": `${SITE_ORIGIN}/#organization` },
+        keywords: IMPACT_REPORTS_SEO.keywords.join(", "),
+        primaryImageOfPage: { "@id": `${IMPACT_REPORTS_SEO.socialImage}#image` },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#report-2025` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Impact Reports & Metrics", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "Report",
+        "@id": `${pageUrl}#report-2025`,
+        name: "Annual Impact Report 2025",
+        description: "Detailed financial, organizational and programme impact review for January–December 2025.",
+        url: reportUrl,
+        inLanguage: "en",
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+      },
+      {
+        "@type": "ImageObject",
+        "@id": `${IMPACT_REPORTS_SEO.socialImage}#image`,
+        url: IMPACT_REPORTS_SEO.socialImage,
+        contentUrl: IMPACT_REPORTS_SEO.socialImage,
+        description: IMPACT_REPORTS_SEO.socialImageAlt,
+        encodingFormat: IMPACT_REPORTS_SEO.socialImageType,
+        width: IMPACT_REPORTS_SEO.socialImageWidth,
+        height: IMPACT_REPORTS_SEO.socialImageHeight,
         representativeOfPage: true,
       },
     ],

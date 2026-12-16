@@ -17,10 +17,10 @@ import {
   Users,
 } from "lucide-react";
 import { MainLayout } from "@/components/layout/main-layout";
+import { IMPACT_REPORTS_SEO, SITE_ORIGIN, SOCIAL_IMAGE } from "@/seo";
 
-const PAGE_TITLE = "Orakzai Foundation Impact Reports | Annual Impact Report 2025";
-const PAGE_DESCRIPTION =
-  "Explore Orakzai Foundation's annual impact reporting, organizational metrics, programme outcomes and 2025 financial transparency report.";
+const PAGE_TITLE = IMPACT_REPORTS_SEO.title;
+const PAGE_DESCRIPTION = IMPACT_REPORTS_SEO.description;
 const CANONICAL_URL = "https://www.orakzai.org/impact-reports";
 const REPORT_URL = "/Orakzai_Annual_Impact_Report_2025.pdf";
 const REPORT_DESCRIPTION =
@@ -60,17 +60,25 @@ function useImpactReportsSeo() {
     canonical.setAttribute("href", CANONICAL_URL);
     document.title = PAGE_TITLE;
     setMeta("description", PAGE_DESCRIPTION);
+    setMeta("keywords", IMPACT_REPORTS_SEO.keywords.join(", "));
+    setMeta("robots", "index, follow");
     setMeta("og:type", "website", true);
     setMeta("og:url", CANONICAL_URL, true);
     setMeta("og:title", PAGE_TITLE, true);
     setMeta("og:description", PAGE_DESCRIPTION, true);
-    setMeta("og:image", "https://www.orakzai.org/orakzai-green-icon.png", true);
+    setMeta("og:image", SOCIAL_IMAGE, true);
+    setMeta("og:image:secure_url", SOCIAL_IMAGE, true);
+    setMeta("og:image:alt", IMPACT_REPORTS_SEO.socialImageAlt, true);
+    setMeta("og:image:width", String(IMPACT_REPORTS_SEO.socialImageWidth), true);
+    setMeta("og:image:height", String(IMPACT_REPORTS_SEO.socialImageHeight), true);
+    setMeta("og:image:type", IMPACT_REPORTS_SEO.socialImageType, true);
     setMeta("og:site_name", "Orakzai Foundation", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:url", CANONICAL_URL);
     setMeta("twitter:title", PAGE_TITLE);
     setMeta("twitter:description", PAGE_DESCRIPTION);
-    setMeta("twitter:image", "https://www.orakzai.org/orakzai-green-icon.png");
+    setMeta("twitter:image", SOCIAL_IMAGE);
+    setMeta("twitter:image:alt", IMPACT_REPORTS_SEO.socialImageAlt);
 
     const existingSchema = document.getElementById("impact-reports-jsonld") as HTMLScriptElement | null;
     const previousSchemaContent = existingSchema?.textContent ?? null;
@@ -80,8 +88,10 @@ function useImpactReportsSeo() {
     schema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "WebPage", "@id": `${CANONICAL_URL}#webpage`, url: CANONICAL_URL, name: PAGE_TITLE, description: PAGE_DESCRIPTION, mainEntity: { "@id": `${CANONICAL_URL}#report-2025` } },
-        { "@type": "Report", "@id": `${CANONICAL_URL}#report-2025`, name: "Annual Impact Report 2025", description: REPORT_DESCRIPTION, url: `https://www.orakzai.org${REPORT_URL}`, inLanguage: "en", publisher: { "@type": "Organization", name: "Orakzai Foundation", url: "https://www.orakzai.org" } },
+        { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: "Orakzai Foundation", url: `${SITE_ORIGIN}/`, logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/orakzai-green-icon.png` } },
+        { "@type": "WebPage", "@id": `${CANONICAL_URL}#webpage`, url: CANONICAL_URL, name: PAGE_TITLE, description: PAGE_DESCRIPTION, inLanguage: "en", isPartOf: { "@id": `${SITE_ORIGIN}/#website` }, publisher: { "@id": `${SITE_ORIGIN}/#organization` }, about: { "@id": `${SITE_ORIGIN}/#organization` }, keywords: IMPACT_REPORTS_SEO.keywords.join(", "), breadcrumb: { "@id": `${CANONICAL_URL}#breadcrumb` }, mainEntity: { "@id": `${CANONICAL_URL}#report-2025` } },
+        { "@type": "BreadcrumbList", "@id": `${CANONICAL_URL}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` }, { "@type": "ListItem", position: 2, name: "Impact Reports & Metrics", item: CANONICAL_URL }] },
+        { "@type": "Report", "@id": `${CANONICAL_URL}#report-2025`, name: "Annual Impact Report 2025", description: REPORT_DESCRIPTION, url: `${SITE_ORIGIN}${REPORT_URL}`, inLanguage: "en", publisher: { "@id": `${SITE_ORIGIN}/#organization` } },
       ],
     });
     if (!existingSchema) document.head.appendChild(schema);
@@ -128,7 +138,8 @@ export default function ImpactReports() {
     <MainLayout>
       <main className="overflow-hidden bg-[#001B0D] text-white">
         <section className="relative min-h-[620px] bg-[#001B0D] text-white" aria-labelledby="impact-page-title">
-          <div className="absolute inset-0 opacity-35" style={{ backgroundImage: "linear-gradient(120deg, rgba(0,27,13,.95) 24%, rgba(0,27,13,.2)), url('/hero-community.jpg')", backgroundPosition: "center", backgroundSize: "cover" }} />
+          <img src="/hero-community.jpg" alt="Orakzai community members and local humanitarian action" className="absolute inset-0 h-full w-full object-cover opacity-35" width="1920" height="1080" fetchPriority="high" decoding="async" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,rgba(0,27,13,.95)_24%,rgba(0,27,13,.2))]" />
           <div className="absolute -right-28 top-12 h-[440px] w-[440px] rounded-full border border-[#76B900]/25 sm:h-[620px] sm:w-[620px]" />
           <div className="absolute -right-12 top-28 h-[320px] w-[320px] rounded-full border border-[#76B900]/20 sm:h-[500px] sm:w-[500px]" />
           <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col justify-between px-5 pb-12 pt-20 sm:px-8 lg:px-12 lg:pb-16 lg:pt-28">
@@ -137,12 +148,19 @@ export default function ImpactReports() {
             </div>
             <div className="grid gap-12 pb-5 pt-20 lg:grid-cols-[1.2fr_.8fr] lg:items-end lg:pt-28">
               <div>
-                <p className="max-w-3xl text-5xl font-semibold leading-[.96] tracking-[-0.055em] sm:text-7xl lg:text-[6.6rem]">Impact Reports <span className="text-[#76B900]">&amp;</span> Metrics</p>
-                <p id="impact-page-title" className="mt-8 max-w-xl text-base leading-7 text-white/70 sm:text-lg">Transparent, data-driven reporting on how your trust and support translates into measurable change for the Orakzai community.</p>
+                <h1 id="impact-page-title" className="max-w-3xl text-5xl font-semibold leading-[.96] tracking-[-0.055em] sm:text-7xl lg:text-[6.6rem]">Impact Reports <span className="text-[#76B900]">&amp;</span> Metrics</h1>
+                <p className="mt-8 max-w-xl text-base leading-7 text-white/70 sm:text-lg">Transparent, data-driven reporting on how your trust and support translates into measurable change for the Orakzai community.</p>
                 <div className="mt-9 flex flex-wrap gap-3">
                   <a href="#community-impact" className="inline-flex items-center gap-2 rounded-full bg-[#76B900] px-5 py-3 text-sm font-bold text-[#001B0D] transition-transform hover:-translate-y-0.5">Explore the data <ArrowDownRight className="h-4 w-4" /></a>
                   <a href={REPORT_URL} download="Orakzai_Annual_Impact_Report_2025.pdf" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#76B900] hover:text-[#76B900]"><Download className="h-4 w-4" /> Download 2025 report</a>
                 </div>
+                <nav aria-label="Impact report related pages" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-[0.14em] text-white/50">
+                  <a href="/" className="transition-colors hover:text-[#76B900]">Home</a>
+                  <a href="/about" className="transition-colors hover:text-[#76B900]">About</a>
+                  <a href="/mission-vision" className="transition-colors hover:text-[#76B900]">Mission &amp; Vision</a>
+                  <a href="/services" className="transition-colors hover:text-[#76B900]">Programs</a>
+                  <a href="/financial-transparency" className="transition-colors hover:text-[#76B900]">Transparency</a>
+                </nav>
               </div>
               <div className="lg:justify-self-end">
                 <div className="max-w-xs border-l-2 border-[#76B900] pl-5 text-sm leading-6 text-white/65">A clear public record of the organization’s 2025 reporting, published metrics, and annual evidence.</div>
