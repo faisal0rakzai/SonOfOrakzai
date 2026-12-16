@@ -1,215 +1,51 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import { Link } from "wouter";
-import { MainLayout } from "@/components/layout/main-layout";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Scale, GraduationCap, HandHeart, TrendingUp, Globe, HeartPulse, Sparkles, Dumbbell, Droplet, Ambulance, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { ArrowDownRight, ArrowRight, Droplet, Globe, GraduationCap, HandHeart, HeartPulse, Scale, ShieldCheck, Sparkles, Target, TrendingUp, Dumbbell } from "lucide-react";
+import { MainLayout } from "@/components/layout/main-layout";
+
+const GREEN = "#76B900";
+const BLACK = "#050505";
 
 const services = [
-  {
-    id: "migrant-welfare-protection",
-    title: "Migrant Welfare & Diaspora Protection Fund",
-    icon: ShieldCheck,
-    description: "A dedicated premium community membership program for Orakzai migrants globally and domestically, providing complete healthcare coverage, repatriation services, and family security systems.",
-    modalDetails: {
-      about: "This pillar operates a sovereign community-backed protection fund tailored exclusively for Orakzai travelers, laborers, and diaspora members working away from home.",
-      membershipTiers: [
-        {
-          tierName: "Basic Protection Package",
-          monthlyContribution: "1,000 PKR",
-          benefits: [
-            "Complete coverage for medical expenditures exceeding 100,000 PKR.",
-            "In the unfortunate event of demise, complete coverage for body repatriation/transportation back to the Orakzai ancestral land.",
-            "Full institutional management and funding for official funeral (Gaur-o-Kafan) arrangements."
-          ]
-        },
-        {
-          tierName: "Elite Family Security Package",
-          monthlyContribution: "2,000 PKR",
-          benefits: [
-            "Includes all benefits of the Basic Protection Package (Medical over 100k, Repatriation, and Funeral coverage).",
-            "Post-demise sustainable family protection fund and direct financial security grants disbursed by Orakzai Foundation to the dependent family."
-          ]
-        }
-      ]
-    }
-  },
-  {
-    id: "rights-representation",
-    title: "Rights & Representation",
-    icon: Scale,
-    description: "Legal advocacy and institutional representation dedicated to protecting the rights, interests, and collective voice of Orakzai communities worldwide.",
-  },
-  {
-    id: "education-global-scholarships",
-    title: "Education & Global Scholarships",
-    icon: GraduationCap,
-    description: "Scholarships, mentorship, leadership development, and international educational pathways that empower the next generation of Orakzai students.",
-  },
-  {
-    id: "social-welfare-crisis-relief",
-    title: "Social Welfare & Crisis Relief",
-    icon: HandHeart,
-    description: "Humanitarian assistance, poverty alleviation, emergency response initiatives, and sustainable support systems for vulnerable families.",
-  },
-  {
-    id: "economic-innovation-grants",
-    title: "Economic Innovation & Grants",
-    icon: TrendingUp,
-    description: "Interest-free business grants, entrepreneurship support, digital innovation, and local economic development designed to strengthen community prosperity.",
-  },
-  {
-    id: "global-diaspora-network",
-    title: "Global Diaspora Network",
-    icon: Globe,
-    description: "Connecting Orakzai professionals, families, entrepreneurs, and organizations across Pakistan, the Gulf, Europe, North America, and beyond.",
-  },
-  {
-    id: "healthcare-infrastructure-access",
-    title: "Healthcare Infrastructure & Access",
-    icon: HeartPulse,
-    description: "Supporting modern healthcare initiatives through mobile clinics, clean water projects, preventive care, and improved medical accessibility in underserved regions.",
-  },
-  {
-    id: "women-empowerment-artisans",
-    title: "Women Empowerment & Skilled Artisans Support",
-    icon: Sparkles,
-    description: "Launching dedicated vocational training centers, healthcare programs, and marketplace infrastructure to empower women and support local small-scale artisans.",
-  },
-  {
-    id: "youth-sports-development",
-    title: "Youth Development & Sports Infrastructure",
-    icon: Dumbbell,
-    description: "Establishing local sports academies, youth mentorship programs, and constructive recreational facilities to engage the younger generation and promote healthy community development.",
-  },
-  {
-    id: "clean-water-sanitation",
-    title: "Clean Water & Sanitation (WASH)",
-    icon: Droplet,
-    description: "Installing solar-powered water filtration plants and modern tube wells in remote areas to ensure access to safe, clean drinking water and hygienic sanitation systems.",
-  },
-  {
-    id: "emergency-ambulance-health",
-    title: "Emergency Ambulance & Mobile Health",
-    icon: Ambulance,
-    description: "Deploying fully equipped free ambulance services and mobile healthcare vans to provide immediate emergency response and basic medical care to far-flung rural areas.",
-  }
-];
+  { number: "01", title: "Migrant Welfare & Diaspora Protection Fund", href: "/migrant-welfare", icon: ShieldCheck, image: "/migrant-welfare-diaspora.jpg", description: "A dedicated premium community membership program for Orakzai migrants globally and domestically, providing complete healthcare coverage, repatriation services, and family security systems." },
+  { number: "02", title: "Rights & Representation", href: "/rights-representation", icon: Scale, image: "/rights-representation.jpg", description: "Legal advocacy and institutional representation dedicated to protecting the rights, interests, and collective voice of Orakzai communities worldwide." },
+  { number: "03", title: "Education & Global Scholarships", href: "/education-scholarships", icon: GraduationCap, image: "/education-scholarships.jpg", description: "Scholarships, mentorship, leadership development, and international educational pathways that empower the next generation of Orakzai students." },
+  { number: "04", title: "Social Welfare & Crisis Relief", href: "/social-welfare-relief", icon: HandHeart, image: "/social-welfare.jpg", description: "Humanitarian assistance, poverty alleviation, emergency response initiatives, and sustainable support systems for vulnerable families." },
+  { number: "05", title: "Economic Innovation & Grants", href: "/economic-innovation-grants", icon: TrendingUp, image: "/economic-innovation.jpg", description: "Interest-free business grants, entrepreneurship support, digital innovation, and local economic development designed to strengthen community prosperity." },
+  { number: "06", title: "Global Diaspora Network", href: "/global-diaspora-network", icon: Globe, image: "/global-diaspora.jpg", description: "Connecting Orakzai professionals, families, entrepreneurs, and organizations across Pakistan, the Gulf, Europe, North America, and beyond." },
+  { number: "07", title: "Healthcare Infrastructure & Access", href: "/healthcare-infrastructure", icon: HeartPulse, image: "/healthcare-infrastructure.jpg", description: "Supporting modern healthcare initiatives through mobile clinics, clean water projects, preventive care, and improved medical accessibility in underserved regions." },
+  { number: "08", title: "Women Empowerment & Artisans", href: "/women-empowerment-artisans", icon: Sparkles, image: "/women-empowerment.jpg", description: "Launching dedicated vocational training centers, healthcare programs, and marketplace infrastructure to empower women and support local small-scale artisans." },
+  { number: "09", title: "Youth & Sports Development", href: "/youth-sports-development", icon: Dumbbell, image: "/youth-sports.jpg", description: "Establishing local sports academies, youth mentorship programs, and constructive recreational facilities to engage the younger generation and promote healthy community development." },
+  { number: "10", title: "Clean Water & Sanitation", href: "/clean-water-sanitation", icon: Droplet, image: "/clean-water-sanitation.jpg", description: "Installing solar-powered water filtration plants and modern tube wells in remote areas to ensure access to safe, clean drinking water and hygienic sanitation systems." },
+] as const;
+
+function setMeta(name: string, content: string, property = false) {
+  const attr = property ? "property" : "name";
+  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);
+  if (!tag) { tag = document.createElement("meta"); tag.setAttribute(attr, name); document.head.appendChild(tag); }
+  tag.content = content;
+}
 
 export default function Services() {
-  const [activeModal, setActiveModal] = useState<string | null>(null);
-  const activeService = services.find((s) => s.id === activeModal);
+  useEffect(() => {
+    const title = "Programs & Services | Orakzai Foundation";
+    const description = "Explore the ten service pillars of Orakzai Foundation, from migrant welfare and rights representation to education, healthcare, water, women’s empowerment, youth development and diaspora connection.";
+    document.title = title;
+    setMeta("description", description); setMeta("keywords", "Orakzai Foundation services, migrant welfare, scholarships, humanitarian relief, healthcare, WASH, diaspora network"); setMeta("robots", "index, follow");
+    setMeta("og:type", "website", true); setMeta("og:url", "https://www.orakzai.org/services", true); setMeta("og:title", title, true); setMeta("og:description", description, true); setMeta("og:site_name", "Orakzai Foundation", true);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]'); if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); } canonical.href = "https://www.orakzai.org/services";
+    const schema = document.createElement("script"); schema.id = "services-jsonld"; schema.type = "application/ld+json"; schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: "https://www.orakzai.org/services", hasPart: services.map((service) => ({ "@type": "Service", name: service.title, url: `https://www.orakzai.org${service.href}`, description: service.description, provider: { "@type": "Organization", name: "Orakzai Foundation", url: "https://www.orakzai.org" } })) }); document.getElementById(schema.id)?.remove(); document.head.appendChild(schema);
+    return () => document.getElementById(schema.id)?.remove();
+  }, []);
 
-  return (
-    <MainLayout>
-      <section className="bg-primary text-white py-20">
-        <div className="container mx-auto px-4 text-center max-w-4xl">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-display font-bold mb-6"
-          >
-            Our Initiatives
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-primary-foreground/80 leading-relaxed"
-          >
-            Comprehensive programs designed to address the core needs of the Orakzai community, from healthcare and education to digital empowerment.
-          </motion.p>
-        </div>
-      </section>
+  return <MainLayout><main style={{ background: BLACK, color: "#F5F7F2" }}>
+    <section className="relative isolate overflow-hidden border-b border-white/10" aria-labelledby="services-title"><div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_12%,rgba(118,185,0,.18),transparent_30%),linear-gradient(135deg,#001B0D,#050505_70%)]" /><div className="absolute right-[-8rem] top-8 -z-10 h-96 w-96 rounded-full border border-[#76B900]/10" /><div className="mx-auto max-w-7xl px-6 pb-20 pt-20 lg:px-10 lg:pb-28 lg:pt-28"><div className="grid gap-12 lg:grid-cols-[1fr_.7fr] lg:items-end"><div><div className="mb-8 flex items-center gap-3"><span className="h-px w-10" style={{ background: GREEN }} /><p className="text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: GREEN }}>Our service portfolio</p></div><h1 id="services-title" className="max-w-4xl text-5xl font-medium leading-[.96] tracking-[-.045em] md:text-7xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Ten pathways for community progress.</h1><p className="mt-8 max-w-2xl text-base leading-8 text-white/65 md:text-lg">From protection and representation to education, health, livelihoods and connection, our service pillars organize the Foundation’s work around the needs expressed by Orakzai communities.</p><a href="#service-directory" className="mt-10 inline-flex items-center gap-3 text-sm font-semibold transition hover:text-[#76B900]">Browse the directory <ArrowDownRight className="h-4 w-4" style={{ color: GREEN }} /></a></div><div className="border-l border-[#76B900]/35 pl-6"><p className="text-xs uppercase tracking-[.18em] text-white/40">A service directory</p><p className="mt-3 text-3xl font-medium" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Clear routes. One shared mission.</p><p className="mt-5 text-sm leading-7 text-white/45">Each page explains its purpose, programme focus, intended communities and next step without claiming completed work that has not been documented.</p></div></div></div></section>
 
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, i) => (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Card className="h-full border-none shadow-lg hover:shadow-xl transition-all group overflow-hidden bg-white">
-                  <div className="h-2 bg-accent w-0 group-hover:w-full transition-all duration-500" />
-                  <CardHeader className="pb-4">
-                    <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                      <service.icon className="w-7 h-7" />
-                    </div>
-                    <CardTitle className="text-2xl font-display font-bold text-primary">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-6 line-clamp-3">
-                      {service.description}
-                    </p>
-                    {service.id === "migrant-welfare-protection" ? (
-                      <Link href="/migrant-welfare">
-                        <Button
-                          variant="ghost"
-                          className="w-full justify-between hover:bg-primary hover:text-white group/btn"
-                        >
-                          Learn More
-                          <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                        </Button>
-                      </Link>
-                    ) : service.modalDetails ? (
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-between hover:bg-primary hover:text-white group/btn"
-                        onClick={() => setActiveModal(service.id)}
-                      >
-                        Learn More
-                        <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
-                    ) : (
-                      <Button variant="ghost" className="w-full justify-between hover:bg-primary hover:text-white group/btn">
-                        Learn More
-                        <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <section id="service-directory" className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="directory-title"><div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: GREEN }}>Explore all ten services</p><h2 id="directory-title" className="mt-3 text-4xl font-medium tracking-[-.035em] md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>The directory</h2></div><div className="flex items-center gap-3 text-xs uppercase tracking-[.2em] text-white/35"><Target className="h-4 w-4" style={{ color: GREEN }} />Ten service pathways</div></div><div className="grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-2">{services.map((service, index) => { const Icon = service.icon; return <motion.article key={service.href} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay: index * .035 }} className="group relative min-h-[360px] overflow-hidden bg-[#111111] p-7 md:p-9"><img src={service.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 grayscale transition duration-700 group-hover:scale-105 group-hover:opacity-20 group-hover:grayscale-0" /><div className="relative flex h-full flex-col justify-between"><div><div className="flex items-start justify-between"><div className="flex h-12 w-12 items-center justify-center border border-[#76B900]/30 bg-[#001B0D] text-[#76B900]"><Icon className="h-5 w-5" /></div><span className="text-5xl font-medium leading-none text-white/10" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{service.number}</span></div><p className="mt-8 text-[10px] font-bold uppercase tracking-[.22em]" style={{ color: GREEN }}>Service {service.number}</p><h3 className="mt-3 max-w-md text-2xl font-medium leading-tight tracking-[-.02em] md:text-3xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{service.title}</h3><p className="mt-5 max-w-lg text-sm leading-7 text-white/52">{service.description}</p></div><Link href={service.href} className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-white transition hover:text-[#76B900]">Explore service <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" style={{ color: GREEN }} /></Link></div></motion.article>; })}</div></section>
 
-      <Dialog open={!!activeModal} onOpenChange={(open) => !open && setActiveModal(null)}>
-        <DialogContent className="max-w-2xl">
-          {activeService?.modalDetails && (
-            <>
-              <DialogHeader>
-                <DialogTitle className="text-2xl font-display font-bold text-primary">{activeService.title}</DialogTitle>
-                <DialogDescription className="text-base pt-2">{activeService.modalDetails.about}</DialogDescription>
-              </DialogHeader>
-              <div className="space-y-6 mt-2">
-                {activeService.modalDetails.membershipTiers.map((tier, i) => (
-                  <div key={i} className="rounded-xl border p-5 bg-muted/30">
-                    <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-display font-bold text-lg text-primary">{tier.tierName}</h4>
-                      <span className="text-sm font-bold text-accent">{tier.monthlyContribution}/month</span>
-                    </div>
-                    <ul className="space-y-2">
-                      {tier.benefits.map((benefit, j) => (
-                        <li key={j} className="flex items-start text-sm text-foreground/80">
-                          <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-accent shrink-0" />
-                          {benefit}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
-    </MainLayout>
-  );
+    <section className="border-y border-white/10 bg-[#001B0D]" aria-label="Service navigation"><div className="mx-auto max-w-7xl px-6 py-16 lg:px-10"><div className="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:items-start"><div><p className="text-[10px] font-bold uppercase tracking-[.3em]" style={{ color: GREEN }}>Need a starting point?</p><h2 className="mt-3 text-4xl font-medium tracking-[-.03em]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Choose the pathway closest to your need.</h2><p className="mt-5 text-sm leading-7 text-white/52">Service pages connect to the existing application, reporting and contact workflows where those are available.</p></div><div className="grid gap-3 sm:grid-cols-2">{services.map((service) => <Link key={service.href} href={service.href} className="group flex items-center justify-between border border-white/10 bg-white/[.03] px-4 py-4 transition hover:border-[#76B900]/45 hover:bg-white/[.06]"><span className="flex items-center gap-3 text-sm text-white/72"><span className="text-xs font-bold" style={{ color: GREEN }}>{service.number}</span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-white/30 transition group-hover:translate-x-1 group-hover:text-[#76B900]" /></Link>)}</div></div></div></section>
+
+    <section className="border-t border-[#76B900]/20 bg-[#76B900] text-[#001B0D]" aria-label="Service support"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-6 py-14 md:flex-row md:items-end lg:px-10 lg:py-16"><div><p className="text-[10px] font-bold uppercase tracking-[.28em]">Stay connected</p><h2 className="mt-4 max-w-2xl text-4xl font-medium leading-tight tracking-[-.035em] md:text-5xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Start with a conversation.</h2></div><div className="flex flex-wrap gap-3"><Link href="/contact" className="inline-flex items-center gap-2 bg-[#001B0D] px-5 py-3 text-sm font-bold text-[#76B900] transition hover:bg-white hover:text-[#001B0D]">Contact the Foundation <ArrowRight className="h-4 w-4" /></Link><Link href="/donate" className="inline-flex items-center gap-2 border border-[#001B0D]/35 px-5 py-3 text-sm font-bold transition hover:bg-[#001B0D] hover:text-[#76B900]">Support the work <ArrowRight className="h-4 w-4" /></Link></div></div></section>
+  </main></MainLayout>;
 }

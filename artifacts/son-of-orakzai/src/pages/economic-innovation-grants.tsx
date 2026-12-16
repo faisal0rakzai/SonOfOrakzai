@@ -1,3 +1,4 @@
+import { useServiceSeo } from "@/lib/service-seo";
 import { useRef, useState, useEffect } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -14,8 +15,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
 /* ── Brand tokens ── */
-const GOLD = "#D4AF37";
-const EMERALD_DEEP = "#00120B";
+const GOLD = "#76B900";
+const EMERALD_DEEP = "#001B0D";
 
 /* ══════════════════════════════════════════════
    UTILITIES
@@ -122,7 +123,7 @@ function Hero() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 65% 55% at 50% 25%, rgba(212,175,55,0.08) 0%, transparent 68%), radial-gradient(ellipse 45% 70% at 85% 75%, rgba(0,100,50,0.12) 0%, transparent 60%)",
+            "radial-gradient(ellipse 65% 55% at 50% 25%, rgba(118,185,0,0.08) 0%, transparent 68%), radial-gradient(ellipse 45% 70% at 85% 75%, rgba(0,100,50,0.12) 0%, transparent 60%)",
         }}
       />
 
@@ -135,7 +136,7 @@ function Hero() {
             style={{
               width: 1,
               height: `${60 + i * 25}px`,
-              background: `linear-gradient(to top, transparent, rgba(212,175,55,${0.15 + i * 0.03}), transparent)`,
+              background: `linear-gradient(to top, transparent, rgba(118,185,0,${0.15 + i * 0.03}), transparent)`,
               left: `${8 + i * 12}%`,
               bottom: "15%",
             }}
@@ -154,8 +155,8 @@ function Hero() {
             style={{
               width: 6 + i * 3,
               height: 6 + i * 3,
-              background: `rgba(212,175,55,${0.12 + i * 0.05})`,
-              border: "1px solid rgba(212,175,55,0.2)",
+              background: `rgba(118,185,0,${0.12 + i * 0.05})`,
+              border: "1px solid rgba(118,185,0,0.2)",
               left: `${20 + i * 20}%`,
               top: `${30 + i * 10}%`,
             }}
@@ -172,7 +173,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-2 rounded-full px-5 py-2 mb-8"
-          style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.3)" }}
+          style={{ background: "rgba(118,185,0,0.08)", border: "1px solid rgba(118,185,0,0.3)" }}
         >
           <TrendingUp className="w-3.5 h-3.5" style={{ color: GOLD }} />
           <span className="text-[10px] font-black tracking-[0.3em] uppercase" style={{ color: GOLD }}>
@@ -191,7 +192,7 @@ function Hero() {
           Fueling Innovation,{" "}
           <span
             style={{
-              background: `linear-gradient(135deg, ${GOLD}, #f0d060, ${GOLD})`,
+              background: `linear-gradient(135deg, ${GOLD}, #76B900, ${GOLD})`,
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
@@ -225,7 +226,7 @@ function Hero() {
           <a
             href="#grant-form"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm transition-all"
-            style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}
+            style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}
           >
             <Rocket className="w-4 h-4" />
             Apply for a Grant
@@ -233,7 +234,7 @@ function Hero() {
           <a
             href="#grant-verticals"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-sm text-white transition-all"
-            style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}
+            style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}
           >
             <ArrowRight className="w-4 h-4" />
             Our Programs
@@ -269,7 +270,7 @@ function Hero() {
 
       <div
         className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, #00120B)" }}
+        style={{ background: "linear-gradient(to bottom, transparent, #001B0D)" }}
       />
     </section>
   );
@@ -283,12 +284,12 @@ const VERTICALS = [
     icon: Coins,
     tag: "Vertical I",
     title: "Interest-Free Micro-Loans",
-    color: "rgba(212,175,55,0.07)",
-    borderColor: "rgba(212,175,55,0.25)",
-    iconBg: "rgba(212,175,55,0.1)",
+    color: "rgba(118,185,0,0.07)",
+    borderColor: "rgba(118,185,0,0.25)",
+    iconBg: "rgba(118,185,0,0.1)",
     iconColor: GOLD,
     badge: "Riba-Free",
-    badgeColor: "rgba(212,175,55,0.15)",
+    badgeColor: "rgba(118,185,0,0.15)",
     description:
       "We inject zero-interest financial capital directly into small-scale traders, cottage industries, and neighbourhood retail shops — removing the debt burden of conventional lending and enabling self-sustaining businesses to grow on their own terms.",
     pillars: [
@@ -459,7 +460,7 @@ function ImpactMetrics() {
     <section className="py-24 px-4 sm:px-6 relative overflow-hidden" style={{ background: EMERALD_DEEP }}>
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,55,0.05) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(118,185,0,0.05) 0%, transparent 70%)" }}
       />
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
@@ -476,13 +477,13 @@ function ImpactMetrics() {
                   className="rounded-2xl p-6 text-center"
                   style={{
                     background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(212,175,55,0.15)",
+                    border: "1px solid rgba(118,185,0,0.15)",
                     backdropFilter: "blur(12px)",
                   }}
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-4"
-                    style={{ background: "rgba(212,175,55,0.1)" }}
+                    style={{ background: "rgba(118,185,0,0.1)" }}
                   >
                     <Icon className="w-4 h-4" style={{ color: GOLD }} />
                   </div>
@@ -508,11 +509,11 @@ function ImpactMetrics() {
         <FadeIn delay={0.4} className="mt-12">
           <div
             className="rounded-2xl p-6 flex flex-col md:flex-row items-center gap-5"
-            style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.18)" }}
+            style={{ background: "rgba(118,185,0,0.04)", border: "1px solid rgba(118,185,0,0.18)" }}
           >
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(212,175,55,0.12)" }}
+              style={{ background: "rgba(118,185,0,0.12)" }}
             >
               <BadgeCheck className="w-6 h-6" style={{ color: GOLD }} />
             </div>
@@ -576,16 +577,16 @@ function StatusTracker({ grantHash }: { grantHash: string }) {
       className="rounded-2xl p-7"
       style={{
         background: "linear-gradient(135deg, rgba(0,18,11,0.92) 0%, rgba(0,30,18,0.88) 100%)",
-        border: "1px solid rgba(212,175,55,0.35)",
+        border: "1px solid rgba(118,185,0,0.35)",
         backdropFilter: "blur(24px)",
-        boxShadow: "0 0 60px rgba(212,175,55,0.08), inset 0 1px 0 rgba(212,175,55,0.15)",
+        boxShadow: "0 0 60px rgba(118,185,0,0.08), inset 0 1px 0 rgba(118,185,0,0.15)",
       }}
     >
       {/* Grant reference */}
       <div className="text-center mb-8">
         <div
           className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-4"
-          style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.3)" }}
+          style={{ background: "rgba(118,185,0,0.1)", border: "1px solid rgba(118,185,0,0.3)" }}
         >
           <Lock className="w-3 h-3" style={{ color: GOLD }} />
           <span className="text-xs font-black tracking-[0.25em] uppercase" style={{ color: GOLD }}>
@@ -607,11 +608,11 @@ function StatusTracker({ grantHash }: { grantHash: string }) {
       <div className="relative">
         <div
           className="absolute top-5 left-[calc(12.5%)] right-[calc(12.5%)] h-px"
-          style={{ background: "rgba(212,175,55,0.15)" }}
+          style={{ background: "rgba(118,185,0,0.15)" }}
         />
         <motion.div
           className="absolute top-5 left-[calc(12.5%)] h-px"
-          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(212,175,55,0.4))` }}
+          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(118,185,0,0.4))` }}
           initial={{ width: "0%" }}
           animate={{
             width: activeStage >= REVIEW_STAGES.length - 1
@@ -632,7 +633,7 @@ function StatusTracker({ grantHash }: { grantHash: string }) {
                     className="w-10 h-10 rounded-full flex items-center justify-center relative z-10"
                     animate={{
                       background: isActive
-                        ? `linear-gradient(135deg, #b8860b, ${GOLD})`
+                        ? `linear-gradient(135deg, #76B900, ${GOLD})`
                         : "rgba(255,255,255,0.05)",
                       borderColor: isActive ? GOLD : "rgba(255,255,255,0.1)",
                     }}
@@ -671,7 +672,7 @@ function StatusTracker({ grantHash }: { grantHash: string }) {
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.4 }}
           className="mt-6 rounded-xl p-4 text-center"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}
         >
           <p className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>
             {activeStage === 0 && "✦ Your grant application has been securely lodged and assigned to our intake team."}
@@ -730,7 +731,7 @@ function GrantForm() {
           <button
             onClick={() => { setSubmitted(false); setForm({ name: "", enterprise: "", sector: "", funding: "", pitch: "" }); setFileName(""); }}
             className="text-sm font-medium underline"
-            style={{ color: "rgba(212,175,55,0.6)" }}
+            style={{ color: "rgba(118,185,0,0.6)" }}
           >
             Submit another application
           </button>
@@ -746,15 +747,15 @@ function GrantForm() {
         className="rounded-2xl p-7 md:p-10 space-y-6"
         style={{
           background: "linear-gradient(135deg, rgba(0,18,11,0.85) 0%, rgba(0,25,15,0.80) 100%)",
-          border: "1px solid rgba(212,175,55,0.2)",
+          border: "1px solid rgba(118,185,0,0.2)",
           backdropFilter: "blur(16px)",
-          boxShadow: "inset 0 1px 0 rgba(212,175,55,0.08)",
+          boxShadow: "inset 0 1px 0 rgba(118,185,0,0.08)",
         }}
       >
         {/* Security badge */}
         <div
           className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}
         >
           <Lock className="w-3.5 h-3.5 flex-shrink-0" style={{ color: GOLD }} />
           <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
@@ -772,7 +773,7 @@ function GrantForm() {
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Your full legal name"
             className="h-11 rounded-xl text-sm"
-            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }}
+            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }}
           />
         </div>
 
@@ -786,7 +787,7 @@ function GrantForm() {
             onChange={(e) => setForm({ ...form, enterprise: e.target.value })}
             placeholder="Your business or project name"
             className="h-11 rounded-xl text-sm"
-            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }}
+            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }}
           />
         </div>
 
@@ -805,8 +806,8 @@ function GrantForm() {
                   onClick={() => setForm({ ...form, sector: s.value })}
                   className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all"
                   style={{
-                    background: form.sector === s.value ? "rgba(212,175,55,0.15)" : "rgba(0,0,0,0.3)",
-                    border: form.sector === s.value ? `1px solid ${GOLD}` : "1px solid rgba(212,175,55,0.12)",
+                    background: form.sector === s.value ? "rgba(118,185,0,0.15)" : "rgba(0,0,0,0.3)",
+                    border: form.sector === s.value ? `1px solid ${GOLD}` : "1px solid rgba(118,185,0,0.12)",
                     color: form.sector === s.value ? GOLD : "rgba(255,255,255,0.55)",
                   }}
                 >
@@ -831,8 +832,8 @@ function GrantForm() {
                 onClick={() => setForm({ ...form, funding: range })}
                 className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all"
                 style={{
-                  background: form.funding === range ? "rgba(212,175,55,0.12)" : "rgba(0,0,0,0.28)",
-                  border: form.funding === range ? `1px solid ${GOLD}` : "1px solid rgba(212,175,55,0.1)",
+                  background: form.funding === range ? "rgba(118,185,0,0.12)" : "rgba(0,0,0,0.28)",
+                  border: form.funding === range ? `1px solid ${GOLD}` : "1px solid rgba(118,185,0,0.1)",
                   color: form.funding === range ? GOLD : "rgba(255,255,255,0.55)",
                 }}
               >
@@ -859,7 +860,7 @@ function GrantForm() {
             className="w-full rounded-xl p-3.5 text-sm resize-none"
             style={{
               background: "rgba(0,0,0,0.35)",
-              border: "1px solid rgba(212,175,55,0.18)",
+              border: "1px solid rgba(118,185,0,0.18)",
               color: "rgba(255,255,255,0.9)",
               outline: "none",
               fontFamily: "inherit",
@@ -875,10 +876,10 @@ function GrantForm() {
           </Label>
           <label
             className="flex items-center gap-3 px-4 py-3.5 rounded-xl cursor-pointer transition-all"
-            style={{ background: "rgba(0,0,0,0.3)", border: "1px dashed rgba(212,175,55,0.25)" }}
+            style={{ background: "rgba(0,0,0,0.3)", border: "1px dashed rgba(118,185,0,0.25)" }}
           >
             <input type="file" accept=".pdf,.ppt,.pptx,.doc,.docx" className="hidden" onChange={handleFileChange} />
-            <Upload className="w-4 h-4 flex-shrink-0" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <Upload className="w-4 h-4 flex-shrink-0" style={{ color: "rgba(118,185,0,0.5)" }} />
             <span className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>
               {fileName ? fileName : "Upload pitch deck or business plan (PDF, PPTX, DOCX · max 20MB)"}
             </span>
@@ -889,7 +890,7 @@ function GrantForm() {
         <Button
           type="submit"
           className="w-full h-12 rounded-full font-bold text-sm flex items-center justify-center gap-2.5"
-          style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10", border: "none" }}
+          style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10", border: "none" }}
         >
           <Rocket className="w-4 h-4" />
           Submit Grant Application
@@ -923,16 +924,16 @@ function ReviewProcess() {
             <FadeIn key={s.step} delay={i * 0.1}>
               <div
                 className="relative rounded-2xl p-6 h-full"
-                style={{ background: "rgba(0,18,11,0.65)", border: "1px solid rgba(212,175,55,0.18)" }}
+                style={{ background: "rgba(0,18,11,0.65)", border: "1px solid rgba(118,185,0,0.18)" }}
               >
                 {i < PROCESS_STEPS.length - 1 && (
                   <div className="hidden md:block absolute -right-3.5 top-1/2 -translate-y-1/2 z-10">
-                    <ChevronRight className="w-5 h-5" style={{ color: "rgba(212,175,55,0.4)" }} />
+                    <ChevronRight className="w-5 h-5" style={{ color: "rgba(118,185,0,0.4)" }} />
                   </div>
                 )}
                 <span
                   className="text-3xl font-bold block mb-3"
-                  style={{ color: "rgba(212,175,55,0.3)", fontFamily: "'Playfair Display', serif" }}
+                  style={{ color: "rgba(118,185,0,0.3)", fontFamily: "'Playfair Display', serif" }}
                 >
                   {s.step}
                 </span>
@@ -959,19 +960,19 @@ function CtaBand() {
     <FadeIn>
       <section
         className="py-20 px-4 sm:px-6"
-        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(212,175,55,0.1)" }}
+        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(118,185,0,0.1)" }}
       >
         <div
           className="max-w-4xl mx-auto rounded-3xl p-10 md:p-14 text-center relative overflow-hidden"
           style={{
-            background: "linear-gradient(135deg, rgba(212,175,55,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(212,175,55,0.04) 100%)",
-            border: "1px solid rgba(212,175,55,0.2)",
+            background: "linear-gradient(135deg, rgba(118,185,0,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(118,185,0,0.04) 100%)",
+            border: "1px solid rgba(118,185,0,0.2)",
             backdropFilter: "blur(16px)",
           }}
         >
           <div
             className="absolute inset-0 pointer-events-none rounded-3xl"
-            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(118,185,0,0.06) 0%, transparent 70%)" }}
           />
           <div className="relative z-10">
             <TrendingUp className="w-10 h-10 mx-auto mb-5" style={{ color: GOLD }} />
@@ -989,7 +990,7 @@ function CtaBand() {
               <a
                 href="#grant-form"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm"
-                style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}
+                style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}
               >
                 <Rocket className="w-4 h-4" />
                 Apply for a Grant
@@ -997,7 +998,7 @@ function CtaBand() {
               <a
                 href="/donate"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-                style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}
+                style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}
               >
                 <Star className="w-4 h-4" style={{ color: GOLD }} />
                 Fund the Grant Pool
@@ -1014,6 +1015,8 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function EconomicInnovationGrants() {
+  useServiceSeo({ slug: "economic-innovation-grants", title: "Economic Innovation & Grants | Orakzai Foundation", description: "Entrepreneurship, economic innovation and grant pathways designed to support resilient livelihoods across Orakzai communities.", keywords: "Orakzai grants, entrepreneurship, economic innovation, livelihood support", serviceType: "Economic development and entrepreneurship support" });
+
   return (
     <MainLayout>
       <Hero />

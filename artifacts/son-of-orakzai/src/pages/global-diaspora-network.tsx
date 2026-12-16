@@ -1,3 +1,4 @@
+import { useServiceSeo } from "@/lib/service-seo";
 import { useRef, useState, useEffect } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -13,8 +14,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
-const GOLD = "#D4AF37";
-const EMERALD_DEEP = "#00120B";
+const GOLD = "#76B900";
+const EMERALD_DEEP = "#001B0D";
 
 /* ══════════════════════════════════════════════
    UTILITIES
@@ -85,7 +86,7 @@ function Hero() {
       {/* Radial glows */}
       <div className="absolute inset-0 pointer-events-none" style={{
         background:
-          "radial-gradient(ellipse 70% 55% at 50% 25%, rgba(212,175,55,0.07) 0%, transparent 65%), " +
+          "radial-gradient(ellipse 70% 55% at 50% 25%, rgba(118,185,0,0.07) 0%, transparent 65%), " +
           "radial-gradient(ellipse 40% 60% at 15% 70%, rgba(0,100,60,0.1) 0%, transparent 55%), " +
           "radial-gradient(ellipse 40% 60% at 85% 70%, rgba(0,100,60,0.1) 0%, transparent 55%)",
       }} />
@@ -93,7 +94,7 @@ function Hero() {
       {/* Globe grid lines */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.04]"
         style={{
-          backgroundImage: "radial-gradient(circle at 50% 50%, rgba(212,175,55,0.6) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(circle at 50% 50%, rgba(118,185,0,0.6) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }} />
 
@@ -102,8 +103,8 @@ function Hero() {
         <motion.div key={i} className="absolute rounded-full pointer-events-none"
           style={{
             width: 5 + i * 2, height: 5 + i * 2,
-            background: `rgba(212,175,55,${0.1 + i * 0.04})`,
-            border: "1px solid rgba(212,175,55,0.25)",
+            background: `rgba(118,185,0,${0.1 + i * 0.04})`,
+            border: "1px solid rgba(118,185,0,0.25)",
             left: `${18 + i * 16}%`, top: `${25 + (i % 3) * 18}%`,
           }}
           animate={{ y: [-10, 10, -10], x: [-5, 5, -5] }}
@@ -115,7 +116,7 @@ function Hero() {
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="inline-flex items-center gap-2 rounded-full px-5 py-2 mb-8"
-          style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.3)" }}>
+          style={{ background: "rgba(118,185,0,0.08)", border: "1px solid rgba(118,185,0,0.3)" }}>
           <Globe className="w-3.5 h-3.5" style={{ color: GOLD }} />
           <span className="text-[10px] font-black tracking-[0.3em] uppercase" style={{ color: GOLD }}>
             Global Diaspora Network
@@ -129,7 +130,7 @@ function Hero() {
           style={{ fontFamily: "'Playfair Display', serif", color: "rgba(255,255,255,0.97)" }}>
           Bridging Borders,{" "}
           <span style={{
-            background: `linear-gradient(135deg, ${GOLD}, #f0d060, ${GOLD})`,
+            background: `linear-gradient(135deg, ${GOLD}, #76B900, ${GOLD})`,
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
           }}>
             Uniting Communities
@@ -153,13 +154,13 @@ function Hero() {
           className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#diaspora-form"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm"
-            style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+            style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
             <UserCheck className="w-4 h-4" />
             Join the Network
           </a>
           <a href="#network-verticals"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-            style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+            style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
             <ArrowRight className="w-4 h-4" />
             Explore Programs
           </a>
@@ -188,7 +189,7 @@ function Hero() {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, #00120B)" }} />
+        style={{ background: "linear-gradient(to bottom, transparent, #001B0D)" }} />
     </section>
   );
 }
@@ -199,8 +200,8 @@ function Hero() {
 const VERTICALS = [
   {
     icon: Network, tag: "Vertical I", title: "Global Member Directory",
-    color: "rgba(212,175,55,0.07)", borderColor: "rgba(212,175,55,0.25)",
-    iconBg: "rgba(212,175,55,0.1)", iconColor: GOLD,
+    color: "rgba(118,185,0,0.07)", borderColor: "rgba(118,185,0,0.25)",
+    iconBg: "rgba(118,185,0,0.1)", iconColor: GOLD,
     badge: "Live Database",
     description:
       "A unified, cryptographically secured directory mapping every registered professional, business owner, and diaspora leader by country, industry, and skill set — enabling internal trade pipelines and collaborative ventures across borders.",
@@ -331,7 +332,7 @@ function NetworkMetrics() {
   return (
     <section className="py-24 px-4 sm:px-6 relative overflow-hidden" style={{ background: EMERALD_DEEP }}>
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,55,0.05) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(118,185,0,0.05) 0%, transparent 70%)" }} />
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
           eyebrow="Network Statistics"
@@ -344,9 +345,9 @@ function NetworkMetrics() {
             return (
               <FadeIn key={m.label} delay={i * 0.1}>
                 <div className="rounded-2xl p-6 text-center"
-                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.15)", backdropFilter: "blur(12px)" }}>
+                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(118,185,0,0.15)", backdropFilter: "blur(12px)" }}>
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-4"
-                    style={{ background: "rgba(212,175,55,0.1)" }}>
+                    style={{ background: "rgba(118,185,0,0.1)" }}>
                     <Icon className="w-4 h-4" style={{ color: GOLD }} />
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-1"
@@ -364,9 +365,9 @@ function NetworkMetrics() {
         {/* Security assurance strip */}
         <FadeIn delay={0.4} className="mt-12">
           <div className="rounded-2xl p-6 flex flex-col md:flex-row items-center gap-5"
-            style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.18)" }}>
+            style={{ background: "rgba(118,185,0,0.04)", border: "1px solid rgba(118,185,0,0.18)" }}>
             <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(212,175,55,0.12)" }}>
+              style={{ background: "rgba(118,185,0,0.12)" }}>
               <BadgeCheck className="w-6 h-6" style={{ color: GOLD }} />
             </div>
             <div className="text-center md:text-left">
@@ -436,15 +437,15 @@ function DiasporaPassCard({ passHash }: { passHash: string }) {
       className="rounded-2xl p-7"
       style={{
         background: "linear-gradient(135deg, rgba(0,18,11,0.92) 0%, rgba(0,30,18,0.88) 100%)",
-        border: "1px solid rgba(212,175,55,0.35)",
+        border: "1px solid rgba(118,185,0,0.35)",
         backdropFilter: "blur(24px)",
-        boxShadow: "0 0 60px rgba(212,175,55,0.08), inset 0 1px 0 rgba(212,175,55,0.15)",
+        boxShadow: "0 0 60px rgba(118,185,0,0.08), inset 0 1px 0 rgba(118,185,0,0.15)",
       }}>
 
       {/* Pass header */}
       <div className="text-center mb-7">
         <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-4"
-          style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.3)" }}>
+          style={{ background: "rgba(118,185,0,0.1)", border: "1px solid rgba(118,185,0,0.3)" }}>
           <Lock className="w-3 h-3" style={{ color: GOLD }} />
           <span className="text-xs font-black tracking-[0.25em] uppercase" style={{ color: GOLD }}>
             Diaspora Pass Issued
@@ -469,7 +470,7 @@ function DiasporaPassCard({ passHash }: { passHash: string }) {
         </div>
         <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
           <motion.div className="h-full rounded-full"
-            style={{ background: `linear-gradient(to right, #b8860b, ${GOLD})` }}
+            style={{ background: `linear-gradient(to right, #76B900, ${GOLD})` }}
             initial={{ width: "0%" }}
             animate={{ width: `${syncPct}%` }}
             transition={{ duration: 0.1 }} />
@@ -479,9 +480,9 @@ function DiasporaPassCard({ passHash }: { passHash: string }) {
       {/* Stage nodes */}
       <div className="relative mb-6">
         <div className="absolute top-5 left-[calc(12.5%)] right-[calc(12.5%)] h-px"
-          style={{ background: "rgba(212,175,55,0.15)" }} />
+          style={{ background: "rgba(118,185,0,0.15)" }} />
         <motion.div className="absolute top-5 left-[calc(12.5%)] h-px"
-          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(212,175,55,0.4))` }}
+          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(118,185,0,0.4))` }}
           initial={{ width: "0%" }}
           animate={{ width: activeStage >= SYNC_STAGES.length - 1 ? "75%" : `${(activeStage / (SYNC_STAGES.length - 1)) * 75}%` }}
           transition={{ duration: 0.7, ease: "easeOut" }} />
@@ -496,7 +497,7 @@ function DiasporaPassCard({ passHash }: { passHash: string }) {
                 <div className="relative">
                   <motion.div className="w-10 h-10 rounded-full flex items-center justify-center relative z-10"
                     animate={{
-                      background: isActive ? `linear-gradient(135deg, #b8860b, ${GOLD})` : "rgba(255,255,255,0.05)",
+                      background: isActive ? `linear-gradient(135deg, #76B900, ${GOLD})` : "rgba(255,255,255,0.05)",
                       borderColor: isActive ? GOLD : "rgba(255,255,255,0.1)",
                     }}
                     style={{ border: "2px solid" }} transition={{ duration: 0.4 }}>
@@ -524,7 +525,7 @@ function DiasporaPassCard({ passHash }: { passHash: string }) {
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.4 }}
           className="rounded-xl p-4 text-center"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}>
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}>
           <p className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>
             {activeStage === 0 && "✦ Your profile has been securely registered in the Diaspora Network intake queue."}
             {activeStage === 1 && "✦ Our team is verifying your credentials and professional affiliation."}
@@ -563,7 +564,7 @@ function DiasporaForm() {
         <DiasporaPassCard passHash={passHash} />
         <div className="mt-6 text-center">
           <button onClick={() => { setSubmitted(false); setForm({ name: "", country: "", industry: "", title: "", email: "", phone: "", bio: "" }); }}
-            className="text-sm font-medium underline" style={{ color: "rgba(212,175,55,0.6)" }}>
+            className="text-sm font-medium underline" style={{ color: "rgba(118,185,0,0.6)" }}>
             Register another member
           </button>
         </div>
@@ -576,14 +577,14 @@ function DiasporaForm() {
       <form onSubmit={handleSubmit} className="rounded-2xl p-7 md:p-10 space-y-5"
         style={{
           background: "linear-gradient(135deg, rgba(0,18,11,0.85) 0%, rgba(0,25,15,0.80) 100%)",
-          border: "1px solid rgba(212,175,55,0.2)",
+          border: "1px solid rgba(118,185,0,0.2)",
           backdropFilter: "blur(16px)",
-          boxShadow: "inset 0 1px 0 rgba(212,175,55,0.08)",
+          boxShadow: "inset 0 1px 0 rgba(118,185,0,0.08)",
         }}>
 
         {/* Security notice */}
         <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}>
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}>
           <Lock className="w-3.5 h-3.5 flex-shrink-0" style={{ color: GOLD }} />
           <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
             All registrations are encrypted and verified. Your data is never shared without consent.
@@ -597,7 +598,7 @@ function DiasporaForm() {
           </Label>
           <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Your full legal name" className="h-11 rounded-xl text-sm"
-            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
         </div>
 
         {/* Country of Residence */}
@@ -606,11 +607,11 @@ function DiasporaForm() {
             Current Country of Residence <span style={{ color: GOLD }}>*</span>
           </Label>
           <div className="relative">
-            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <Input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })}
               placeholder="e.g. United Arab Emirates, United Kingdom, USA"
               className="h-11 rounded-xl text-sm pl-10"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </div>
         </div>
 
@@ -624,8 +625,8 @@ function DiasporaForm() {
               <button key={ind.value} type="button" onClick={() => setForm({ ...form, industry: ind.value })}
                 className="px-3 py-2.5 rounded-xl text-left text-xs font-medium transition-all"
                 style={{
-                  background: form.industry === ind.value ? "rgba(212,175,55,0.15)" : "rgba(0,0,0,0.3)",
-                  border: form.industry === ind.value ? `1px solid ${GOLD}` : "1px solid rgba(212,175,55,0.12)",
+                  background: form.industry === ind.value ? "rgba(118,185,0,0.15)" : "rgba(0,0,0,0.3)",
+                  border: form.industry === ind.value ? `1px solid ${GOLD}` : "1px solid rgba(118,185,0,0.12)",
                   color: form.industry === ind.value ? GOLD : "rgba(255,255,255,0.55)",
                 }}>
                 {form.industry === ind.value && <CheckCircle2 className="w-3 h-3 inline mr-1.5" style={{ color: GOLD }} />}
@@ -641,11 +642,11 @@ function DiasporaForm() {
             Corporate Title / Affiliation <span style={{ color: GOLD }}>*</span>
           </Label>
           <div className="relative">
-            <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="e.g. Senior Engineer at Aramco, CEO at XYZ Ltd"
               className="h-11 rounded-xl text-sm pl-10"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </div>
         </div>
 
@@ -656,10 +657,10 @@ function DiasporaForm() {
               Email <span style={{ color: GOLD }}>*</span>
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
               <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="your@email.com" className="h-11 rounded-xl text-sm pl-10"
-                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
             </div>
           </div>
           <div className="space-y-2">
@@ -667,10 +668,10 @@ function DiasporaForm() {
               Phone <span className="normal-case font-normal" style={{ color: "rgba(255,255,255,0.35)" }}>(Optional)</span>
             </Label>
             <div className="relative">
-              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
               <Input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="+1 555 000 0000" className="h-11 rounded-xl text-sm pl-10"
-                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
             </div>
           </div>
         </div>
@@ -682,18 +683,18 @@ function DiasporaForm() {
             <span className="normal-case font-normal" style={{ color: "rgba(255,255,255,0.35)" }}>(Optional)</span>
           </Label>
           <div className="relative">
-            <Linkedin className="absolute left-3.5 top-3.5 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <Linkedin className="absolute left-3.5 top-3.5 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })}
               placeholder="Paste your LinkedIn URL or write a short professional bio — helps the directory surface you to relevant members..."
               rows={3}
               className="w-full rounded-xl p-3.5 pl-10 text-sm resize-none"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)", outline: "none", fontFamily: "inherit" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)", outline: "none", fontFamily: "inherit" }} />
           </div>
         </div>
 
         {/* Submit */}
         <Button type="submit" className="w-full h-12 rounded-full font-bold text-sm flex items-center justify-center gap-2.5"
-          style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10", border: "none" }}>
+          style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10", border: "none" }}>
           <UserCheck className="w-4 h-4" />
           Issue My Diaspora Pass
         </Button>
@@ -724,7 +725,7 @@ function HubLocations() {
           {HUBS.map((hub, i) => (
             <FadeIn key={hub.region} delay={i * 0.08}>
               <div className="rounded-xl p-5"
-                style={{ background: "rgba(0,18,11,0.7)", border: "1px solid rgba(212,175,55,0.15)" }}>
+                style={{ background: "rgba(0,18,11,0.7)", border: "1px solid rgba(118,185,0,0.15)" }}>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 rounded-full" style={{ background: GOLD }} />
                   <span className="text-sm font-bold" style={{ color: "rgba(255,255,255,0.9)" }}>{hub.region}</span>
@@ -746,15 +747,15 @@ function CtaBand() {
   return (
     <FadeIn>
       <section className="py-20 px-4 sm:px-6"
-        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(212,175,55,0.1)" }}>
+        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(118,185,0,0.1)" }}>
         <div className="max-w-4xl mx-auto rounded-3xl p-10 md:p-14 text-center relative overflow-hidden"
           style={{
-            background: "linear-gradient(135deg, rgba(212,175,55,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(212,175,55,0.04) 100%)",
-            border: "1px solid rgba(212,175,55,0.2)",
+            background: "linear-gradient(135deg, rgba(118,185,0,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(118,185,0,0.04) 100%)",
+            border: "1px solid rgba(118,185,0,0.2)",
             backdropFilter: "blur(16px)",
           }}>
           <div className="absolute inset-0 pointer-events-none rounded-3xl"
-            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 70%)" }} />
+            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(118,185,0,0.06) 0%, transparent 70%)" }} />
           <div className="relative z-10">
             <Globe className="w-10 h-10 mx-auto mb-5" style={{ color: GOLD }} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4"
@@ -769,13 +770,13 @@ function CtaBand() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="#diaspora-form"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm"
-                style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+                style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
                 <UserCheck className="w-4 h-4" />
                 Join the Network
               </a>
               <a href="/migrant-welfare"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-                style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+                style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
                 <ShieldCheck className="w-4 h-4" style={{ color: GOLD }} />
                 Migrant Protection Fund
               </a>
@@ -791,6 +792,8 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function GlobalDiasporaNetwork() {
+  useServiceSeo({ slug: "global-diaspora-network", title: "Global Diaspora Network | Orakzai Foundation", description: "A connection and collaboration platform for Orakzai families, professionals, entrepreneurs and organizations across the world.", keywords: "Orakzai diaspora, global community network, professional connection, diaspora support", serviceType: "Diaspora connection and community networking" });
+
   return (
     <MainLayout>
       <Hero />

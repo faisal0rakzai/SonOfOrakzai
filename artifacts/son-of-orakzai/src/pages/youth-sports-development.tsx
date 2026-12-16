@@ -1,3 +1,4 @@
+import { useServiceSeo } from "@/lib/service-seo";
 import { useRef, useState, useEffect } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -14,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
-const GOLD = "#D4AF37";
-const EMERALD_DEEP = "#00120B";
+const GOLD = "#76B900";
+const EMERALD_DEEP = "#001B0D";
 
 /* ══════════════════════════════════════════════
    UTILITIES
@@ -85,7 +86,7 @@ function Hero() {
       {/* Radial glows */}
       <div className="absolute inset-0 pointer-events-none" style={{
         background:
-          "radial-gradient(ellipse 70% 50% at 50% 20%, rgba(212,175,55,0.07) 0%, transparent 65%)," +
+          "radial-gradient(ellipse 70% 50% at 50% 20%, rgba(118,185,0,0.07) 0%, transparent 65%)," +
           "radial-gradient(ellipse 40% 55% at 5% 70%, rgba(0,110,60,0.1) 0%, transparent 55%)," +
           "radial-gradient(ellipse 40% 55% at 95% 70%, rgba(0,110,60,0.1) 0%, transparent 55%)",
       }} />
@@ -94,8 +95,8 @@ function Hero() {
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.03]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(212,175,55,1) 1px, transparent 1px)," +
-            "linear-gradient(90deg, rgba(212,175,55,1) 1px, transparent 1px)",
+            "linear-gradient(rgba(118,185,0,1) 1px, transparent 1px)," +
+            "linear-gradient(90deg, rgba(118,185,0,1) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
         }} />
 
@@ -120,7 +121,7 @@ function Hero() {
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="inline-flex items-center gap-2 rounded-full px-5 py-2 mb-8"
-          style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.3)" }}>
+          style={{ background: "rgba(118,185,0,0.08)", border: "1px solid rgba(118,185,0,0.3)" }}>
           <Dumbbell className="w-3.5 h-3.5" style={{ color: GOLD }} />
           <span className="text-[10px] font-black tracking-[0.3em] uppercase" style={{ color: GOLD }}>
             Youth & Sports Development
@@ -134,7 +135,7 @@ function Hero() {
           style={{ fontFamily: "'Playfair Display', serif", color: "rgba(255,255,255,0.97)" }}>
           Empowering Youth,{" "}
           <span style={{
-            background: `linear-gradient(135deg, ${GOLD}, #f0d060, ${GOLD})`,
+            background: `linear-gradient(135deg, ${GOLD}, #76B900, ${GOLD})`,
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
           }}>
             Championing Leadership
@@ -158,13 +159,13 @@ function Hero() {
           className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#youth-form"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm"
-            style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+            style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
             <Rocket className="w-4 h-4" />
             Register Your Profile
           </a>
           <a href="#youth-verticals"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-            style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+            style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
             <ArrowRight className="w-4 h-4" />
             Explore Programmes
           </a>
@@ -190,7 +191,7 @@ function Hero() {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, #00120B)" }} />
+        style={{ background: "linear-gradient(to bottom, transparent, #001B0D)" }} />
     </section>
   );
 }
@@ -201,8 +202,8 @@ function Hero() {
 const VERTICALS = [
   {
     icon: GraduationCap, tag: "Vertical I", title: "Youth Leadership Academy",
-    color: "rgba(212,175,55,0.07)", borderColor: "rgba(212,175,55,0.25)",
-    iconBg: "rgba(212,175,55,0.1)", iconColor: GOLD, badge: "Leadership",
+    color: "rgba(118,185,0,0.07)", borderColor: "rgba(118,185,0,0.25)",
+    iconBg: "rgba(118,185,0,0.1)", iconColor: GOLD, badge: "Leadership",
     description:
       "Structured bootcamps, civic cohort programmes, and global mentorship networks that develop young people in governance, civic responsibility, and technology ethics — building the institutional leaders communities need for the next century.",
     pillars: [
@@ -325,7 +326,7 @@ function LiveMetrics() {
   return (
     <section className="py-24 px-4 sm:px-6 relative overflow-hidden" style={{ background: EMERALD_DEEP }}>
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,55,0.05) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(118,185,0,0.05) 0%, transparent 70%)" }} />
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
           eyebrow="Programme Impact"
@@ -338,9 +339,9 @@ function LiveMetrics() {
             return (
               <FadeIn key={m.label} delay={i * 0.1}>
                 <div className="rounded-2xl p-6 text-center"
-                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.15)", backdropFilter: "blur(12px)" }}>
+                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(118,185,0,0.15)", backdropFilter: "blur(12px)" }}>
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-4"
-                    style={{ background: "rgba(212,175,55,0.1)" }}>
+                    style={{ background: "rgba(118,185,0,0.1)" }}>
                     <Icon className="w-4 h-4" style={{ color: GOLD }} />
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-1"
@@ -358,9 +359,9 @@ function LiveMetrics() {
         {/* Commitment strip */}
         <FadeIn delay={0.4} className="mt-12">
           <div className="rounded-2xl p-6 flex flex-col md:flex-row items-center gap-5"
-            style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.18)" }}>
+            style={{ background: "rgba(118,185,0,0.04)", border: "1px solid rgba(118,185,0,0.18)" }}>
             <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(212,175,55,0.12)" }}>
+              style={{ background: "rgba(118,185,0,0.12)" }}>
               <Flame className="w-6 h-6" style={{ color: GOLD }} />
             </div>
             <div className="text-center md:text-left">
@@ -416,13 +417,13 @@ function YouthProfileCard({ youthHash }: { youthHash: string }) {
       className="rounded-2xl p-7"
       style={{
         background: "linear-gradient(135deg, rgba(0,18,11,0.92) 0%, rgba(0,30,18,0.88) 100%)",
-        border: "1px solid rgba(212,175,55,0.35)", backdropFilter: "blur(24px)",
-        boxShadow: "0 0 60px rgba(212,175,55,0.08), inset 0 1px 0 rgba(212,175,55,0.15)",
+        border: "1px solid rgba(118,185,0,0.35)", backdropFilter: "blur(24px)",
+        boxShadow: "0 0 60px rgba(118,185,0,0.08), inset 0 1px 0 rgba(118,185,0,0.15)",
       }}>
 
       <div className="text-center mb-7">
         <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-4"
-          style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.3)" }}>
+          style={{ background: "rgba(118,185,0,0.1)", border: "1px solid rgba(118,185,0,0.3)" }}>
           <Trophy className="w-3 h-3" style={{ color: GOLD }} />
           <span className="text-xs font-black tracking-[0.25em] uppercase" style={{ color: GOLD }}>
             Youth Profile Hash Issued
@@ -446,7 +447,7 @@ function YouthProfileCard({ youthHash }: { youthHash: string }) {
         </div>
         <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
           <motion.div className="h-full rounded-full"
-            style={{ background: `linear-gradient(to right, #b8860b, ${GOLD})` }}
+            style={{ background: `linear-gradient(to right, #76B900, ${GOLD})` }}
             initial={{ width: "0%" }} animate={{ width: `${syncPct}%` }}
             transition={{ duration: 0.1 }} />
         </div>
@@ -455,9 +456,9 @@ function YouthProfileCard({ youthHash }: { youthHash: string }) {
       {/* 4-stage tracker */}
       <div className="relative mb-6">
         <div className="absolute top-5 left-[calc(12.5%)] right-[calc(12.5%)] h-px"
-          style={{ background: "rgba(212,175,55,0.15)" }} />
+          style={{ background: "rgba(118,185,0,0.15)" }} />
         <motion.div className="absolute top-5 left-[calc(12.5%)] h-px"
-          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(212,175,55,0.4))` }}
+          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(118,185,0,0.4))` }}
           initial={{ width: "0%" }}
           animate={{ width: activeStage >= EVAL_STAGES.length - 1 ? "75%" : `${(activeStage / (EVAL_STAGES.length - 1)) * 75}%` }}
           transition={{ duration: 0.7, ease: "easeOut" }} />
@@ -471,7 +472,7 @@ function YouthProfileCard({ youthHash }: { youthHash: string }) {
                 <div className="relative">
                   <motion.div className="w-10 h-10 rounded-full flex items-center justify-center relative z-10"
                     animate={{
-                      background: isActive ? `linear-gradient(135deg, #b8860b, ${GOLD})` : "rgba(255,255,255,0.05)",
+                      background: isActive ? `linear-gradient(135deg, #76B900, ${GOLD})` : "rgba(255,255,255,0.05)",
                       borderColor: isActive ? GOLD : "rgba(255,255,255,0.1)",
                     }}
                     style={{ border: "2px solid" }} transition={{ duration: 0.4 }}>
@@ -499,7 +500,7 @@ function YouthProfileCard({ youthHash }: { youthHash: string }) {
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.4 }}
           className="rounded-xl p-4 text-center"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}>
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}>
           <p className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>
             {activeStage === 0 && "✦ Your youth profile has been securely registered. Our programme team will review your submission within 48 hours."}
             {activeStage === 1 && "✦ Our scouts and programme leads are assessing your talent profile, specialisation, and development potential."}
@@ -563,7 +564,7 @@ function YouthForm() {
         <YouthProfileCard youthHash={youthHash} />
         <div className="mt-6 text-center">
           <button onClick={reset} className="text-sm font-medium underline"
-            style={{ color: "rgba(212,175,55,0.6)" }}>Register another profile</button>
+            style={{ color: "rgba(118,185,0,0.6)" }}>Register another profile</button>
         </div>
       </div>
     );
@@ -574,13 +575,13 @@ function YouthForm() {
       <form onSubmit={handleSubmit} className="rounded-2xl p-7 md:p-10 space-y-5"
         style={{
           background: "linear-gradient(135deg, rgba(0,18,11,0.85) 0%, rgba(0,25,15,0.80) 100%)",
-          border: "1px solid rgba(212,175,55,0.2)", backdropFilter: "blur(16px)",
-          boxShadow: "inset 0 1px 0 rgba(212,175,55,0.08)",
+          border: "1px solid rgba(118,185,0,0.2)", backdropFilter: "blur(16px)",
+          boxShadow: "inset 0 1px 0 rgba(118,185,0,0.08)",
         }}>
 
         {/* Notice */}
         <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}>
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}>
           <Lock className="w-3.5 h-3.5 flex-shrink-0" style={{ color: GOLD }} />
           <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
             All profiles are confidential and reviewed only by verified programme coordinators.
@@ -594,10 +595,10 @@ function YouthForm() {
               Full Name <span style={{ color: GOLD }}>*</span>
             </Label>
             <div className="relative">
-              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
               <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your full name" className="h-11 rounded-xl text-sm pl-10"
-                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
             </div>
           </div>
           <div className="space-y-2">
@@ -607,7 +608,7 @@ function YouthForm() {
             <Input type="number" min="10" max="35" value={form.age}
               onChange={(e) => setForm({ ...form, age: e.target.value })}
               placeholder="e.g. 19" className="h-11 rounded-xl text-sm"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </div>
         </div>
 
@@ -624,8 +625,8 @@ function YouthForm() {
                   onClick={() => setForm({ ...form, category: c.value, specialization: "" })}
                   className="px-3 py-3.5 rounded-xl text-xs font-semibold flex flex-col items-center gap-2 transition-all"
                   style={{
-                    background: form.category === c.value ? "rgba(212,175,55,0.15)" : "rgba(0,0,0,0.3)",
-                    border: form.category === c.value ? `1px solid ${GOLD}` : "1px solid rgba(212,175,55,0.12)",
+                    background: form.category === c.value ? "rgba(118,185,0,0.15)" : "rgba(0,0,0,0.3)",
+                    border: form.category === c.value ? `1px solid ${GOLD}` : "1px solid rgba(118,185,0,0.12)",
                     color: form.category === c.value ? GOLD : "rgba(255,255,255,0.5)",
                   }}>
                   <CIcon className="w-4 h-4" />
@@ -649,8 +650,8 @@ function YouthForm() {
                   onClick={() => setForm({ ...form, specialization: s.value })}
                   className="px-3 py-2.5 rounded-xl text-xs font-medium text-left transition-all"
                   style={{
-                    background: form.specialization === s.value ? "rgba(212,175,55,0.15)" : "rgba(0,0,0,0.3)",
-                    border: form.specialization === s.value ? `1px solid ${GOLD}` : "1px solid rgba(212,175,55,0.12)",
+                    background: form.specialization === s.value ? "rgba(118,185,0,0.15)" : "rgba(0,0,0,0.3)",
+                    border: form.specialization === s.value ? `1px solid ${GOLD}` : "1px solid rgba(118,185,0,0.12)",
                     color: form.specialization === s.value ? GOLD : "rgba(255,255,255,0.5)",
                   }}>
                   {form.specialization === s.value && <CheckCircle2 className="w-3 h-3 inline mr-1.5" style={{ color: GOLD }} />}
@@ -671,7 +672,7 @@ function YouthForm() {
             <Input value={form.specialization} onChange={(e) => setForm({ ...form, specialization: e.target.value })}
               placeholder={form.category === "leadership" ? "e.g. Public Policy, Community Organizing" : "e.g. AI, Cybersecurity, App Development"}
               className="h-11 rounded-xl text-sm"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </motion.div>
         )}
 
@@ -681,10 +682,10 @@ function YouthForm() {
             Location <span style={{ color: GOLD }}>*</span>
           </Label>
           <div className="relative">
-            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}
               placeholder="City, Country" className="h-11 rounded-xl text-sm pl-10"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </div>
         </div>
 
@@ -695,10 +696,10 @@ function YouthForm() {
               Email <span style={{ color: GOLD }}>*</span>
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
               <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="your@email.com" className="h-11 rounded-xl text-sm pl-10"
-                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
             </div>
           </div>
           <div className="space-y-2">
@@ -706,10 +707,10 @@ function YouthForm() {
               Phone <span className="normal-case font-normal" style={{ color: "rgba(255,255,255,0.35)" }}>(Optional)</span>
             </Label>
             <div className="relative">
-              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
               <Input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="+92 300 000 0000" className="h-11 rounded-xl text-sm pl-10"
-                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
             </div>
           </div>
         </div>
@@ -721,11 +722,11 @@ function YouthForm() {
             <span className="normal-case font-normal" style={{ color: "rgba(255,255,255,0.35)" }}>(Optional)</span>
           </Label>
           <div className="relative">
-            <Link2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <Link2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <Input value={form.portfolio} onChange={(e) => setForm({ ...form, portfolio: e.target.value })}
               placeholder="YouTube highlight reel, LinkedIn, GitHub, or personal site URL"
               className="h-11 rounded-xl text-sm pl-10"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </div>
           <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.3)" }}>
             Athletes: link a match highlight or training video · Leaders: LinkedIn or project profile
@@ -734,7 +735,7 @@ function YouthForm() {
 
         <Button type="submit"
           className="w-full h-12 rounded-full font-bold text-sm flex items-center justify-center gap-2.5"
-          style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10", border: "none" }}>
+          style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10", border: "none" }}>
           <Rocket className="w-4 h-4" />
           Submit Youth Profile
         </Button>
@@ -765,7 +766,7 @@ function SportsZones() {
           {ZONES.map((z, i) => (
             <FadeIn key={z.region} delay={i * 0.08}>
               <div className="rounded-xl p-5"
-                style={{ background: "rgba(0,18,11,0.7)", border: "1px solid rgba(212,175,55,0.15)" }}>
+                style={{ background: "rgba(0,18,11,0.7)", border: "1px solid rgba(118,185,0,0.15)" }}>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 rounded-full" style={{ background: GOLD }} />
                   <span className="text-sm font-bold" style={{ color: "rgba(255,255,255,0.9)" }}>{z.region}</span>
@@ -787,14 +788,14 @@ function CtaBand() {
   return (
     <FadeIn>
       <section className="py-20 px-4 sm:px-6"
-        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(212,175,55,0.1)" }}>
+        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(118,185,0,0.1)" }}>
         <div className="max-w-4xl mx-auto rounded-3xl p-10 md:p-14 text-center relative overflow-hidden"
           style={{
-            background: "linear-gradient(135deg, rgba(212,175,55,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(212,175,55,0.04) 100%)",
-            border: "1px solid rgba(212,175,55,0.2)", backdropFilter: "blur(16px)",
+            background: "linear-gradient(135deg, rgba(118,185,0,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(118,185,0,0.04) 100%)",
+            border: "1px solid rgba(118,185,0,0.2)", backdropFilter: "blur(16px)",
           }}>
           <div className="absolute inset-0 pointer-events-none rounded-3xl"
-            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 70%)" }} />
+            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(118,185,0,0.06) 0%, transparent 70%)" }} />
           <div className="relative z-10">
             <Trophy className="w-10 h-10 mx-auto mb-5" style={{ color: GOLD }} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4"
@@ -810,13 +811,13 @@ function CtaBand() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="#youth-form"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm"
-                style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+                style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
                 <Rocket className="w-4 h-4" />
                 Register Your Profile
               </a>
               <a href="/economic-innovation-grants"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-                style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+                style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
                 <Dumbbell className="w-4 h-4" style={{ color: GOLD }} />
                 Explore Grants
               </a>
@@ -832,6 +833,8 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function YouthSportsDevelopment() {
+  useServiceSeo({ slug: "youth-sports-development", title: "Youth & Sports Development | Orakzai Foundation", description: "Youth mentorship, sports development and constructive recreational pathways for the next generation of Orakzai communities.", keywords: "Orakzai youth development, sports, mentorship, youth programs", serviceType: "Youth development and sports programming" });
+
   return (
     <MainLayout>
       <Hero />

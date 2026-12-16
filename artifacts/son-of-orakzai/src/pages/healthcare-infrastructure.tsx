@@ -1,3 +1,4 @@
+import { useServiceSeo } from "@/lib/service-seo";
 import { useRef, useState, useEffect } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -14,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
-const GOLD = "#D4AF37";
-const EMERALD_DEEP = "#00120B";
+const GOLD = "#76B900";
+const EMERALD_DEEP = "#001B0D";
 
 /* ══════════════════════════════════════════════
    UTILITIES
@@ -89,7 +90,7 @@ function Hero() {
       {/* Radial glows — red-tinted for medical urgency, constrained to gold palette */}
       <div className="absolute inset-0 pointer-events-none" style={{
         background:
-          "radial-gradient(ellipse 65% 50% at 50% 20%, rgba(212,175,55,0.06) 0%, transparent 65%)," +
+          "radial-gradient(ellipse 65% 50% at 50% 20%, rgba(118,185,0,0.06) 0%, transparent 65%)," +
           "radial-gradient(ellipse 45% 55% at 10% 80%, rgba(0,90,50,0.12) 0%, transparent 55%)," +
           "radial-gradient(ellipse 45% 55% at 90% 80%, rgba(0,90,50,0.12) 0%, transparent 55%)",
       }} />
@@ -98,8 +99,8 @@ function Hero() {
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.025]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(212,175,55,0.8) 1px, transparent 1px), " +
-            "linear-gradient(90deg, rgba(212,175,55,0.8) 1px, transparent 1px)",
+            "linear-gradient(rgba(118,185,0,0.8) 1px, transparent 1px), " +
+            "linear-gradient(90deg, rgba(118,185,0,0.8) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
         }} />
 
@@ -124,7 +125,7 @@ function Hero() {
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="inline-flex items-center gap-2 rounded-full px-5 py-2 mb-8"
-          style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.3)" }}>
+          style={{ background: "rgba(118,185,0,0.08)", border: "1px solid rgba(118,185,0,0.3)" }}>
           <Heart className="w-3.5 h-3.5" style={{ color: GOLD }} />
           <span className="text-[10px] font-black tracking-[0.3em] uppercase" style={{ color: GOLD }}>
             Healthcare Infrastructure & Access
@@ -138,7 +139,7 @@ function Hero() {
           style={{ fontFamily: "'Playfair Display', serif", color: "rgba(255,255,255,0.97)" }}>
           Preserving Health,{" "}
           <span style={{
-            background: `linear-gradient(135deg, ${GOLD}, #f0d060, ${GOLD})`,
+            background: `linear-gradient(135deg, ${GOLD}, #76B900, ${GOLD})`,
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
           }}>
             Advancing Care
@@ -162,13 +163,13 @@ function Hero() {
           className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#healthcare-form"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm"
-            style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+            style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
             <BriefcaseMedical className="w-4 h-4" />
             Submit a Medical Case
           </a>
           <a href="#health-verticals"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-            style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+            style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
             <ArrowRight className="w-4 h-4" />
             Our Programmes
           </a>
@@ -198,7 +199,7 @@ function Hero() {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, #00120B)" }} />
+        style={{ background: "linear-gradient(to bottom, transparent, #001B0D)" }} />
     </section>
   );
 }
@@ -209,8 +210,8 @@ function Hero() {
 const VERTICALS = [
   {
     icon: MonitorSmartphone, tag: "Vertical I", title: "Digital Telehealth Network",
-    color: "rgba(212,175,55,0.07)", borderColor: "rgba(212,175,55,0.25)",
-    iconBg: "rgba(212,175,55,0.1)", iconColor: GOLD,
+    color: "rgba(118,185,0,0.07)", borderColor: "rgba(118,185,0,0.25)",
+    iconBg: "rgba(118,185,0,0.1)", iconColor: GOLD,
     badge: "Live Portal",
     description:
       "A live integration portal connecting remote and marginalized patients with board-certified medical practitioners and specialists for free virtual consultations — removing geography as a barrier to quality healthcare.",
@@ -340,7 +341,7 @@ function HealthMetrics() {
     <section className="py-24 px-4 sm:px-6 relative overflow-hidden"
       style={{ background: EMERALD_DEEP }}>
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,55,0.05) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(118,185,0,0.05) 0%, transparent 70%)" }} />
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
           eyebrow="Programme Impact"
@@ -353,9 +354,9 @@ function HealthMetrics() {
             return (
               <FadeIn key={m.label} delay={i * 0.1}>
                 <div className="rounded-2xl p-6 text-center"
-                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.15)", backdropFilter: "blur(12px)" }}>
+                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(118,185,0,0.15)", backdropFilter: "blur(12px)" }}>
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-4"
-                    style={{ background: "rgba(212,175,55,0.1)" }}>
+                    style={{ background: "rgba(118,185,0,0.1)" }}>
                     <Icon className="w-4 h-4" style={{ color: GOLD }} />
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-1"
@@ -373,9 +374,9 @@ function HealthMetrics() {
         {/* Privacy assurance strip */}
         <FadeIn delay={0.4} className="mt-12">
           <div className="rounded-2xl p-6 flex flex-col md:flex-row items-center gap-5"
-            style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.18)" }}>
+            style={{ background: "rgba(118,185,0,0.04)", border: "1px solid rgba(118,185,0,0.18)" }}>
             <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(212,175,55,0.12)" }}>
+              style={{ background: "rgba(118,185,0,0.12)" }}>
               <Lock className="w-6 h-6" style={{ color: GOLD }} />
             </div>
             <div className="text-center md:text-left">
@@ -434,15 +435,15 @@ function MedCaseCard({ caseHash }: { caseHash: string }) {
       className="rounded-2xl p-7"
       style={{
         background: "linear-gradient(135deg, rgba(0,18,11,0.92) 0%, rgba(0,30,18,0.88) 100%)",
-        border: "1px solid rgba(212,175,55,0.35)",
+        border: "1px solid rgba(118,185,0,0.35)",
         backdropFilter: "blur(24px)",
-        boxShadow: "0 0 60px rgba(212,175,55,0.08), inset 0 1px 0 rgba(212,175,55,0.15)",
+        boxShadow: "0 0 60px rgba(118,185,0,0.08), inset 0 1px 0 rgba(118,185,0,0.15)",
       }}>
 
       {/* Header */}
       <div className="text-center mb-7">
         <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-4"
-          style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.3)" }}>
+          style={{ background: "rgba(118,185,0,0.1)", border: "1px solid rgba(118,185,0,0.3)" }}>
           <Heart className="w-3 h-3" style={{ color: GOLD }} />
           <span className="text-xs font-black tracking-[0.25em] uppercase" style={{ color: GOLD }}>
             Medical Case Reference Issued
@@ -468,7 +469,7 @@ function MedCaseCard({ caseHash }: { caseHash: string }) {
         </div>
         <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
           <motion.div className="h-full rounded-full"
-            style={{ background: `linear-gradient(to right, #b8860b, ${GOLD})` }}
+            style={{ background: `linear-gradient(to right, #76B900, ${GOLD})` }}
             initial={{ width: "0%" }}
             animate={{ width: `${syncPct}%` }}
             transition={{ duration: 0.1 }} />
@@ -478,9 +479,9 @@ function MedCaseCard({ caseHash }: { caseHash: string }) {
       {/* Stage nodes */}
       <div className="relative mb-6">
         <div className="absolute top-5 left-[calc(12.5%)] right-[calc(12.5%)] h-px"
-          style={{ background: "rgba(212,175,55,0.15)" }} />
+          style={{ background: "rgba(118,185,0,0.15)" }} />
         <motion.div className="absolute top-5 left-[calc(12.5%)] h-px"
-          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(212,175,55,0.4))` }}
+          style={{ background: `linear-gradient(to right, ${GOLD}, rgba(118,185,0,0.4))` }}
           initial={{ width: "0%" }}
           animate={{ width: activeStage >= CASE_STAGES.length - 1 ? "75%" : `${(activeStage / (CASE_STAGES.length - 1)) * 75}%` }}
           transition={{ duration: 0.7, ease: "easeOut" }} />
@@ -495,7 +496,7 @@ function MedCaseCard({ caseHash }: { caseHash: string }) {
                 <div className="relative">
                   <motion.div className="w-10 h-10 rounded-full flex items-center justify-center relative z-10"
                     animate={{
-                      background: isActive ? `linear-gradient(135deg, #b8860b, ${GOLD})` : "rgba(255,255,255,0.05)",
+                      background: isActive ? `linear-gradient(135deg, #76B900, ${GOLD})` : "rgba(255,255,255,0.05)",
                       borderColor: isActive ? GOLD : "rgba(255,255,255,0.1)",
                     }}
                     style={{ border: "2px solid" }} transition={{ duration: 0.4 }}>
@@ -524,7 +525,7 @@ function MedCaseCard({ caseHash }: { caseHash: string }) {
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.4 }}
           className="rounded-xl p-4 text-center"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}>
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}>
           <p className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>
             {activeStage === 0 && "✦ Your case has been securely registered. Our medical intake team will review your submission within 24 hours."}
             {activeStage === 1 && "✦ A verified clinical specialist is evaluating your case and medical documentation."}
@@ -576,7 +577,7 @@ function HealthcareForm() {
         <MedCaseCard caseHash={caseHash} />
         <div className="mt-6 text-center">
           <button onClick={() => { setSubmitted(false); setForm({ name: "", condition: "", assistanceType: "", location: "", email: "", phone: "", notes: "" }); setFileName(""); }}
-            className="text-sm font-medium underline" style={{ color: "rgba(212,175,55,0.6)" }}>
+            className="text-sm font-medium underline" style={{ color: "rgba(118,185,0,0.6)" }}>
             Submit another case
           </button>
         </div>
@@ -589,14 +590,14 @@ function HealthcareForm() {
       <form onSubmit={handleSubmit} className="rounded-2xl p-7 md:p-10 space-y-5"
         style={{
           background: "linear-gradient(135deg, rgba(0,18,11,0.85) 0%, rgba(0,25,15,0.80) 100%)",
-          border: "1px solid rgba(212,175,55,0.2)",
+          border: "1px solid rgba(118,185,0,0.2)",
           backdropFilter: "blur(16px)",
-          boxShadow: "inset 0 1px 0 rgba(212,175,55,0.08)",
+          boxShadow: "inset 0 1px 0 rgba(118,185,0,0.08)",
         }}>
 
         {/* Confidentiality notice */}
         <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl"
-          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.15)" }}>
+          style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.15)" }}>
           <Lock className="w-3.5 h-3.5 flex-shrink-0" style={{ color: GOLD }} />
           <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
             All patient information is handled under strict medical confidentiality — never shared, never sold.
@@ -609,11 +610,11 @@ function HealthcareForm() {
             Patient Full Name <span style={{ color: GOLD }}>*</span>
           </Label>
           <div className="relative">
-            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Full legal name of the patient"
               className="h-11 rounded-xl text-sm pl-10"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </div>
         </div>
 
@@ -623,12 +624,12 @@ function HealthcareForm() {
             Nature of Medical Condition / Urgency <span style={{ color: GOLD }}>*</span>
           </Label>
           <div className="relative">
-            <HeartPulse className="absolute left-3.5 top-3.5 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <HeartPulse className="absolute left-3.5 top-3.5 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <textarea value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })}
               placeholder="Describe the medical condition, symptoms, diagnosis (if known), and level of urgency..."
               rows={3}
               className="w-full rounded-xl p-3.5 pl-10 text-sm resize-none"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)", outline: "none", fontFamily: "inherit" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)", outline: "none", fontFamily: "inherit" }} />
           </div>
         </div>
 
@@ -645,8 +646,8 @@ function HealthcareForm() {
                   onClick={() => setForm({ ...form, assistanceType: at.value })}
                   className="px-3 py-3 rounded-xl text-left text-xs font-medium transition-all flex items-center gap-2"
                   style={{
-                    background: form.assistanceType === at.value ? "rgba(212,175,55,0.15)" : "rgba(0,0,0,0.3)",
-                    border: form.assistanceType === at.value ? `1px solid ${GOLD}` : "1px solid rgba(212,175,55,0.12)",
+                    background: form.assistanceType === at.value ? "rgba(118,185,0,0.15)" : "rgba(0,0,0,0.3)",
+                    border: form.assistanceType === at.value ? `1px solid ${GOLD}` : "1px solid rgba(118,185,0,0.12)",
                     color: form.assistanceType === at.value ? GOLD : "rgba(255,255,255,0.55)",
                   }}>
                   <AIcon className="w-3.5 h-3.5 flex-shrink-0" />
@@ -663,11 +664,11 @@ function HealthcareForm() {
             Location <span style={{ color: GOLD }}>*</span>
           </Label>
           <div className="relative">
-            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
             <Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}
               placeholder="City, Country — or describe area if rural"
               className="h-11 rounded-xl text-sm pl-10"
-              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+              style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
           </div>
         </div>
 
@@ -678,10 +679,10 @@ function HealthcareForm() {
               Email <span style={{ color: GOLD }}>*</span>
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
               <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="contact@email.com" className="h-11 rounded-xl text-sm pl-10"
-                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
             </div>
           </div>
           <div className="space-y-2">
@@ -690,10 +691,10 @@ function HealthcareForm() {
               <span className="normal-case font-normal" style={{ color: "rgba(255,255,255,0.35)" }}>(Optional)</span>
             </Label>
             <div className="relative">
-              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(212,175,55,0.5)" }} />
+              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "rgba(118,185,0,0.5)" }} />
               <Input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="+1 555 000 0000" className="h-11 rounded-xl text-sm pl-10"
-                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)" }} />
+                style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)" }} />
             </div>
           </div>
         </div>
@@ -705,11 +706,11 @@ function HealthcareForm() {
             <span className="normal-case font-normal" style={{ color: "rgba(255,255,255,0.35)" }}>(Optional)</span>
           </Label>
           <label className="flex items-center gap-3 p-4 rounded-xl cursor-pointer transition-all"
-            style={{ background: "rgba(0,0,0,0.3)", border: "1px dashed rgba(212,175,55,0.25)" }}>
+            style={{ background: "rgba(0,0,0,0.3)", border: "1px dashed rgba(118,185,0,0.25)" }}>
             <input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
               onChange={(e) => setFileName(e.target.files?.[0]?.name || "")} />
             <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(212,175,55,0.1)" }}>
+              style={{ background: "rgba(118,185,0,0.1)" }}>
               <Upload className="w-3.5 h-3.5" style={{ color: GOLD }} />
             </div>
             <div>
@@ -734,13 +735,13 @@ function HealthcareForm() {
             placeholder="Any additional context — family circumstances, prior treatment attempts, specialist referrals..."
             rows={2}
             className="w-full rounded-xl p-3.5 text-sm resize-none"
-            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.18)", color: "rgba(255,255,255,0.9)", outline: "none", fontFamily: "inherit" }} />
+            style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.18)", color: "rgba(255,255,255,0.9)", outline: "none", fontFamily: "inherit" }} />
         </div>
 
         {/* Submit */}
         <Button type="submit"
           className="w-full h-12 rounded-full font-bold text-sm flex items-center justify-center gap-2.5"
-          style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10", border: "none" }}>
+          style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10", border: "none" }}>
           <HeartPulse className="w-4 h-4" />
           Register Medical Case
         </Button>
@@ -771,7 +772,7 @@ function PartnerNetwork() {
           {PARTNERS.map((p, i) => (
             <FadeIn key={p.region} delay={i * 0.08}>
               <div className="rounded-xl p-5"
-                style={{ background: "rgba(0,18,11,0.7)", border: "1px solid rgba(212,175,55,0.15)" }}>
+                style={{ background: "rgba(0,18,11,0.7)", border: "1px solid rgba(118,185,0,0.15)" }}>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 rounded-full" style={{ background: GOLD }} />
                   <span className="text-sm font-bold" style={{ color: "rgba(255,255,255,0.9)" }}>{p.region}</span>
@@ -793,15 +794,15 @@ function CtaBand() {
   return (
     <FadeIn>
       <section className="py-20 px-4 sm:px-6"
-        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(212,175,55,0.1)" }}>
+        style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(118,185,0,0.1)" }}>
         <div className="max-w-4xl mx-auto rounded-3xl p-10 md:p-14 text-center relative overflow-hidden"
           style={{
-            background: "linear-gradient(135deg, rgba(212,175,55,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(212,175,55,0.04) 100%)",
-            border: "1px solid rgba(212,175,55,0.2)",
+            background: "linear-gradient(135deg, rgba(118,185,0,0.07) 0%, rgba(0,40,22,0.6) 50%, rgba(118,185,0,0.04) 100%)",
+            border: "1px solid rgba(118,185,0,0.2)",
             backdropFilter: "blur(16px)",
           }}>
           <div className="absolute inset-0 pointer-events-none rounded-3xl"
-            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 70%)" }} />
+            style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(118,185,0,0.06) 0%, transparent 70%)" }} />
           <div className="relative z-10">
             <Heart className="w-10 h-10 mx-auto mb-5" style={{ color: GOLD }} />
             <h2 className="text-3xl md:text-4xl font-bold mb-4"
@@ -817,13 +818,13 @@ function CtaBand() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="#healthcare-form"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm"
-                style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+                style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
                 <BriefcaseMedical className="w-4 h-4" />
                 Submit a Case Now
               </a>
               <a href="/emergency-ambulance"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-                style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+                style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
                 <Ambulance className="w-4 h-4" style={{ color: GOLD }} />
                 Emergency Ambulance
               </a>
@@ -839,6 +840,8 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function HealthcareInfrastructure() {
+  useServiceSeo({ slug: "healthcare-infrastructure", title: "Healthcare Infrastructure & Access | Orakzai Foundation", description: "Healthcare access, preventive care and infrastructure priorities for underserved Orakzai communities and remote regions.", keywords: "Orakzai healthcare, medical access, preventive care, health infrastructure", serviceType: "Healthcare access and infrastructure" });
+
   return (
     <MainLayout>
       <Hero />

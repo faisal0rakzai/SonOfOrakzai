@@ -1,3 +1,4 @@
+import { useServiceSeo } from "@/lib/service-seo";
 import { useRef, useState, useEffect } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -14,8 +15,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
 /* ── Brand tokens ── */
-const GOLD = "#D4AF37";
-const EMERALD_DEEP = "#00120B";
+const GOLD = "#76B900";
+const EMERALD_DEEP = "#001B0D";
 
 /* ══════════════════════════════════════════════
    UTILITIES
@@ -70,7 +71,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
   return (
     <div
       className="flex items-center justify-between rounded-xl px-4 py-3 gap-3"
-      style={{ background: "rgba(0,0,0,0.38)", border: "1px solid rgba(212,175,55,0.18)" }}
+      style={{ background: "rgba(0,0,0,0.38)", border: "1px solid rgba(118,185,0,0.18)" }}
     >
       <div className="min-w-0">
         <p className="text-[10px] uppercase tracking-widest mb-0.5" style={{ color: "rgba(255,255,255,0.38)" }}>{label}</p>
@@ -79,7 +80,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
       <button
         type="button"
         onClick={() => { navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
-        style={{ color: copied ? "#4ade80" : "rgba(212,175,55,0.7)" }}
+        style={{ color: copied ? "#4ade80" : "rgba(118,185,0,0.7)" }}
         title="Copy"
         className="flex-shrink-0 transition-colors"
       >
@@ -105,7 +106,7 @@ function Hero() {
         {/* Top-left gold radial */}
         <div
           className="absolute -top-24 -left-24 w-[750px] h-[750px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(212,175,55,0.07) 0%, transparent 68%)", filter: "blur(70px)" }}
+          style={{ background: "radial-gradient(circle, rgba(118,185,0,0.07) 0%, transparent 68%)", filter: "blur(70px)" }}
         />
         {/* Bottom-right emerald */}
         <div
@@ -116,20 +117,20 @@ function Hero() {
         <div
           className="absolute inset-0 opacity-[0.025]"
           style={{
-            backgroundImage: "linear-gradient(rgba(212,175,55,1) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,1) 1px, transparent 1px)",
+            backgroundImage: "linear-gradient(rgba(118,185,0,1) 1px, transparent 1px), linear-gradient(90deg, rgba(118,185,0,1) 1px, transparent 1px)",
             backgroundSize: "72px 72px",
           }}
         />
         {/* Decorative mortarboard / compass SVG watermark */}
         <svg className="absolute right-10 bottom-6 opacity-[0.04] hidden lg:block" width="360" height="360" viewBox="0 0 100 100" fill="none">
-          <polygon points="50,10 90,32 50,54 10,32" stroke="#D4AF37" strokeWidth="1.4" />
-          <line x1="50" y1="54" x2="50" y2="76" stroke="#D4AF37" strokeWidth="1.4" />
-          <line x1="90" y1="32" x2="90" y2="58" stroke="#D4AF37" strokeWidth="1.4" />
-          <path d="M80 58 Q90 68 90 78 Q90 88 80 88 Q70 88 70 78 Q70 68 80 58 Z" stroke="#D4AF37" strokeWidth="1.2" />
-          <line x1="38" y1="76" x2="62" y2="76" stroke="#D4AF37" strokeWidth="1.4" />
-          <circle cx="50" cy="80" r="5" stroke="#D4AF37" strokeWidth="1.2" />
+          <polygon points="50,10 90,32 50,54 10,32" stroke="#76B900" strokeWidth="1.4" />
+          <line x1="50" y1="54" x2="50" y2="76" stroke="#76B900" strokeWidth="1.4" />
+          <line x1="90" y1="32" x2="90" y2="58" stroke="#76B900" strokeWidth="1.4" />
+          <path d="M80 58 Q90 68 90 78 Q90 88 80 88 Q70 88 70 78 Q70 68 80 58 Z" stroke="#76B900" strokeWidth="1.2" />
+          <line x1="38" y1="76" x2="62" y2="76" stroke="#76B900" strokeWidth="1.4" />
+          <circle cx="50" cy="80" r="5" stroke="#76B900" strokeWidth="1.2" />
           {/* Orbital ring */}
-          <circle cx="50" cy="50" r="38" stroke="#D4AF37" strokeWidth="0.6" strokeDasharray="4 6" />
+          <circle cx="50" cy="50" r="38" stroke="#76B900" strokeWidth="0.6" strokeDasharray="4 6" />
         </svg>
       </div>
 
@@ -138,7 +139,7 @@ function Hero() {
           {/* Eyebrow pill */}
           <div
             className="inline-flex items-center gap-3 mb-8 px-5 py-2.5 rounded-full"
-            style={{ border: "1px solid rgba(212,175,55,0.35)", background: "rgba(212,175,55,0.06)", backdropFilter: "blur(12px)" }}
+            style={{ border: "1px solid rgba(118,185,0,0.35)", background: "rgba(118,185,0,0.06)", backdropFilter: "blur(12px)" }}
           >
             <GraduationCap className="w-4 h-4 flex-shrink-0" style={{ color: GOLD }} />
             <span className="text-[10px] sm:text-[11px] font-black tracking-[0.32em] uppercase" style={{ color: GOLD }}>
@@ -159,11 +160,11 @@ function Hero() {
             <br />
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 40%, #F3E5AB 70%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 40%, #D9F2A6 70%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
-                filter: "drop-shadow(0 0 28px rgba(212,175,55,0.4))",
+                filter: "drop-shadow(0 0 28px rgba(118,185,0,0.4))",
               }}
             >
               Borderless Futures
@@ -202,7 +203,7 @@ function Hero() {
               <div
                 key={pill.label}
                 className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full"
-                style={{ background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.28)", backdropFilter: "blur(10px)" }}
+                style={{ background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.28)", backdropFilter: "blur(10px)" }}
               >
                 <pill.icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: GOLD }} />
                 <span className="text-[11px] font-semibold tracking-wide" style={{ color: "rgba(255,255,255,0.72)" }}>{pill.label}</span>
@@ -227,7 +228,7 @@ const METRICS = [
 
 function ImpactCounters() {
   return (
-    <section className="relative py-16" style={{ background: "#010e07", borderTop: "1px solid rgba(212,175,55,0.1)" }}>
+    <section className="relative py-16" style={{ background: "#010e07", borderTop: "1px solid rgba(118,185,0,0.1)" }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {METRICS.map((m, i) => {
@@ -236,11 +237,11 @@ function ImpactCounters() {
               <FadeIn key={m.label} delay={i * 0.1}>
                 <div
                   className="relative rounded-2xl p-5 sm:p-7 text-center flex flex-col items-center gap-3 transition-all duration-300 hover:-translate-y-1"
-                  style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.15)", backdropFilter: "blur(16px)" }}
+                  style={{ background: "rgba(118,185,0,0.04)", border: "1px solid rgba(118,185,0,0.15)", backdropFilter: "blur(16px)" }}
                 >
                   <div
                     className="w-11 h-11 rounded-xl flex items-center justify-center"
-                    style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.25)" }}
+                    style={{ background: "rgba(118,185,0,0.1)", border: "1px solid rgba(118,185,0,0.25)" }}
                   >
                     <Icon className="w-5 h-5" style={{ color: GOLD }} />
                   </div>
@@ -248,7 +249,7 @@ function ImpactCounters() {
                     className="text-3xl sm:text-4xl font-black"
                     style={{
                       fontFamily: "'Playfair Display', serif",
-                      background: `linear-gradient(135deg, #b8860b, ${GOLD}, #F3E5AB)`,
+                      background: `linear-gradient(135deg, #76B900, ${GOLD}, #D9F2A6)`,
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
@@ -339,7 +340,7 @@ function ProgramCard({ prog, index }: { prog: (typeof PROGRAMS)[0]; index: numbe
         style={{
           background: "linear-gradient(160deg, rgba(6,55,36,0.6) 0%, rgba(1,18,11,0.88) 100%)",
           backdropFilter: "blur(20px)",
-          border: "1px solid rgba(212,175,55,0.14)",
+          border: "1px solid rgba(118,185,0,0.14)",
           boxShadow: "0 8px 40px rgba(0,0,0,0.35)",
         }}
       >
@@ -358,13 +359,13 @@ function ProgramCard({ prog, index }: { prog: (typeof PROGRAMS)[0]; index: numbe
         <div className="flex items-start justify-between">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-            style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.22)" }}
+            style={{ background: "rgba(118,185,0,0.08)", border: "1px solid rgba(118,185,0,0.22)" }}
           >
             <Icon className="w-6 h-6" style={{ color: GOLD }} />
           </div>
           <span
             className="text-5xl font-black leading-none select-none"
-            style={{ color: "rgba(212,175,55,0.07)", fontFamily: "'Playfair Display', serif", letterSpacing: "-0.02em" }}
+            style={{ color: "rgba(118,185,0,0.07)", fontFamily: "'Playfair Display', serif", letterSpacing: "-0.02em" }}
           >
             {prog.number}
           </span>
@@ -372,7 +373,7 @@ function ProgramCard({ prog, index }: { prog: (typeof PROGRAMS)[0]; index: numbe
 
         {/* Title block */}
         <div>
-          <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-2" style={{ color: "rgba(212,175,55,0.6)" }}>
+          <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-2" style={{ color: "rgba(118,185,0,0.6)" }}>
             {prog.subtitle}
           </p>
           <h3 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Playfair Display', serif", color: "rgba(255,255,255,0.96)" }}>
@@ -381,7 +382,7 @@ function ProgramCard({ prog, index }: { prog: (typeof PROGRAMS)[0]; index: numbe
         </div>
 
         {/* Divider */}
-        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, rgba(212,175,55,0.35), transparent)" }} />
+        <div className="h-px w-full" style={{ background: "linear-gradient(90deg, rgba(118,185,0,0.35), transparent)" }} />
 
         {/* Description */}
         <p className="text-sm leading-[1.82]" style={{ color: "rgba(255,255,255,0.58)" }}>
@@ -400,7 +401,7 @@ function ProgramCard({ prog, index }: { prog: (typeof PROGRAMS)[0]; index: numbe
 
         {/* Partner badges */}
         <div>
-          <p className="text-[10px] uppercase tracking-[0.28em] mb-2.5 font-bold" style={{ color: "rgba(212,175,55,0.45)" }}>
+          <p className="text-[10px] uppercase tracking-[0.28em] mb-2.5 font-bold" style={{ color: "rgba(118,185,0,0.45)" }}>
             Partner Programmes
           </p>
           <div className="flex flex-wrap gap-2">
@@ -408,7 +409,7 @@ function ProgramCard({ prog, index }: { prog: (typeof PROGRAMS)[0]; index: numbe
               <span
                 key={p}
                 className="text-[11px] font-semibold px-3 py-1 rounded-full"
-                style={{ background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.2)", color: "rgba(255,255,255,0.6)" }}
+                style={{ background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.2)", color: "rgba(255,255,255,0.6)" }}
               >
                 {p}
               </span>
@@ -434,13 +435,13 @@ function ProgramsSection() {
   return (
     <section
       className="relative py-20"
-      style={{ background: "linear-gradient(180deg, #00120B 0%, #010e07 50%, #00120B 100%)" }}
+      style={{ background: "linear-gradient(180deg, #001B0D 0%, #010e07 50%, #001B0D 100%)" }}
     >
       {/* Center bloom */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full"
-          style={{ background: "radial-gradient(ellipse, rgba(212,175,55,0.04) 0%, transparent 70%)", filter: "blur(90px)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(118,185,0,0.04) 0%, transparent 70%)", filter: "blur(90px)" }}
         />
       </div>
 
@@ -449,7 +450,7 @@ function ProgramsSection() {
         <FadeIn className="text-center mb-14">
           <div
             className="inline-flex items-center gap-3 mb-5 px-5 py-2 rounded-full"
-            style={{ border: "1px solid rgba(212,175,55,0.28)", background: "rgba(212,175,55,0.05)" }}
+            style={{ border: "1px solid rgba(118,185,0,0.28)", background: "rgba(118,185,0,0.05)" }}
           >
             <BookOpen className="w-3.5 h-3.5" style={{ color: GOLD }} />
             <span className="text-[10px] font-black tracking-[0.35em] uppercase" style={{ color: GOLD }}>
@@ -463,7 +464,7 @@ function ProgramsSection() {
             A Complete{" "}
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 45%, #F3E5AB 75%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 45%, #D9F2A6 75%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -583,13 +584,13 @@ function ApplicationPortal() {
     <section
       id="application-portal"
       className="relative py-20"
-      style={{ background: "linear-gradient(180deg, #00120B 0%, #010e07 100%)", borderTop: "1px solid rgba(212,175,55,0.1)" }}
+      style={{ background: "linear-gradient(180deg, #001B0D 0%, #010e07 100%)", borderTop: "1px solid rgba(118,185,0,0.1)" }}
     >
       {/* Background ornaments */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <div
           className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%)", filter: "blur(80px)" }}
+          style={{ background: "radial-gradient(circle, rgba(118,185,0,0.05) 0%, transparent 70%)", filter: "blur(80px)" }}
         />
         <div
           className="absolute top-20 right-0 w-[400px] h-[400px] rounded-full"
@@ -602,7 +603,7 @@ function ApplicationPortal() {
         <FadeIn className="text-center mb-14">
           <div
             className="inline-flex items-center gap-3 mb-5 px-5 py-2 rounded-full"
-            style={{ border: "1px solid rgba(212,175,55,0.28)", background: "rgba(212,175,55,0.05)" }}
+            style={{ border: "1px solid rgba(118,185,0,0.28)", background: "rgba(118,185,0,0.05)" }}
           >
             <BookOpen className="w-3.5 h-3.5" style={{ color: GOLD }} />
             <span className="text-[10px] font-black tracking-[0.35em] uppercase" style={{ color: GOLD }}>
@@ -616,7 +617,7 @@ function ApplicationPortal() {
             Apply Now.{" "}
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 45%, #F3E5AB 75%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 45%, #D9F2A6 75%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -638,7 +639,7 @@ function ApplicationPortal() {
               <div
                 key={b}
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
-                style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.22)" }}
+                style={{ background: "rgba(118,185,0,0.06)", border: "1px solid rgba(118,185,0,0.22)" }}
               >
                 <BadgeCheck className="w-3 h-3" style={{ color: GOLD }} />
                 <span className="text-[11px] font-semibold" style={{ color: "rgba(255,255,255,0.65)" }}>{b}</span>
@@ -653,7 +654,7 @@ function ApplicationPortal() {
             <form
               onSubmit={handleSubmit}
               className="rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-6"
-              style={{ background: "rgba(0,18,11,0.68)", border: "1px solid rgba(212,175,55,0.17)", backdropFilter: "blur(20px)" }}
+              style={{ background: "rgba(0,18,11,0.68)", border: "1px solid rgba(118,185,0,0.17)", backdropFilter: "blur(20px)" }}
             >
               <div>
                 <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "rgba(255,255,255,0.96)" }}>
@@ -672,7 +673,7 @@ function ApplicationPortal() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Zar Ali Khan Orakzai"
-                    className="bg-black/35 border-[#D4AF37]/20 text-white placeholder:text-white/30 rounded-xl"
+                    className="bg-black/35 border-[#76B900]/20 text-white placeholder:text-white/30 rounded-xl"
                   />
                 </div>
                 <div className="space-y-2">
@@ -682,7 +683,7 @@ function ApplicationPortal() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="bg-black/35 border-[#D4AF37]/20 text-white placeholder:text-white/30 rounded-xl"
+                    className="bg-black/35 border-[#76B900]/20 text-white placeholder:text-white/30 rounded-xl"
                   />
                 </div>
               </div>
@@ -695,7 +696,7 @@ function ApplicationPortal() {
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                     placeholder="e.g. Pakistan, UAE, UK…"
-                    className="bg-black/35 border-[#D4AF37]/20 text-white placeholder:text-white/30 rounded-xl"
+                    className="bg-black/35 border-[#76B900]/20 text-white placeholder:text-white/30 rounded-xl"
                   />
                 </div>
                 <div className="space-y-2">
@@ -706,13 +707,13 @@ function ApplicationPortal() {
                     className="w-full rounded-xl px-4 py-3 text-sm font-medium outline-none"
                     style={{
                       background: "rgba(0,0,0,0.4)",
-                      border: "1px solid rgba(212,175,55,0.22)",
+                      border: "1px solid rgba(118,185,0,0.22)",
                       color: discipline ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.35)",
                       appearance: "none",
                     }}
                   >
-                    <option value="" disabled style={{ background: "#00120B" }}>— Select discipline —</option>
-                    {DISCIPLINES.map((d) => <option key={d} value={d} style={{ background: "#00120B", color: "white" }}>{d}</option>)}
+                    <option value="" disabled style={{ background: "#001B0D" }}>— Select discipline —</option>
+                    {DISCIPLINES.map((d) => <option key={d} value={d} style={{ background: "#001B0D", color: "white" }}>{d}</option>)}
                   </select>
                 </div>
               </div>
@@ -727,13 +728,13 @@ function ApplicationPortal() {
                     className="w-full rounded-xl px-4 py-3 text-sm font-medium outline-none"
                     style={{
                       background: "rgba(0,0,0,0.4)",
-                      border: "1px solid rgba(212,175,55,0.22)",
+                      border: "1px solid rgba(118,185,0,0.22)",
                       color: qualification ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.35)",
                       appearance: "none",
                     }}
                   >
-                    <option value="" disabled style={{ background: "#00120B" }}>— Select level —</option>
-                    {QUALIFICATIONS.map((q) => <option key={q} value={q} style={{ background: "#00120B", color: "white" }}>{q}</option>)}
+                    <option value="" disabled style={{ background: "#001B0D" }}>— Select level —</option>
+                    {QUALIFICATIONS.map((q) => <option key={q} value={q} style={{ background: "#001B0D", color: "white" }}>{q}</option>)}
                   </select>
                 </div>
                 <div className="space-y-2">
@@ -744,13 +745,13 @@ function ApplicationPortal() {
                     className="w-full rounded-xl px-4 py-3 text-sm font-medium outline-none"
                     style={{
                       background: "rgba(0,0,0,0.4)",
-                      border: "1px solid rgba(212,175,55,0.22)",
+                      border: "1px solid rgba(118,185,0,0.22)",
                       color: targetProgram ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.35)",
                       appearance: "none",
                     }}
                   >
-                    <option value="" disabled style={{ background: "#00120B" }}>— Select program —</option>
-                    {TARGET_PROGRAMS.map((t) => <option key={t} value={t} style={{ background: "#00120B", color: "white" }}>{t}</option>)}
+                    <option value="" disabled style={{ background: "#001B0D" }}>— Select program —</option>
+                    {TARGET_PROGRAMS.map((t) => <option key={t} value={t} style={{ background: "#001B0D", color: "white" }}>{t}</option>)}
                   </select>
                 </div>
               </div>
@@ -768,7 +769,7 @@ function ApplicationPortal() {
                   className="w-full rounded-xl px-4 py-3 text-sm outline-none resize-y"
                   style={{
                     background: "rgba(0,0,0,0.4)",
-                    border: "1px solid rgba(212,175,55,0.22)",
+                    border: "1px solid rgba(118,185,0,0.22)",
                     color: "rgba(255,255,255,0.9)",
                     lineHeight: "1.75",
                     minHeight: "130px",
@@ -788,8 +789,8 @@ function ApplicationPortal() {
                   onClick={() => fileInputRef.current?.click()}
                   className="w-full flex flex-col items-center justify-center gap-3 rounded-xl py-7 transition-all hover:border-opacity-60"
                   style={{
-                    border: `2px dashed ${fileName ? "rgba(212,175,55,0.55)" : "rgba(212,175,55,0.2)"}`,
-                    background: fileName ? "rgba(212,175,55,0.06)" : "rgba(0,0,0,0.22)",
+                    border: `2px dashed ${fileName ? "rgba(118,185,0,0.55)" : "rgba(118,185,0,0.2)"}`,
+                    background: fileName ? "rgba(118,185,0,0.06)" : "rgba(0,0,0,0.22)",
                   }}
                 >
                   <Upload className="w-6 h-6" style={{ color: GOLD, opacity: 0.7 }} />
@@ -811,7 +812,7 @@ function ApplicationPortal() {
               {/* Privacy note */}
               <div
                 className="flex items-start gap-3 rounded-xl px-4 py-3"
-                style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.11)" }}
+                style={{ background: "rgba(118,185,0,0.04)", border: "1px solid rgba(118,185,0,0.11)" }}
               >
                 <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: GOLD, opacity: 0.7 }} />
                 <p className="text-[12px] leading-relaxed" style={{ color: "rgba(255,255,255,0.42)" }}>
@@ -852,7 +853,7 @@ function ApplicationPortal() {
                     style={{
                       background: "linear-gradient(135deg, #063320 0%, #01100a 60%, #063320 100%)",
                       border: `1px solid ${GOLD}`,
-                      boxShadow: "0 0 50px rgba(212,175,55,0.18), 0 20px 50px rgba(0,0,0,0.5)",
+                      boxShadow: "0 0 50px rgba(118,185,0,0.18), 0 20px 50px rgba(0,0,0,0.5)",
                     }}
                   >
                     {/* Glow orb */}
@@ -888,14 +889,14 @@ function ApplicationPortal() {
 
                     <div
                       className="relative z-10 mt-4 pt-4 flex items-center justify-between"
-                      style={{ borderTop: "1px solid rgba(212,175,55,0.2)" }}
+                      style={{ borderTop: "1px solid rgba(118,185,0,0.2)" }}
                     >
                       <span className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
                         {discipline || "Academic Application"}
                       </span>
                       <motion.div
                         className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase"
-                        style={{ background: "rgba(212,175,55,0.15)", color: GOLD }}
+                        style={{ background: "rgba(118,185,0,0.15)", color: GOLD }}
                         animate={{ opacity: [1, 0.5, 1] }}
                         transition={{ duration: 1.8, repeat: Infinity }}
                       >
@@ -907,7 +908,7 @@ function ApplicationPortal() {
                   {/* Progress timeline */}
                   <div
                     className="rounded-2xl p-5 space-y-1"
-                    style={{ background: "rgba(0,18,11,0.68)", border: "1px solid rgba(212,175,55,0.15)", backdropFilter: "blur(16px)" }}
+                    style={{ background: "rgba(0,18,11,0.68)", border: "1px solid rgba(118,185,0,0.15)", backdropFilter: "blur(16px)" }}
                   >
                     <p className="text-[11px] font-black uppercase tracking-[0.28em] mb-5" style={{ color: GOLD }}>
                       Application Processing Timeline
@@ -923,7 +924,7 @@ function ApplicationPortal() {
                           {i < TIMELINE_STEPS.length - 1 && (
                             <div
                               className="absolute left-[22px] top-10 w-[2px] h-[calc(100%-2.5rem)]"
-                              style={{ background: isComplete ? GOLD : "rgba(212,175,55,0.1)", transition: "background 0.6s ease" }}
+                              style={{ background: isComplete ? GOLD : "rgba(118,185,0,0.1)", transition: "background 0.6s ease" }}
                             />
                           )}
                           {/* Icon */}
@@ -932,9 +933,9 @@ function ApplicationPortal() {
                             transition={{ duration: 1.4, repeat: Infinity }}
                             className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10"
                             style={{
-                              background: isComplete ? GOLD : isCurrent ? "rgba(212,175,55,0.14)" : "rgba(255,255,255,0.03)",
-                              border: `1px solid ${isComplete ? GOLD : isCurrent ? "rgba(212,175,55,0.5)" : "rgba(255,255,255,0.07)"}`,
-                              boxShadow: isCurrent ? "0 0 18px rgba(212,175,55,0.28)" : "none",
+                              background: isComplete ? GOLD : isCurrent ? "rgba(118,185,0,0.14)" : "rgba(255,255,255,0.03)",
+                              border: `1px solid ${isComplete ? GOLD : isCurrent ? "rgba(118,185,0,0.5)" : "rgba(255,255,255,0.07)"}`,
+                              boxShadow: isCurrent ? "0 0 18px rgba(118,185,0,0.28)" : "none",
                             }}
                           >
                             <StepIcon className="w-5 h-5" style={{ color: isComplete ? "#04140e" : isCurrent ? GOLD : "rgba(255,255,255,0.22)" }} />
@@ -981,11 +982,11 @@ function ApplicationPortal() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   className="rounded-2xl p-6 text-center space-y-5"
-                  style={{ background: "rgba(0,18,11,0.55)", border: "1px solid rgba(212,175,55,0.12)", backdropFilter: "blur(16px)" }}
+                  style={{ background: "rgba(0,18,11,0.55)", border: "1px solid rgba(118,185,0,0.12)", backdropFilter: "blur(16px)" }}
                 >
                   <div
                     className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center"
-                    style={{ background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.2)" }}
+                    style={{ background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.2)" }}
                   >
                     <GraduationCap className="w-8 h-8" style={{ color: GOLD, opacity: 0.65 }} />
                   </div>
@@ -1010,7 +1011,7 @@ function ApplicationPortal() {
                       </div>
                     ))}
                   </div>
-                  <p className="text-[11px]" style={{ color: "rgba(212,175,55,0.48)" }}>
+                  <p className="text-[11px]" style={{ color: "rgba(118,185,0,0.48)" }}>
                     Merit-based · All nationalities welcome
                   </p>
                 </motion.div>
@@ -1037,7 +1038,7 @@ function DifferentiatorsStrip() {
   return (
     <section
       className="relative py-16"
-      style={{ background: "#010e07", borderTop: "1px solid rgba(212,175,55,0.1)", borderBottom: "1px solid rgba(212,175,55,0.1)" }}
+      style={{ background: "#010e07", borderTop: "1px solid rgba(118,185,0,0.1)", borderBottom: "1px solid rgba(118,185,0,0.1)" }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -1047,11 +1048,11 @@ function DifferentiatorsStrip() {
               <FadeIn key={d.title} delay={i * 0.1}>
                 <div
                   className="rounded-2xl p-5 flex flex-col gap-4 h-full transition-all duration-300 hover:-translate-y-1"
-                  style={{ background: "rgba(212,175,55,0.03)", border: "1px solid rgba(212,175,55,0.12)" }}
+                  style={{ background: "rgba(118,185,0,0.03)", border: "1px solid rgba(118,185,0,0.12)" }}
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: "rgba(212,175,55,0.09)", border: "1px solid rgba(212,175,55,0.22)" }}
+                    style={{ background: "rgba(118,185,0,0.09)", border: "1px solid rgba(118,185,0,0.22)" }}
                   >
                     <Icon className="w-5 h-5" style={{ color: GOLD }} />
                   </div>
@@ -1078,12 +1079,12 @@ function CtaBanner() {
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full"
-          style={{ background: "radial-gradient(ellipse, rgba(212,175,55,0.06) 0%, transparent 70%)", filter: "blur(80px)" }}
+          style={{ background: "radial-gradient(ellipse, rgba(118,185,0,0.06) 0%, transparent 70%)", filter: "blur(80px)" }}
         />
         <div
           className="absolute inset-0 opacity-[0.02]"
           style={{
-            backgroundImage: "linear-gradient(rgba(212,175,55,1) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,1) 1px, transparent 1px)",
+            backgroundImage: "linear-gradient(rgba(118,185,0,1) 1px, transparent 1px), linear-gradient(90deg, rgba(118,185,0,1) 1px, transparent 1px)",
             backgroundSize: "72px 72px",
           }}
         />
@@ -1093,7 +1094,7 @@ function CtaBanner() {
         <FadeIn>
           <div
             className="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full"
-            style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}
+            style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}
           >
             <Sparkles className="w-3.5 h-3.5" style={{ color: GOLD }} />
             <span className="text-[10px] font-black tracking-[0.35em] uppercase" style={{ color: GOLD }}>
@@ -1108,7 +1109,7 @@ function CtaBanner() {
             Your Potential Has{" "}
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 45%, #F3E5AB 75%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 45%, #D9F2A6 75%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -1131,14 +1132,14 @@ function CtaBanner() {
               type="button"
               onClick={() => document.getElementById("application-portal")?.scrollIntoView({ behavior: "smooth" })}
               className="flex items-center gap-2 font-bold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-2xl"
-              style={{ background: GOLD, color: "#04140e", boxShadow: "0 8px 30px rgba(212,175,55,0.35)" }}
+              style={{ background: GOLD, color: "#04140e", boxShadow: "0 8px 30px rgba(118,185,0,0.35)" }}
             >
               <GraduationCap className="w-4 h-4" /> Apply for a Scholarship
             </button>
             <a
               href="/contact"
               className="flex items-center gap-2 font-bold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5"
-              style={{ background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.35)", color: GOLD }}
+              style={{ background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.35)", color: GOLD }}
             >
               <MessageSquare className="w-4 h-4" /> Speak to an Advisor
             </a>
@@ -1153,6 +1154,8 @@ function CtaBanner() {
    PAGE EXPORT
 ══════════════════════════════════════════════ */
 export default function EducationScholarships() {
+  useServiceSeo({ slug: "education-scholarships", title: "Education & Global Scholarships | Orakzai Foundation", description: "Education access, scholarship applications and student development pathways for Orakzai learners in Pakistan and the diaspora.", keywords: "Orakzai scholarships, education access, student support, global scholarships", serviceType: "Education and scholarship support" });
+
   return (
     <MainLayout>
       <Hero />

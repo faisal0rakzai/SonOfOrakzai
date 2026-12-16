@@ -4,7 +4,7 @@ import { Menu, X, Globe, ChevronDown, MapPin, TrendingUp, Newspaper, Users, Grad
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
-const GOLD = "#D4AF37";
+const GOLD = "#76B900";
 const logoPath = "/orakzai-org-logo.png";
 
 type NavIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -63,8 +63,8 @@ function DropdownPanel({ items }: { items: { href: string; label: string; icon: 
       style={{
         background: "rgba(1, 20, 12, 0.97)",
         backdropFilter: "blur(24px) saturate(160%)",
-        border: "1px solid rgba(212,175,55,0.22)",
-        boxShadow: "0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(212,175,55,0.05) inset",
+        border: "1px solid rgba(118,185,0,0.22)",
+        boxShadow: "0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(118,185,0,0.05) inset",
       }}
     >
       {/* Gold top accent line */}
@@ -74,10 +74,10 @@ function DropdownPanel({ items }: { items: { href: string; label: string; icon: 
           const Icon = item.icon;
           return (
             <Link key={item.label} href={item.href}>
-              <div className="flex items-start gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all group hover:bg-[rgba(212,175,55,0.07)]">
+              <div className="flex items-start gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all group hover:bg-[rgba(118,185,0,0.07)]">
                 <div
                   className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 transition-all group-hover:scale-110"
-                  style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.15)" }}
+                  style={{ background: "rgba(118,185,0,0.1)", border: "1px solid rgba(118,185,0,0.15)" }}
                 >
                   <Icon className="w-4 h-4" style={{ color: GOLD }} />
                 </div>
@@ -142,8 +142,8 @@ export function Navbar() {
         background: isHome ? "#000000" : isScrolled ? "rgba(1,18,10,0.88)" : "rgba(1,18,10,0.22)",
         backdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
         WebkitBackdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
-        borderBottom: isHome ? "1px solid rgba(0,41,29,0.12)" : isScrolled ? "1px solid rgba(212,175,55,0.20)" : "1px solid rgba(212,175,55,0.07)",
-        boxShadow: isHome ? "none" : isScrolled ? "0 6px 40px rgba(0,0,0,0.35), 0 1px 0 rgba(212,175,55,0.08) inset" : "none",
+        borderBottom: isHome ? "1px solid rgba(0,41,29,0.12)" : isScrolled ? "1px solid rgba(118,185,0,0.20)" : "1px solid rgba(118,185,0,0.07)",
+        boxShadow: isHome ? "none" : isScrolled ? "0 6px 40px rgba(0,0,0,0.35), 0 1px 0 rgba(118,185,0,0.08) inset" : "none",
         padding: isHome ? "9px 0" : isScrolled ? "12px 0" : "14px 0",
       }}
     >
@@ -173,12 +173,12 @@ export function Navbar() {
           ) : (
             <Link href="/" className="flex items-center gap-3 flex-shrink-0">
               <div className="relative">
-                <div className="absolute inset-0 rounded-full animate-pulse" style={{ background: `radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%)`, transform: 'scale(1.4)' }} />
+                <div className="absolute inset-0 rounded-full animate-pulse" style={{ background: `radial-gradient(circle, rgba(118,185,0,0.2) 0%, transparent 70%)`, transform: 'scale(1.4)' }} />
                 <img
                   src={logoPath}
                   alt="Orakzai Foundation Logo"
                   className="relative w-12 h-12 md:w-14 md:h-14 rounded-full object-contain"
-                  style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 16px rgba(212,175,55,0.35), 0 0 4px rgba(212,175,55,0.6) inset` }}
+                  style={{ border: `2px solid ${GOLD}`, boxShadow: `0 0 16px rgba(118,185,0,0.35), 0 0 4px rgba(118,185,0,0.6) inset` }}
                 />
               </div>
               <div className="hidden sm:block">
@@ -254,11 +254,11 @@ export function Navbar() {
               href="/join"
               className="font-bold px-7 h-9 rounded-full text-sm transition-all hover:-translate-y-0.5 hover:shadow-xl inline-flex items-center"
               style={{
-                background: isHome ? GOLD : `linear-gradient(135deg, #b8860b 0%, ${GOLD} 40%, #f5e07a 70%, ${GOLD} 100%)`,
+                background: isHome ? GOLD : `linear-gradient(135deg, #76B900 0%, ${GOLD} 40%, #f5e07a 70%, ${GOLD} 100%)`,
                 backgroundSize: isHome ? "auto" : "200% auto",
                 color: "#011a10",
                 border: "none",
-                boxShadow: isHome ? "none" : `0 4px 20px rgba(212,175,55,0.4)`,
+                boxShadow: isHome ? "none" : `0 4px 20px rgba(118,185,0,0.4)`,
                 fontFamily: "'Playfair Display', serif",
                 letterSpacing: "0.04em",
               }}
@@ -268,7 +268,7 @@ export function Navbar() {
             <Link
               href="/donate"
               className="font-semibold px-5 h-9 rounded-full text-sm text-white transition-all hover:-translate-y-0.5 inline-flex items-center"
-              style={{ color: "white", borderColor: isHome ? "rgba(255,255,255,0.3)" : "rgba(212,175,55,0.35)", background: isHome ? "rgba(255,255,255,0.04)" : "rgba(212,175,55,0.05)", border: isHome ? "1px solid rgba(255,255,255,0.3)" : "1px solid rgba(212,175,55,0.35)" }}
+              style={{ color: "white", borderColor: isHome ? "rgba(255,255,255,0.3)" : "rgba(118,185,0,0.35)", background: isHome ? "rgba(255,255,255,0.04)" : "rgba(118,185,0,0.05)", border: isHome ? "1px solid rgba(255,255,255,0.3)" : "1px solid rgba(118,185,0,0.35)" }}
             >
               Donate
             </Link>
@@ -276,8 +276,8 @@ export function Navbar() {
 
           {/* ── MOBILE TOGGLE ── */}
           <button
-            className={cn("xl:hidden min-h-11 min-w-11 inline-flex items-center justify-center p-2", isHome ? "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black" : "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218]")}
-            style={isHome ? { color: "white", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "2px" } : { background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.15)" }}
+            className={cn("xl:hidden min-h-11 min-w-11 inline-flex items-center justify-center p-2", isHome ? "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2 focus-visible:ring-offset-black" : "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218]")}
+            style={isHome ? { color: "white", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "2px" } : { background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.15)" }}
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
@@ -297,7 +297,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             className="xl:hidden overflow-hidden"
-            style={{ background: "rgba(0,12,7,0.99)", backdropFilter: "blur(24px)", borderTop: "1px solid rgba(212,175,55,0.15)" }}
+            style={{ background: "rgba(0,12,7,0.99)", backdropFilter: "blur(24px)", borderTop: "1px solid rgba(118,185,0,0.15)" }}
           >
             <div className="flex flex-col p-4 gap-1 max-h-[calc(100svh-64px)] overflow-y-auto overscroll-contain">
               {topNavItems.map((item) => {
@@ -350,7 +350,7 @@ export function Navbar() {
                           transition={{ duration: 0.22, ease: "easeInOut" }}
                           className="overflow-hidden"
                         >
-                          <div className="ml-4 pl-4 border-l border-[rgba(212,175,55,0.15)] space-y-1 mb-2 pt-1">
+                          <div className="ml-4 pl-4 border-l border-[rgba(118,185,0,0.15)] space-y-1 mb-2 pt-1">
                             {dropdownMenus[item.dropdown!].map((sub) => {
                               const Icon = sub.icon;
                               return (
@@ -363,7 +363,7 @@ export function Navbar() {
                                   }}
                                 >
                                   <div
-                                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-[rgba(212,175,55,0.07)]"
+                                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-[rgba(118,185,0,0.07)]"
                                     style={{ color: "rgba(255,255,255,0.6)" }}
                                   >
                                     <Icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: GOLD }} />
@@ -379,12 +379,12 @@ export function Navbar() {
                   </div>
                 );
               })}
-              <div className="h-px my-2" style={{ background: "rgba(212,175,55,0.1)" }} />
+              <div className="h-px my-2" style={{ background: "rgba(118,185,0,0.1)" }} />
               <Link
                 href="/join"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full font-bold rounded-full h-11 flex items-center justify-center text-sm"
-                style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10", border: "none" }}
+                style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10", border: "none" }}
               >
                 Become a Member
               </Link>
@@ -392,7 +392,7 @@ export function Navbar() {
                 href="/donate"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full font-semibold rounded-full h-10 mt-1 flex items-center justify-center text-sm text-white"
-                style={{ border: "1px solid rgba(212,175,55,0.35)", background: "rgba(212,175,55,0.06)" }}
+                style={{ border: "1px solid rgba(118,185,0,0.35)", background: "rgba(118,185,0,0.06)" }}
               >
                 Donate
               </Link>

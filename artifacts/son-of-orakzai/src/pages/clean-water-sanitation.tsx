@@ -1,3 +1,4 @@
+import { useServiceSeo } from "@/lib/service-seo";
 import { useRef, useState, useEffect } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -14,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
-const GOLD = "#D4AF37";
-const EMERALD_DEEP = "#00120B";
+const GOLD = "#76B900";
+const EMERALD_DEEP = "#001B0D";
 const WATER_BLUE = "#4db8ff";
 
 /* ══════════════════════════════════════════════
@@ -89,7 +90,7 @@ function Hero() {
           "radial-gradient(ellipse 70% 50% at 50% 20%, rgba(77,184,255,0.05) 0%, transparent 65%)," +
           "radial-gradient(ellipse 45% 55% at 5% 75%, rgba(0,100,60,0.1) 0%, transparent 55%)," +
           "radial-gradient(ellipse 45% 55% at 95% 75%, rgba(0,100,60,0.1) 0%, transparent 55%)," +
-          "radial-gradient(ellipse 60% 40% at 50% 50%, rgba(212,175,55,0.04) 0%, transparent 70%)",
+          "radial-gradient(ellipse 60% 40% at 50% 50%, rgba(118,185,0,0.04) 0%, transparent 70%)",
       }} />
 
       {/* Ripple / wave grid */}
@@ -136,7 +137,7 @@ function Hero() {
           style={{ fontFamily: "'Playfair Display', serif", color: "rgba(255,255,255,0.97)" }}>
           Sustaining Life,{" "}
           <span style={{
-            background: `linear-gradient(135deg, ${GOLD}, #f0d060, ${GOLD})`,
+            background: `linear-gradient(135deg, ${GOLD}, #76B900, ${GOLD})`,
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
           }}>
             Securing Sanitation
@@ -160,13 +161,13 @@ function Hero() {
           className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#water-form"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm"
-            style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+            style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
             <Droplet className="w-4 h-4" />
             Submit a Project Request
           </a>
           <a href="#water-verticals"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-            style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+            style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
             <ArrowRight className="w-4 h-4" />
             Our Infrastructure
           </a>
@@ -192,7 +193,7 @@ function Hero() {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, #00120B)" }} />
+        style={{ background: "linear-gradient(to bottom, transparent, #001B0D)" }} />
     </section>
   );
 }
@@ -216,8 +217,8 @@ const VERTICALS = [
   },
   {
     icon: Droplet, tag: "Vertical II", title: "Water Well & Borehole Construction",
-    color: "rgba(212,175,55,0.07)", borderColor: "rgba(212,175,55,0.25)",
-    iconBg: "rgba(212,175,55,0.1)", iconColor: GOLD, badge: "Deep Wells",
+    color: "rgba(118,185,0,0.07)", borderColor: "rgba(118,185,0,0.25)",
+    iconBg: "rgba(118,185,0,0.1)", iconColor: GOLD, badge: "Deep Wells",
     description:
       "Sustainable deep-well drilling programmes and solar-powered extraction pump deployments in hyper-arid, drought-prone, or water-scarce zones — providing communities with autonomous, off-grid water access that does not depend on municipal supply chains.",
     pillars: [
@@ -340,7 +341,7 @@ function LiveMetrics() {
             return (
               <FadeIn key={m.label} delay={i * 0.1}>
                 <div className="rounded-2xl p-6 text-center"
-                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.15)", backdropFilter: "blur(12px)" }}>
+                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(118,185,0,0.15)", backdropFilter: "blur(12px)" }}>
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-4"
                     style={{ background: "rgba(77,184,255,0.1)" }}>
                     <Icon className="w-4 h-4" style={{ color: WATER_BLUE }} />
@@ -478,7 +479,7 @@ function WaterProjectCard({ waterHash }: { waterHash: string }) {
                       borderColor: isActive ? WATER_BLUE : "rgba(255,255,255,0.1)",
                     }}
                     style={{ border: "2px solid" }} transition={{ duration: 0.4 }}>
-                    <SIcon className="w-4 h-4" style={{ color: isActive ? "#00120B" : "rgba(255,255,255,0.3)" }} />
+                    <SIcon className="w-4 h-4" style={{ color: isActive ? "#001B0D" : "rgba(255,255,255,0.3)" }} />
                   </motion.div>
                   {isCurrent && (
                     <motion.div className="absolute inset-0 rounded-full"
@@ -558,7 +559,7 @@ function WaterForm() {
         <WaterProjectCard waterHash={waterHash} />
         <div className="mt-6 text-center">
           <button onClick={reset} className="text-sm font-medium underline"
-            style={{ color: "rgba(212,175,55,0.6)" }}>Submit another request</button>
+            style={{ color: "rgba(118,185,0,0.6)" }}>Submit another request</button>
         </div>
       </div>
     );
@@ -719,7 +720,7 @@ function WaterForm() {
 
         <Button type="submit"
           className="w-full h-12 rounded-full font-bold text-sm flex items-center justify-center gap-2.5"
-          style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10", border: "none" }}>
+          style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10", border: "none" }}>
           <Droplet className="w-4 h-4" />
           Submit Water Project Request
         </Button>
@@ -775,8 +776,8 @@ function CtaBand() {
         style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(77,184,255,0.08)" }}>
         <div className="max-w-4xl mx-auto rounded-3xl p-10 md:p-14 text-center relative overflow-hidden"
           style={{
-            background: "linear-gradient(135deg, rgba(77,184,255,0.05) 0%, rgba(0,40,22,0.6) 50%, rgba(212,175,55,0.04) 100%)",
-            border: "1px solid rgba(212,175,55,0.2)", backdropFilter: "blur(16px)",
+            background: "linear-gradient(135deg, rgba(77,184,255,0.05) 0%, rgba(0,40,22,0.6) 50%, rgba(118,185,0,0.04) 100%)",
+            border: "1px solid rgba(118,185,0,0.2)", backdropFilter: "blur(16px)",
           }}>
           <div className="absolute inset-0 pointer-events-none rounded-3xl"
             style={{ background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(77,184,255,0.04) 0%, transparent 70%)" }} />
@@ -795,13 +796,13 @@ function CtaBand() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="#water-form"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm"
-                style={{ background: `linear-gradient(135deg, #b8860b, ${GOLD})`, color: "#011a10" }}>
+                style={{ background: `linear-gradient(135deg, #76B900, ${GOLD})`, color: "#011a10" }}>
                 <Droplet className="w-4 h-4" />
                 Request a Water Project
               </a>
               <a href="/social-welfare-relief"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm text-white"
-                style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}>
+                style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}>
                 <HandHeart className="w-4 h-4" style={{ color: GOLD }} />
                 Emergency Relief
               </a>
@@ -817,6 +818,8 @@ function CtaBand() {
    PAGE ROOT
 ══════════════════════════════════════════════ */
 export default function CleanWaterSanitation() {
+  useServiceSeo({ slug: "clean-water-sanitation", title: "Clean Water & Sanitation | Orakzai Foundation", description: "Clean water, sanitation and WASH priorities focused on healthier, more resilient Orakzai communities.", keywords: "Orakzai clean water, WASH, sanitation, water access, hygiene", serviceType: "Clean water and sanitation" });
+
   return (
     <MainLayout>
       <Hero />

@@ -1,3 +1,4 @@
+import { useServiceSeo } from "@/lib/service-seo";
 import { useRef, useState, useEffect } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -13,8 +14,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
-const GOLD = "#D4AF37";
-const EMERALD_DEEP = "#00120B";
+const GOLD = "#76B900";
+const EMERALD_DEEP = "#001B0D";
 
 /* ── Reusable fade-in wrapper ── */
 function FadeIn({
@@ -83,7 +84,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
   return (
     <div
       className="flex items-center justify-between rounded-xl px-4 py-3 gap-3"
-      style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(212,175,55,0.15)" }}
+      style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(118,185,0,0.15)" }}
     >
       <div className="min-w-0">
         <p className="text-[10px] uppercase tracking-widest mb-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>
@@ -101,7 +102,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
           setTimeout(() => setCopied(false), 2000);
         }}
         className="shrink-0 transition-colors"
-        style={{ color: copied ? "#4ade80" : "rgba(212,175,55,0.7)" }}
+        style={{ color: copied ? "#4ade80" : "rgba(118,185,0,0.7)" }}
         title="Copy case ID"
       >
         {copied ? <CheckCheck className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
@@ -122,7 +123,7 @@ function Hero() {
         <div
           className="absolute -top-20 -left-20 w-[700px] h-[700px] rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(212,175,55,0.07) 0%, transparent 68%)",
+            background: "radial-gradient(circle, rgba(118,185,0,0.07) 0%, transparent 68%)",
             filter: "blur(60px)",
           }}
         />
@@ -139,7 +140,7 @@ function Hero() {
           className="absolute inset-0 opacity-[0.025]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(212,175,55,1) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,1) 1px, transparent 1px)",
+              "linear-gradient(rgba(118,185,0,1) 1px, transparent 1px), linear-gradient(90deg, rgba(118,185,0,1) 1px, transparent 1px)",
             backgroundSize: "72px 72px",
           }}
         />
@@ -151,13 +152,13 @@ function Hero() {
           viewBox="0 0 100 100"
           fill="none"
         >
-          <circle cx="50" cy="18" r="4" stroke="#D4AF37" strokeWidth="1.5" />
-          <line x1="50" y1="22" x2="50" y2="82" stroke="#D4AF37" strokeWidth="1.5" />
-          <line x1="18" y1="38" x2="82" y2="38" stroke="#D4AF37" strokeWidth="1.5" />
-          <path d="M18 38 L8 60 Q13 68 18 68 Q23 68 28 60 Z" stroke="#D4AF37" strokeWidth="1.2" />
-          <path d="M82 38 L72 60 Q77 68 82 68 Q87 68 92 60 Z" stroke="#D4AF37" strokeWidth="1.2" />
-          <line x1="38" y1="82" x2="62" y2="82" stroke="#D4AF37" strokeWidth="1.5" />
-          <line x1="50" y1="82" x2="50" y2="88" stroke="#D4AF37" strokeWidth="1.5" />
+          <circle cx="50" cy="18" r="4" stroke="#76B900" strokeWidth="1.5" />
+          <line x1="50" y1="22" x2="50" y2="82" stroke="#76B900" strokeWidth="1.5" />
+          <line x1="18" y1="38" x2="82" y2="38" stroke="#76B900" strokeWidth="1.5" />
+          <path d="M18 38 L8 60 Q13 68 18 68 Q23 68 28 60 Z" stroke="#76B900" strokeWidth="1.2" />
+          <path d="M82 38 L72 60 Q77 68 82 68 Q87 68 92 60 Z" stroke="#76B900" strokeWidth="1.2" />
+          <line x1="38" y1="82" x2="62" y2="82" stroke="#76B900" strokeWidth="1.5" />
+          <line x1="50" y1="82" x2="50" y2="88" stroke="#76B900" strokeWidth="1.5" />
         </svg>
       </div>
 
@@ -167,8 +168,8 @@ function Hero() {
           <div
             className="inline-flex items-center gap-3 mb-8 px-5 py-2.5 rounded-full"
             style={{
-              border: "1px solid rgba(212,175,55,0.35)",
-              background: "rgba(212,175,55,0.06)",
+              border: "1px solid rgba(118,185,0,0.35)",
+              background: "rgba(118,185,0,0.06)",
               backdropFilter: "blur(12px)",
             }}
           >
@@ -194,11 +195,11 @@ function Hero() {
             <br />
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 40%, #F3E5AB 70%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 40%, #D9F2A6 70%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
-                filter: "drop-shadow(0 0 28px rgba(212,175,55,0.4))",
+                filter: "drop-shadow(0 0 28px rgba(118,185,0,0.4))",
               }}
             >
               Securing Representation
@@ -244,8 +245,8 @@ function Hero() {
                 key={pill.label}
                 className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full"
                 style={{
-                  background: "rgba(212,175,55,0.07)",
-                  border: "1px solid rgba(212,175,55,0.28)",
+                  background: "rgba(118,185,0,0.07)",
+                  border: "1px solid rgba(118,185,0,0.28)",
                   backdropFilter: "blur(10px)",
                 }}
               >
@@ -274,7 +275,7 @@ const PILLARS = [
     number: "01",
     title: "Free Legal Aid Clinic",
     subtitle: "Pro-Bono Counsel Network",
-    accent: "#D4AF37",
+    accent: "#76B900",
     description:
       "Connecting vulnerable individuals and families with a curated network of pro-bono human rights lawyers and professional legal defense counselors. From unlawful dismissal and unjust imprisonment to asylum claims and civil rights violations — every case receives dignified, expert legal attention at zero cost.",
     services: [
@@ -329,7 +330,7 @@ function PillarCard({ pillar, index }: { pillar: (typeof PILLARS)[0]; index: num
           background:
             "linear-gradient(160deg, rgba(6,55,36,0.6) 0%, rgba(1,18,11,0.85) 100%)",
           backdropFilter: "blur(20px)",
-          border: "1px solid rgba(212,175,55,0.15)",
+          border: "1px solid rgba(118,185,0,0.15)",
           boxShadow: "0 8px 40px rgba(0,0,0,0.35)",
         }}
       >
@@ -346,8 +347,8 @@ function PillarCard({ pillar, index }: { pillar: (typeof PILLARS)[0]; index: num
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
             style={{
-              background: `rgba(212,175,55,0.09)`,
-              border: `1px solid rgba(212,175,55,0.25)`,
+              background: `rgba(118,185,0,0.09)`,
+              border: `1px solid rgba(118,185,0,0.25)`,
               boxShadow: `0 0 24px ${pillar.accent}18`,
             }}
           >
@@ -356,7 +357,7 @@ function PillarCard({ pillar, index }: { pillar: (typeof PILLARS)[0]; index: num
           <span
             className="text-5xl font-black leading-none select-none"
             style={{
-              color: "rgba(212,175,55,0.08)",
+              color: "rgba(118,185,0,0.08)",
               fontFamily: "'Playfair Display', serif",
               letterSpacing: "-0.02em",
             }}
@@ -369,7 +370,7 @@ function PillarCard({ pillar, index }: { pillar: (typeof PILLARS)[0]; index: num
         <div>
           <p
             className="text-[10px] font-bold tracking-[0.3em] uppercase mb-2"
-            style={{ color: "rgba(212,175,55,0.6)" }}
+            style={{ color: "rgba(118,185,0,0.6)" }}
           >
             {pillar.subtitle}
           </p>
@@ -388,7 +389,7 @@ function PillarCard({ pillar, index }: { pillar: (typeof PILLARS)[0]; index: num
         <div
           className="h-px w-full"
           style={{
-            background: "linear-gradient(90deg, rgba(212,175,55,0.35), transparent)",
+            background: "linear-gradient(90deg, rgba(118,185,0,0.35), transparent)",
           }}
         />
 
@@ -431,14 +432,14 @@ function PillarsSection() {
     <section
       className="relative py-20"
       style={{
-        background: "linear-gradient(180deg, #00120B 0%, #010e07 50%, #00120B 100%)",
+        background: "linear-gradient(180deg, #001B0D 0%, #010e07 50%, #001B0D 100%)",
       }}
     >
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full"
           style={{
-            background: "radial-gradient(ellipse, rgba(212,175,55,0.04) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(118,185,0,0.04) 0%, transparent 70%)",
             filter: "blur(80px)",
           }}
         />
@@ -450,8 +451,8 @@ function PillarsSection() {
           <div
             className="inline-flex items-center gap-3 mb-5 px-5 py-2 rounded-full"
             style={{
-              border: "1px solid rgba(212,175,55,0.28)",
-              background: "rgba(212,175,55,0.05)",
+              border: "1px solid rgba(118,185,0,0.28)",
+              background: "rgba(118,185,0,0.05)",
             }}
           >
             <BookOpen className="w-3.5 h-3.5" style={{ color: GOLD }} />
@@ -469,7 +470,7 @@ function PillarsSection() {
             A Comprehensive Legal{" "}
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 45%, #F3E5AB 75%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 45%, #D9F2A6 75%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -536,7 +537,7 @@ function ImpactCounters() {
   return (
     <section
       className="relative py-16"
-      style={{ background: "#010e07", borderTop: "1px solid rgba(212,175,55,0.1)" }}
+      style={{ background: "#010e07", borderTop: "1px solid rgba(118,185,0,0.1)" }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -547,14 +548,14 @@ function ImpactCounters() {
                 <div
                   className="relative rounded-2xl p-5 sm:p-7 text-center flex flex-col items-center gap-3 transition-all duration-300 hover:-translate-y-1"
                   style={{
-                    background: "rgba(212,175,55,0.04)",
-                    border: "1px solid rgba(212,175,55,0.15)",
+                    background: "rgba(118,185,0,0.04)",
+                    border: "1px solid rgba(118,185,0,0.15)",
                     backdropFilter: "blur(16px)",
                   }}
                 >
                   <div
                     className="w-11 h-11 rounded-xl flex items-center justify-center"
-                    style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.25)" }}
+                    style={{ background: "rgba(118,185,0,0.1)", border: "1px solid rgba(118,185,0,0.25)" }}
                   >
                     <Icon className="w-5 h-5" style={{ color: GOLD }} />
                   </div>
@@ -562,7 +563,7 @@ function ImpactCounters() {
                     className="text-3xl sm:text-4xl font-black"
                     style={{
                       fontFamily: "'Playfair Display', serif",
-                      background: `linear-gradient(135deg, #b8860b, ${GOLD}, #F3E5AB)`,
+                      background: `linear-gradient(135deg, #76B900, ${GOLD}, #D9F2A6)`,
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
@@ -666,8 +667,8 @@ function ReportingPortal() {
       id="reporting-portal"
       className="relative py-20"
       style={{
-        background: "linear-gradient(180deg, #00120B 0%, #010e07 100%)",
-        borderTop: "1px solid rgba(212,175,55,0.1)",
+        background: "linear-gradient(180deg, #001B0D 0%, #010e07 100%)",
+        borderTop: "1px solid rgba(118,185,0,0.1)",
       }}
     >
       {/* Background ornament */}
@@ -675,7 +676,7 @@ function ReportingPortal() {
         <div
           className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(118,185,0,0.05) 0%, transparent 70%)",
             filter: "blur(80px)",
           }}
         />
@@ -693,7 +694,7 @@ function ReportingPortal() {
         <FadeIn className="text-center mb-14">
           <div
             className="inline-flex items-center gap-3 mb-5 px-5 py-2 rounded-full"
-            style={{ border: "1px solid rgba(212,175,55,0.28)", background: "rgba(212,175,55,0.05)" }}
+            style={{ border: "1px solid rgba(118,185,0,0.28)", background: "rgba(118,185,0,0.05)" }}
           >
             <FileText className="w-3.5 h-3.5" style={{ color: GOLD }} />
             <span className="text-[10px] font-black tracking-[0.35em] uppercase" style={{ color: GOLD }}>
@@ -707,7 +708,7 @@ function ReportingPortal() {
             Report a Case.{" "}
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 45%, #F3E5AB 75%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 45%, #D9F2A6 75%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -735,8 +736,8 @@ function ReportingPortal() {
                 key={badge}
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
                 style={{
-                  background: "rgba(212,175,55,0.06)",
-                  border: "1px solid rgba(212,175,55,0.22)",
+                  background: "rgba(118,185,0,0.06)",
+                  border: "1px solid rgba(118,185,0,0.22)",
                 }}
               >
                 <ShieldCheck className="w-3 h-3" style={{ color: GOLD }} />
@@ -756,7 +757,7 @@ function ReportingPortal() {
               className="rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-6"
               style={{
                 background: "rgba(0,18,11,0.65)",
-                border: "1px solid rgba(212,175,55,0.18)",
+                border: "1px solid rgba(118,185,0,0.18)",
                 backdropFilter: "blur(20px)",
               }}
             >
@@ -777,7 +778,7 @@ function ReportingPortal() {
                 className="flex items-center justify-between rounded-xl px-4 py-3 cursor-pointer transition-all"
                 style={{
                   background: urgent ? "rgba(248,113,113,0.08)" : "rgba(0,0,0,0.25)",
-                  border: `1px solid ${urgent ? "rgba(248,113,113,0.4)" : "rgba(212,175,55,0.15)"}`,
+                  border: `1px solid ${urgent ? "rgba(248,113,113,0.4)" : "rgba(118,185,0,0.15)"}`,
                 }}
                 onClick={() => setUrgent(!urgent)}
               >
@@ -817,18 +818,18 @@ function ReportingPortal() {
                   className="w-full rounded-xl px-4 py-3 text-sm font-medium outline-none transition-all"
                   style={{
                     background: "rgba(0,0,0,0.4)",
-                    border: "1px solid rgba(212,175,55,0.22)",
+                    border: "1px solid rgba(118,185,0,0.22)",
                     color: caseType ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.35)",
                     fontFamily: "Inter, sans-serif",
                     appearance: "none",
                     cursor: "pointer",
                   }}
                 >
-                  <option value="" disabled style={{ background: "#00120B" }}>
+                  <option value="" disabled style={{ background: "#001B0D" }}>
                     — Select case category —
                   </option>
                   {CASE_TYPES.map((type) => (
-                    <option key={type} value={type} style={{ background: "#00120B", color: "white" }}>
+                    <option key={type} value={type} style={{ background: "#001B0D", color: "white" }}>
                       {type}
                     </option>
                   ))}
@@ -845,7 +846,7 @@ function ReportingPortal() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="e.g. Hangu, Pakistan"
-                    className="bg-black/35 border-[#D4AF37]/20 text-white placeholder:text-white/30 rounded-xl"
+                    className="bg-black/35 border-[#76B900]/20 text-white placeholder:text-white/30 rounded-xl"
                   />
                 </div>
                 <div className="space-y-2">
@@ -854,7 +855,7 @@ function ReportingPortal() {
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Can remain anonymous"
-                    className="bg-black/35 border-[#D4AF37]/20 text-white placeholder:text-white/30 rounded-xl"
+                    className="bg-black/35 border-[#76B900]/20 text-white placeholder:text-white/30 rounded-xl"
                   />
                 </div>
               </div>
@@ -872,7 +873,7 @@ function ReportingPortal() {
                   className="w-full rounded-xl px-4 py-3 text-sm outline-none resize-y"
                   style={{
                     background: "rgba(0,0,0,0.4)",
-                    border: "1px solid rgba(212,175,55,0.22)",
+                    border: "1px solid rgba(118,185,0,0.22)",
                     color: "rgba(255,255,255,0.9)",
                     fontFamily: "Inter, sans-serif",
                     lineHeight: "1.7",
@@ -888,7 +889,7 @@ function ReportingPortal() {
                   value={contactMethod}
                   onChange={(e) => setContactMethod(e.target.value)}
                   placeholder="WhatsApp number, email, or Signal"
-                  className="bg-black/35 border-[#D4AF37]/20 text-white placeholder:text-white/30 rounded-xl"
+                  className="bg-black/35 border-[#76B900]/20 text-white placeholder:text-white/30 rounded-xl"
                 />
               </div>
 
@@ -907,8 +908,8 @@ function ReportingPortal() {
                   onClick={() => fileInputRef.current?.click()}
                   className="w-full flex flex-col items-center justify-center gap-3 rounded-xl py-6 transition-all"
                   style={{
-                    border: `2px dashed ${fileName ? "rgba(212,175,55,0.5)" : "rgba(212,175,55,0.2)"}`,
-                    background: fileName ? "rgba(212,175,55,0.05)" : "rgba(0,0,0,0.25)",
+                    border: `2px dashed ${fileName ? "rgba(118,185,0,0.5)" : "rgba(118,185,0,0.2)"}`,
+                    background: fileName ? "rgba(118,185,0,0.05)" : "rgba(0,0,0,0.25)",
                   }}
                 >
                   <Upload className="w-6 h-6" style={{ color: GOLD, opacity: 0.7 }} />
@@ -927,7 +928,7 @@ function ReportingPortal() {
               {/* Privacy note */}
               <div
                 className="flex items-start gap-3 rounded-xl px-4 py-3"
-                style={{ background: "rgba(212,175,55,0.04)", border: "1px solid rgba(212,175,55,0.12)" }}
+                style={{ background: "rgba(118,185,0,0.04)", border: "1px solid rgba(118,185,0,0.12)" }}
               >
                 <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: GOLD, opacity: 0.7 }} />
                 <p className="text-[12px] leading-relaxed" style={{ color: "rgba(255,255,255,0.45)" }}>
@@ -968,7 +969,7 @@ function ReportingPortal() {
                     style={{
                       background: "linear-gradient(135deg, #063320 0%, #01100a 60%, #063320 100%)",
                       border: `1px solid ${GOLD}`,
-                      boxShadow: "0 0 50px rgba(212,175,55,0.2), 0 20px 50px rgba(0,0,0,0.5)",
+                      boxShadow: "0 0 50px rgba(118,185,0,0.2), 0 20px 50px rgba(0,0,0,0.5)",
                     }}
                   >
                     {/* Glow orb */}
@@ -1004,14 +1005,14 @@ function ReportingPortal() {
 
                     <div
                       className="relative z-10 pt-4 flex items-center justify-between"
-                      style={{ borderTop: "1px solid rgba(212,175,55,0.2)" }}
+                      style={{ borderTop: "1px solid rgba(118,185,0,0.2)" }}
                     >
                       <span className="text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>
                         {caseType || "Case Submitted"}
                       </span>
                       <motion.div
                         className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase"
-                        style={{ background: "rgba(212,175,55,0.15)", color: GOLD }}
+                        style={{ background: "rgba(118,185,0,0.15)", color: GOLD }}
                         animate={{ opacity: [1, 0.5, 1] }}
                         transition={{ duration: 1.8, repeat: Infinity }}
                       >
@@ -1025,7 +1026,7 @@ function ReportingPortal() {
                     className="rounded-2xl p-5 space-y-1"
                     style={{
                       background: "rgba(0,18,11,0.65)",
-                      border: "1px solid rgba(212,175,55,0.15)",
+                      border: "1px solid rgba(118,185,0,0.15)",
                       backdropFilter: "blur(16px)",
                     }}
                   >
@@ -1050,7 +1051,7 @@ function ReportingPortal() {
                               style={{
                                 background: isComplete
                                   ? GOLD
-                                  : "rgba(212,175,55,0.12)",
+                                  : "rgba(118,185,0,0.12)",
                                 transition: "background 0.6s ease",
                               }}
                             />
@@ -1065,17 +1066,17 @@ function ReportingPortal() {
                               background: isComplete
                                 ? GOLD
                                 : isCurrent
-                                ? "rgba(212,175,55,0.15)"
+                                ? "rgba(118,185,0,0.15)"
                                 : "rgba(255,255,255,0.04)",
                               border: `1px solid ${
                                 isComplete
                                   ? GOLD
                                   : isCurrent
-                                  ? "rgba(212,175,55,0.5)"
+                                  ? "rgba(118,185,0,0.5)"
                                   : "rgba(255,255,255,0.08)"
                               }`,
                               boxShadow: isCurrent
-                                ? "0 0 16px rgba(212,175,55,0.3)"
+                                ? "0 0 16px rgba(118,185,0,0.3)"
                                 : "none",
                             }}
                           >
@@ -1157,14 +1158,14 @@ function ReportingPortal() {
                   className="rounded-2xl p-6 text-center space-y-5"
                   style={{
                     background: "rgba(0,18,11,0.55)",
-                    border: "1px solid rgba(212,175,55,0.12)",
+                    border: "1px solid rgba(118,185,0,0.12)",
                     backdropFilter: "blur(16px)",
                   }}
                 >
                   {/* Decorative scales */}
                   <div
                     className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center"
-                    style={{ background: "rgba(212,175,55,0.07)", border: "1px solid rgba(212,175,55,0.2)" }}
+                    style={{ background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.2)" }}
                   >
                     <Scale className="w-8 h-8" style={{ color: GOLD, opacity: 0.7 }} />
                   </div>
@@ -1196,7 +1197,7 @@ function ReportingPortal() {
                     ))}
                   </div>
 
-                  <p className="text-[11px]" style={{ color: "rgba(212,175,55,0.5)" }}>
+                  <p className="text-[11px]" style={{ color: "rgba(118,185,0,0.5)" }}>
                     All submissions are encrypted &amp; confidential
                   </p>
                 </motion.div>
@@ -1216,13 +1217,13 @@ function CtaBanner() {
   return (
     <section
       className="relative py-20 overflow-hidden"
-      style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(212,175,55,0.1)" }}
+      style={{ background: EMERALD_DEEP, borderTop: "1px solid rgba(118,185,0,0.1)" }}
     >
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full"
           style={{
-            background: "radial-gradient(ellipse, rgba(212,175,55,0.06) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(118,185,0,0.06) 0%, transparent 70%)",
             filter: "blur(80px)",
           }}
         />
@@ -1230,7 +1231,7 @@ function CtaBanner() {
           className="absolute inset-0 opacity-[0.02]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(212,175,55,1) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,1) 1px, transparent 1px)",
+              "linear-gradient(rgba(118,185,0,1) 1px, transparent 1px), linear-gradient(90deg, rgba(118,185,0,1) 1px, transparent 1px)",
             backgroundSize: "72px 72px",
           }}
         />
@@ -1240,7 +1241,7 @@ function CtaBanner() {
         <FadeIn>
           <div
             className="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full"
-            style={{ border: "1px solid rgba(212,175,55,0.3)", background: "rgba(212,175,55,0.06)" }}
+            style={{ border: "1px solid rgba(118,185,0,0.3)", background: "rgba(118,185,0,0.06)" }}
           >
             <Sparkles className="w-3.5 h-3.5" style={{ color: GOLD }} />
             <span className="text-[10px] font-black tracking-[0.35em] uppercase" style={{ color: GOLD }}>
@@ -1255,7 +1256,7 @@ function CtaBanner() {
             Every Right Matters.{" "}
             <span
               style={{
-                background: "linear-gradient(135deg, #b8860b 0%, #D4AF37 45%, #F3E5AB 75%, #D4AF37 100%)",
+                background: "linear-gradient(135deg, #76B900 0%, #76B900 45%, #D9F2A6 75%, #76B900 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -1287,7 +1288,7 @@ function CtaBanner() {
               style={{
                 background: GOLD,
                 color: "#04140e",
-                boxShadow: "0 8px 30px rgba(212,175,55,0.35)",
+                boxShadow: "0 8px 30px rgba(118,185,0,0.35)",
               }}
             >
               <Scale className="w-4 h-4" /> Report a Case Now
@@ -1296,8 +1297,8 @@ function CtaBanner() {
               href="/contact"
               className="flex items-center gap-2 font-bold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5"
               style={{
-                background: "rgba(212,175,55,0.07)",
-                border: "1px solid rgba(212,175,55,0.35)",
+                background: "rgba(118,185,0,0.07)",
+                border: "1px solid rgba(118,185,0,0.35)",
                 color: GOLD,
               }}
             >
@@ -1314,6 +1315,8 @@ function CtaBanner() {
    PAGE EXPORT
 ══════════════════════════════════════════════ */
 export default function RightsRepresentation() {
+  useServiceSeo({ slug: "rights-representation", title: "Rights & Representation | Orakzai Foundation", description: "Legal advocacy, rights representation and case support for Orakzai communities worldwide. Learn how Orakzai Foundation’s representation pathway works.", keywords: "Orakzai rights representation, legal advocacy, community rights, case support", serviceType: "Rights representation and legal advocacy" });
+
   return (
     <MainLayout>
       <Hero />
