@@ -1328,11 +1328,6 @@ export default function Team({
             {/* ═══ HOME: five institutional leadership sections ═══ */}
             {view.screen === "home" && (
               <motion.div key="home" initial={false} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? undefined : { opacity: 0 }} transition={{ duration: prefersReducedMotion ? 0 : 0.24 }} className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-                <aside aria-label="Organizational status" className="mt-5 flex items-start gap-3 border-l-2 border-[#76B900] bg-[#101210] px-4 py-3 sm:items-center sm:px-5">
-                  <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#76B900] sm:mt-0" aria-hidden="true" />
-                  <p className="text-xs leading-relaxed text-[#C7D3C9] sm:text-sm"><strong className="font-semibold text-white">Organizational status:</strong> independent humanitarian initiative; registration approval pending.</p>
-                </aside>
-
                 <section id="leadership-pathways" aria-labelledby="pathways-heading" className="scroll-mt-24 pt-14 sm:pt-16">
                   <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
                     <div className="max-w-3xl">
@@ -1384,7 +1379,6 @@ export default function Team({
                     <div>
                       <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#76B900]">Governance framework</p>
                       <h2 id="governance-heading" className="font-serif text-3xl leading-tight text-white sm:text-4xl">A clear structure for shared responsibility.</h2>
-                      <p className="mt-4 text-sm leading-relaxed text-[#C7D3C9]/80">This overview describes the initiative’s current working structure; it is not a statement of government registration or statutory approval.</p>
                     </div>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <article className="border border-white/10 bg-[#151815] p-4 sm:p-5">
@@ -1409,7 +1403,6 @@ export default function Team({
                       </article>
                     </div>
                   </div>
-                  <p className="mt-6 border-t border-white/10 pt-5 text-sm leading-relaxed text-[#C7D3C9]/80">Explore a section to meet the people and read profiles related to each responsibility. Orakzai Foundation is an independent humanitarian initiative; registration approval is pending.</p>
                 </section>
               </motion.div>
             )}
