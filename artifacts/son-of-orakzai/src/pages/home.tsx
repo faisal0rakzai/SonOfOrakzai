@@ -156,6 +156,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="shamim-partnership-title" className="border-b border-white/15 bg-black px-5 py-16 text-white sm:px-10 sm:py-20 lg:px-16">
+        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-3xl"><p className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]">Supporting commercial initiative</p><h2 id="shamim-partnership-title" className="text-3xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-5xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Shamim Forever: luxury with purpose.</h2><p className="mt-5 max-w-2xl text-base leading-7 text-white/65">Shamim Forever has announced a commitment to allocate 40% of its net profits toward Orakzai Foundation’s humanitarian mission and community development initiatives.</p><p className="mt-3 max-w-2xl text-sm leading-6 text-white/45">This is an announced commitment, not a claim of funds received. No transfer amount or date is published unless completed and documented.</p></div>
+          <a href="https://www.shamimforever.com/orakzai-foundation/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 border border-[#D4AF37] px-6 py-3 text-sm font-bold text-[#D4AF37] transition-colors hover:bg-[#D4AF37] hover:text-[#00120B]">View Shamim Forever commitment <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+        </div>
+      </section>
+
       <section aria-labelledby="join-title" className="border-t border-white/15 bg-black px-5 py-16 text-white sm:px-10 sm:py-20 lg:px-16">
         <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl"><p className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]">Join the movement</p><h2 id="join-title" className="text-4xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Apni Matti, Apne Log.</h2><p className="mt-5 max-w-xl text-base leading-7 text-white/70">Join the Orakzai community in building a stronger, educated and prosperous future for every generation.</p></div>
