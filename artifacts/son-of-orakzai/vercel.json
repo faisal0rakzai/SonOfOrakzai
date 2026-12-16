@@ -5,7 +5,7 @@
       "destination": "/emergency-medical-treatment/index.html"
     },
     {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|manus-routes\\.json$|favicon\\.svg$|favicon\\.ico$|favicon-48\\.png$|apple-touch-icon\\.png$|og-image\\.png$|hero-poster\\.jpg$).*)",
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|manus-routes\\.json$|favicon\\.svg$|favicon\\.ico$|favicon-48\\.png$|favicon-48x48\\.png$|favicon-96x96\\.png$|orakzai-official-icon\\.png$|apple-touch-icon\\.png$|og-image\\.png$|hero-poster\\.jpg$).*)",
       "destination": "/index.html"
     }
   ]

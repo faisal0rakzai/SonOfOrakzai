@@ -252,6 +252,7 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     "@id": `${SITE_ORIGIN}/#organization`,
     name: SITE_NAME,
+    alternateName: "Orakzai",
     url: `${SITE_ORIGIN}/`,
     logo: {
       "@type": "ImageObject",
@@ -302,6 +303,7 @@ export function buildWebsiteJsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_ORIGIN}/#website`,
     name: SITE_NAME,
+    alternateName: "Orakzai",
     url: `${SITE_ORIGIN}/`,
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
   };
