@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 const GOLD = "#76B900";
-const logoPath = "/orakzai-org-logo.png";
+const logoPath = "/orakzai-official-icon.png";
 
 type NavIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
@@ -157,7 +157,7 @@ export function Navbar() {
           {isHome ? (
             <Link href="/" className="flex min-w-0 items-center gap-2.5 flex-shrink-0">
               <img
-                src="/orakzai-foundation-mark.webp"
+                src="/orakzai-official-icon.png"
                 alt="Orakzai Foundation"
                 width="44"
                 height="44"

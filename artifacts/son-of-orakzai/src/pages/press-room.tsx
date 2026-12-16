@@ -87,7 +87,7 @@ export default function PressRoom() {
         "@id": `${SITE_ORIGIN}/#organization`,
         name: "Orakzai Foundation",
         url: `${SITE_ORIGIN}/`,
-        logo: `${SITE_ORIGIN}/orakzai-org-logo.png`,
+        logo: `${SITE_ORIGIN}/orakzai-official-icon.png`,
         email: "press@orakzai.org",
         contactPoint: {
           "@type": "ContactPoint",
@@ -325,7 +325,7 @@ export default function PressRoom() {
 
             <div className="mt-7 grid gap-3 md:grid-cols-2">
               <a
-                href="/orakzai-org-logo.png"
+                href="/orakzai-official-icon.png"
                 download
                 className="group flex min-h-28 items-center justify-between gap-4 border border-white/10 bg-[#111111] p-5 transition-colors hover:border-[#76B900]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76B900]"
               >

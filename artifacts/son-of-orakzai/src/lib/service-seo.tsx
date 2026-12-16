@@ -33,12 +33,12 @@ export function useServiceSeo({ slug, title, description, keywords, serviceType 
     setMeta("og:title", title, true);
     setMeta("og:description", description, true);
     setMeta("og:site_name", "Orakzai Foundation", true);
-    setMeta("og:image", "https://www.orakzai.org/orakzai-green-icon.png", true);
+    setMeta("og:image", "https://www.orakzai.org/orakzai-official-icon.png", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:url", canonical);
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
-    setMeta("twitter:image", "https://www.orakzai.org/orakzai-green-icon.png");
+    setMeta("twitter:image", "https://www.orakzai.org/orakzai-official-icon.png");
 
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     const previousCanonical = canonicalLink?.href;

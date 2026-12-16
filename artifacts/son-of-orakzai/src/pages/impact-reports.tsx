@@ -88,7 +88,7 @@ function useImpactReportsSeo() {
     schema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: "Orakzai Foundation", url: `${SITE_ORIGIN}/`, logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/orakzai-green-icon.png` } },
+        { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: "Orakzai Foundation", url: `${SITE_ORIGIN}/`, logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/orakzai-official-icon.png` } },
         { "@type": "WebPage", "@id": `${CANONICAL_URL}#webpage`, url: CANONICAL_URL, name: PAGE_TITLE, description: PAGE_DESCRIPTION, inLanguage: "en", isPartOf: { "@id": `${SITE_ORIGIN}/#website` }, publisher: { "@id": `${SITE_ORIGIN}/#organization` }, about: { "@id": `${SITE_ORIGIN}/#organization` }, keywords: IMPACT_REPORTS_SEO.keywords.join(", "), breadcrumb: { "@id": `${CANONICAL_URL}#breadcrumb` }, mainEntity: { "@id": `${CANONICAL_URL}#report-2025` } },
         { "@type": "BreadcrumbList", "@id": `${CANONICAL_URL}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` }, { "@type": "ListItem", position: 2, name: "Impact Reports & Metrics", item: CANONICAL_URL }] },
         { "@type": "Report", "@id": `${CANONICAL_URL}#report-2025`, name: "Annual Impact Report 2025", description: REPORT_DESCRIPTION, url: `${SITE_ORIGIN}${REPORT_URL}`, inLanguage: "en", publisher: { "@id": `${SITE_ORIGIN}/#organization` } },

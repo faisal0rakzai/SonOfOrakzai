@@ -129,7 +129,7 @@ export default function Verify() {
                 <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(212,175,55,0.18)", background: "rgba(212,175,55,0.05)" }}>
                   <div className="flex items-center gap-2">
                     <div className="rounded-full overflow-hidden w-8 h-8" style={{ border: `1px solid rgba(212,175,55,0.6)` }}>
-                      <img src="/orakzai-green-icon.png" alt="Logo" className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                      <img src="/orakzai-official-icon.png" alt="Logo" className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
                     </div>
                     <span className="text-[9px] font-black tracking-[0.2em] uppercase" style={{ color: GOLD }}>Orakzai Foundation</span>
                   </div>

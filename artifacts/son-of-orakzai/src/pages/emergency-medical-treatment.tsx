@@ -154,7 +154,7 @@ export default function EmergencyMedicalTreatment() {
           <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-14 sm:px-8 lg:px-12 lg:pb-28 lg:pt-20">
             <div className="mb-12 flex items-center justify-between border-b border-white/10 pb-5">
               <Link href="/" className="flex items-center gap-3" aria-label="Return to Orakzai Foundation home">
-                <img src="/orakzai-green-icon.png" alt="Orakzai Foundation" className="h-11 w-11 rounded-full border border-[#d4af37] object-contain" />
+                <img src="/orakzai-official-icon.png" alt="Orakzai Foundation" className="h-11 w-11 rounded-full border border-[#d4af37] object-contain" />
                 <div><p className="text-sm font-semibold tracking-[0.18em] text-white">ORAKZAI FOUNDATION</p><p className="text-[10px] uppercase tracking-[0.28em] text-[#d4af37]">Humanitarian appeal</p></div>
               </Link>
               <nav className="hidden items-center gap-7 text-sm text-white/70 md:flex" aria-label="Campaign navigation">
