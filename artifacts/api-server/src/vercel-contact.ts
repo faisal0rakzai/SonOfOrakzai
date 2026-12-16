@@ -1,5 +1,3 @@
-import { SubmitContactBody } from "@workspace/api-zod";
-
 const windowMs = 10 * 60 * 1000;
 const maxRequestsPerWindow = 6;
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
@@ -50,14 +48,20 @@ export default async function handler(req: any, res: any) {
     ? { count: current.count + 1, resetAt: current.resetAt }
     : { count: 1, resetAt: now + windowMs });
 
-  const parsed = SubmitContactBody.safeParse(req.body);
-  if (!parsed.success) {
+  const body = req.body as Record<string, unknown>;
+  const { name, email, phone, subject, message } = body;
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    (phone !== undefined && phone !== null && typeof phone !== "string") ||
+    typeof subject !== "string" ||
+    typeof message !== "string"
+  ) {
     return sendJson(res, 400, { error: "Please review the required contact fields and try again." });
   }
 
-  const { name, email, phone, subject, message } = parsed.data;
-  const country = req.body.country;
-  const category = req.body.category;
+  const country = body.country;
+  const category = body.category;
   if (typeof country !== "string" || country.trim().length < 2 || country.length > 100 || typeof category !== "string" || !Object.hasOwn(categoryLabels, category) || req.body.consent !== true) {
     return sendJson(res, 400, { error: "Country, inquiry topic and privacy consent are required." });
   }
@@ -77,7 +81,10 @@ export default async function handler(req: any, res: any) {
   try {
     // Load lazily so missing production database configuration becomes an explicit 503,
     // not a function-initialization crash or a false success.
-    const { db, contactMessagesTable } = await import("@workspace/db");
+    const [{ db }, { contactMessagesTable }] = await Promise.all([
+      import("@workspace/db"),
+      import("@workspace/db/schema"),
+    ]);
     const [saved] = await db
       .insert(contactMessagesTable)
       .values({ name: name.trim(), email: email.trim(), phone: phone?.trim() || null, subject: storedSubject, message: storedMessage })
