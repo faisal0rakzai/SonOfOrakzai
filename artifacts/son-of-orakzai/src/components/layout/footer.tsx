@@ -28,7 +28,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-black text-white">
       <div className="mx-auto max-w-[1240px] px-5 pb-8 pt-20 sm:px-10 sm:pt-28 lg:px-16">
         <div className="max-w-3xl">
-          <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-white/45">Orakzai Foundation</p>
+          <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-white/60">Orakzai Foundation</p>
           <h2 className="text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Build a stronger future, together.</h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-white/55">Explore the work, people and ideas shaping a more connected Orakzai community.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -40,7 +40,7 @@ export function Footer() {
         <div className="mt-24 grid gap-10 border-b border-white/10 pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
             <p className="mb-4 text-xs text-white/50">Stay connected with Orakzai Foundation</p>
-            <a href="mailto:info@orakzai.org" className="flex min-h-14 max-w-xl items-center justify-between rounded-full border border-white/15 px-6 text-sm text-white/45 transition-colors hover:border-[#D4AF37] hover:text-white"><span>info@orakzai.org</span><Mail className="h-4 w-4" /></a>
+            <a href="mailto:info@orakzai.org" className="flex min-h-14 max-w-xl items-center justify-between rounded-full border border-white/15 px-6 text-sm text-white/60 transition-colors hover:border-[#D4AF37] hover:text-white"><span>info@orakzai.org</span><Mail className="h-4 w-4" /></a>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             {socialLinks.map(({ Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 text-white/75 transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"><Icon /></a>)}
@@ -56,8 +56,8 @@ export function Footer() {
             <span className="relative block whitespace-nowrap bg-gradient-to-b from-[#76B900] via-[#76B900] to-[#182700] bg-clip-text text-[clamp(6rem,25vw,18rem)] font-black leading-[0.74] tracking-[-0.1em] text-transparent transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "Inter, Arial, sans-serif" }}>Orakzai</span>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-black/75 via-black/30 to-transparent blur-[5px]" />
           </a>
-          <p className="mt-8 max-w-2xl font-mono text-xs leading-7 text-white/45">Orakzai Foundation connects communities through education, humanitarian assistance, opportunity and collective progress. Information on this website is provided for general informational purposes.</p>
-          <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.14em] text-white/35 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} Orakzai Foundation. All rights reserved.</span><span className="flex items-center gap-5"><a href="tel:+923360854603" className="inline-flex items-center gap-2 hover:text-white"><Phone className="h-3 w-3" /> +92 336 0854603</a><a href="/site-map" className="hover:text-white">Site map</a></span></div>
+          <p className="mt-8 max-w-2xl font-mono text-xs leading-7 text-white/60">Orakzai Foundation connects communities through education, humanitarian assistance, opportunity and collective progress. Information on this website is provided for general informational purposes.</p>
+          <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[10px] uppercase tracking-[0.14em] text-white/60 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} Orakzai Foundation. All rights reserved.</span><span className="flex items-center gap-5"><a href="tel:+923360854603" className="inline-flex items-center gap-2 hover:text-white"><Phone className="h-3 w-3" /> +92 336 0854603</a><a href="/site-map" className="hover:text-white">Site map</a></span></div>
         </div>
       </div>
     </footer>
