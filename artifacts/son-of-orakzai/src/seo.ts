@@ -5,7 +5,7 @@ export const SITE_NAME = "Orakzai Foundation";
 export const SITE_DESCRIPTION =
   "Orakzai Foundation is an independent humanitarian initiative working to support vulnerable communities through humanitarian assistance, education, healthcare, legal advocacy and sustainable community development.";
 export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-image-v2.png`;
-export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-official-icon.png`;
+export const SITE_LOGO = `${SITE_ORIGIN}/orakzai-foundation-icon.png`;
 export const OUR_STORY_SEO = {
   title: "Orakzai History & Heritage | Our Story – Orakzai Foundation",
   description: "Explore Orakzai history and heritage through the story of Tirah, ancestral identity, Jirga tradition, displacement and the global diaspora.",
@@ -252,7 +252,7 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     "@id": `${SITE_ORIGIN}/#organization`,
     name: SITE_NAME,
-    alternateName: "Orakzai",
+    alternateName: ["Orakzai.org", "Orakzai Foundation"],
     url: `${SITE_ORIGIN}/`,
     logo: {
       "@type": "ImageObject",
@@ -303,7 +303,7 @@ export function buildWebsiteJsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_ORIGIN}/#website`,
     name: SITE_NAME,
-    alternateName: "Orakzai",
+    alternateName: ["Orakzai.org", "Orakzai Foundation"],
     url: `${SITE_ORIGIN}/`,
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
   };
