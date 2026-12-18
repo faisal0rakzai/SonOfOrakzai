@@ -1,5 +1,3 @@
-import pg from "pg";
-
 const windowMs = 10 * 60 * 1000;
 const maxRequestsPerWindow = 6;
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
@@ -16,20 +14,6 @@ const categoryLabels: Record<string, string> = {
 const contactAddress = "info@orakzai.org";
 const sender = "Orakzai <noreply@orakzai.org>";
 const supportAddress = "support@orakzai.org";
-const { Pool } = pg;
-
-let contactPool: ReturnType<typeof createContactPool> | undefined;
-
-function createContactPool() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) throw new Error("DATABASE_URL is not configured.");
-  return new Pool({ connectionString, max: 3, connectionTimeoutMillis: 10_000 });
-}
-
-function getContactPool() {
-  contactPool ??= createContactPool();
-  return contactPool;
-}
 
 function sendJson(res: any, status: number, payload: Record<string, unknown>) {
   res.status(status).setHeader("Cache-Control", "no-store").json(payload);
@@ -107,6 +91,41 @@ function sendContactEmails(input: {
   ]);
 }
 
+async function persistContactMessage(input: {
+  name: string;
+  email: string;
+  phone: string | null;
+  subject: string;
+  message: string;
+}): Promise<{ id: number }> {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const secretKey = process.env.SUPABASE_SECRET_KEY;
+  if (!supabaseUrl || !secretKey) throw new Error("Supabase server credentials are not configured.");
+
+  const endpoint = new URL("/rest/v1/contact_messages", supabaseUrl);
+  endpoint.searchParams.set("select", "id");
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      apikey: secretKey,
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+    },
+    body: JSON.stringify(input),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) {
+    // Do not log the response body; it may contain submitted personal data.
+    console.error("Supabase contact insert failed with status:", response.status);
+    throw new Error("Supabase contact insert failed.");
+  }
+
+  const rows = await response.json() as Array<{ id: number }>;
+  const saved = rows[0];
+  if (!saved || !Number.isSafeInteger(saved.id)) throw new Error("Supabase contact insert returned no id.");
+  return saved;
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -175,14 +194,13 @@ export default async function handler(req: any, res: any) {
   ].join("\n");
 
   try {
-    const result = await getContactPool().query<{ id: number }>(
-      `INSERT INTO contact_messages (name, email, phone, subject, message)
-       VALUES ($1, $2, $3, $4, $5)
-       RETURNING id`,
-      [cleanName, cleanEmail, phone?.trim() || null, storedSubject, storedMessage],
-    );
-    const saved = result.rows[0];
-    if (!saved) throw new Error("Contact message insert returned no row.");
+    const saved = await persistContactMessage({
+      name: cleanName,
+      email: cleanEmail,
+      phone: phone?.trim() || null,
+      subject: storedSubject,
+      message: storedMessage,
+    });
 
     const [notificationSent, confirmationSent] = await sendContactEmails({
       name: cleanName,
@@ -196,7 +214,7 @@ export default async function handler(req: any, res: any) {
     return sendJson(res, 201, { message: "Inquiry received.", id: saved.id, notificationSent, confirmationSent });
   } catch (error) {
     // Do not log request contents or personal data.
-    console.error("Contact submission persistence failed:", error instanceof Error ? error.message : "unknown error");
+    console.error("Contact submission persistence failed:", error instanceof Error ? error.name : "unknown error");
     return sendJson(res, 503, { error: "The contact submission service is temporarily unavailable." });
   }
 }
