@@ -217,7 +217,23 @@ export default async function handler(req: any, res: any) {
     return sendJson(res, 201, { message: "Inquiry received.", id: saved.id, notificationSent, confirmationSent });
   } catch (error) {
     // Do not log request contents or personal data.
-    console.error("Contact submission persistence failed:", error instanceof Error ? error.name : "unknown error");
+    const failureText = error instanceof Error ? error.message.toLowerCase() : "";
+    const failureKind = failureText.includes("fetch failed")
+      ? "fetch_failed"
+      : failureText.includes("invalid url")
+        ? "invalid_url"
+        : /timeout|timed out/.test(failureText)
+          ? "timeout"
+          : "other";
+    const cause = error instanceof Error ? (error as Error & { cause?: unknown }).cause : undefined;
+    const causeCode = typeof cause === "object" && cause !== null && "code" in cause && typeof cause.code === "string"
+      ? cause.code.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40)
+      : undefined;
+    console.error("Contact submission persistence failed:", JSON.stringify({
+      name: error instanceof Error ? error.name : "unknown",
+      failureKind,
+      causeCode,
+    }));
     return sendJson(res, 503, { error: "The contact submission service is temporarily unavailable." });
   }
 }
