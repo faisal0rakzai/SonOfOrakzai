@@ -94,7 +94,16 @@ export default function Home() {
         {/* Purpose: universal institutional identity */}
         <section id="purpose" aria-labelledby="purpose-title" className="bg-[#050505] px-5 py-24 sm:px-10 sm:py-32 lg:px-16">
           <div className="mx-auto grid max-w-[1240px] items-start gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-28">
-            <div><Eyebrow>Our purpose</Eyebrow><h2 id="purpose-title" className="max-w-xl text-4xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-6xl">Progress begins with people.</h2></div>
+            <div>
+              <Eyebrow>Our purpose</Eyebrow>
+              <h2 id="purpose-title" className="max-w-xl text-4xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-6xl">Progress begins with people.</h2>
+              <div className="relative mt-9 aspect-[4/3] overflow-hidden bg-black">
+                <video autoPlay muted loop playsInline poster="/hero-poster.jpg" aria-label="Community-led progress and humanitarian work" className="absolute inset-0 h-full w-full object-cover object-center">
+                  <source src="/progress-begins-with-people.mp4" type="video/mp4" />
+                </video>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" aria-hidden="true" />
+              </div>
+            </div>
             <div className="max-w-2xl"><p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">Orakzai Foundation works with communities to create greater safety, dignity and possibility.</p><p className="mt-6 text-base leading-7 text-white/58">From humanitarian support to education, livelihoods and connection, our work is grounded in listening and designed around practical pathways forward.</p><div className="mt-8 flex flex-wrap gap-x-8 gap-y-4"><ArrowLink href="/about">Our story</ArrowLink><ArrowLink href="/mission-vision">Mission & vision</ArrowLink></div></div>
           </div>
         </section>
