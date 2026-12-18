@@ -405,6 +405,21 @@
   background-image: none !important;
 }
 
+/* Keep the institutional canvas black from the fixed header through every
+   service section, including legacy inline emerald/gradient surfaces. */
+.service-route > header,
+.service-route > header > div,
+.service-route [style*="#001B0D"],
+.service-route [style*="#010e07"],
+.service-route [style*="#010f09"],
+.service-route [style*="rgba(0,18,11"],
+.service-route [style*="rgba(1,20,12"],
+.service-route [style*="rgba(1,18,10"],
+.service-route [style*="linear-gradient(180deg, #001B0D"] {
+  background: var(--service-bg) !important;
+  background-image: none !important;
+}
+
 .service-route form {
   background: var(--service-form) !important;
   border-color: var(--service-border) !important;
