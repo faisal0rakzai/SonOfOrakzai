@@ -11,9 +11,84 @@ const categoryLabels: Record<string, string> = {
   media: "Media & press inquiries",
   general: "General information",
 };
+const contactAddress = "info@orakzai.org";
+const sender = "Orakzai <noreply@orakzai.org>";
+const supportAddress = "support@orakzai.org";
 
 function sendJson(res: any, status: number, payload: Record<string, unknown>) {
   res.status(status).setHeader("Cache-Control", "no-store").json(payload);
+}
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]!);
+}
+
+async function sendResendEmail(payload: Record<string, unknown>): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) {
+      // Do not log provider response bodies; they may contain recipient details.
+      console.error("Contact email delivery failed with status:", response.status);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("Contact email delivery failed:", error instanceof Error ? error.name : "unknown error");
+    return false;
+  }
+}
+
+function sendContactEmails(input: {
+  name: string;
+  email: string;
+  country: string;
+  topic: string;
+  subject: string;
+  message: string;
+}) {
+  const { name, email, country, topic, subject, message } = input;
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeCountry = escapeHtml(country);
+  const safeTopic = escapeHtml(topic);
+  const safeSubject = escapeHtml(subject);
+  const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
+
+  return Promise.all([
+    sendResendEmail({
+      from: sender,
+      to: [contactAddress],
+      reply_to: email,
+      subject: `Website contact: ${topic} — ${subject}`,
+      text: ["A new contact form inquiry was submitted.", "", `Name: ${name}`, `Email: ${email}`, `Country: ${country}`, `Topic: ${topic}`, `Subject: ${subject}`, "", "Message:", message].join("\n"),
+      html: `<h2>New website contact inquiry</h2><p><strong>Name:</strong> ${safeName}<br><strong>Email:</strong> ${safeEmail}<br><strong>Country:</strong> ${safeCountry}<br><strong>Topic:</strong> ${safeTopic}<br><strong>Subject:</strong> ${safeSubject}</p><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
+    }),
+    sendResendEmail({
+      from: sender,
+      to: [email],
+      reply_to: supportAddress,
+      subject: "We received your message — Orakzai",
+      text: [`Hello ${name},`, "", "This is an automatic confirmation that Orakzai Foundation received your website inquiry.", `Topic: ${topic}`, `Subject: ${subject}`, "", "This confirms submission only. It is not a promise of a response time, eligibility, representation, funding, or assistance. If you need to follow up, contact info@orakzai.org.", "", "Orakzai Foundation", "info@orakzai.org"].join("\n"),
+      html: `<p>Hello ${safeName},</p><p>This is an automatic confirmation that Orakzai Foundation received your website inquiry.</p><p><strong>Topic:</strong> ${safeTopic}<br><strong>Subject:</strong> ${safeSubject}</p><p>This confirms submission only. It is not a promise of a response time, eligibility, representation, funding, or assistance. If you need to follow up, contact <a href="mailto:info@orakzai.org">info@orakzai.org</a>.</p><p>Orakzai Foundation</p>`,
+    }),
+  ]);
 }
 
 export default async function handler(req: any, res: any) {
@@ -68,14 +143,19 @@ export default async function handler(req: any, res: any) {
   if (name.trim().length < 2 || name.length > 120 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || subject.trim().length < 4 || subject.length > 160 || message.trim().length < 20 || message.length > 5000 || (phone && phone.length > 50)) {
     return sendJson(res, 400, { error: "One or more fields are outside the allowed length." });
   }
+  const cleanName = name.trim();
+  const cleanEmail = email.trim();
+  const cleanCountry = country.trim();
+  const cleanSubject = subject.trim().replace(/[\r\n]+/g, " ");
+  const cleanMessage = message.trim();
   const topic = categoryLabels[category];
-  const storedSubject = `${topic}: ${subject.trim()}`;
+  const storedSubject = `${topic}: ${cleanSubject}`;
   const storedMessage = [
-    `Country: ${country.trim()}`,
+    `Country: ${cleanCountry}`,
     `Inquiry category: ${topic}`,
     "Contact privacy notice accepted: Yes",
     "",
-    message.trim(),
+    cleanMessage,
   ].join("\n");
 
   try {
@@ -87,10 +167,19 @@ export default async function handler(req: any, res: any) {
     ]);
     const [saved] = await db
       .insert(contactMessagesTable)
-      .values({ name: name.trim(), email: email.trim(), phone: phone?.trim() || null, subject: storedSubject, message: storedMessage })
+      .values({ name: cleanName, email: cleanEmail, phone: phone?.trim() || null, subject: storedSubject, message: storedMessage })
       .returning({ id: contactMessagesTable.id });
 
-    return sendJson(res, 201, { message: "Inquiry received.", id: saved.id });
+    const [notificationSent, confirmationSent] = await sendContactEmails({
+      name: cleanName,
+      email: cleanEmail,
+      country: cleanCountry,
+      topic,
+      subject: cleanSubject,
+      message: cleanMessage,
+    });
+
+    return sendJson(res, 201, { message: "Inquiry received.", id: saved.id, notificationSent, confirmationSent });
   } catch (error) {
     // Do not log request contents or personal data.
     console.error("Contact submission persistence failed:", error instanceof Error ? error.message : "unknown error");

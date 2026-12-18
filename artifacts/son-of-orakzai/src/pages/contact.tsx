@@ -84,6 +84,7 @@ function jsonLd() {
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<{ notificationSent: boolean; confirmationSent: boolean } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const {
@@ -117,12 +118,13 @@ export default function Contact() {
           website: values.website ?? "",
         }),
       });
-      const result = await response.json().catch(() => null) as { error?: string; message?: string } | null;
+      const result = await response.json().catch(() => null) as { error?: string; message?: string; notificationSent?: boolean; confirmationSent?: boolean } | null;
       if (!response.ok) {
         if (response.status === 429) throw new Error("Too many submissions have been made from this connection. Please wait a little or email info@orakzai.org.");
         if (response.status === 503 || response.status === 404) throw new Error("The online submission service is temporarily unavailable. Please email info@orakzai.org; we could not confirm receipt of this form.");
         throw new Error(result?.error || result?.message || "We could not confirm receipt. Please email info@orakzai.org.");
       }
+      setEmailStatus({ notificationSent: result?.notificationSent === true, confirmationSent: result?.confirmationSent === true });
       setSubmitted(true);
       reset();
     } catch (error) {
@@ -229,8 +231,8 @@ export default function Contact() {
                 <div className="flex min-h-[390px] flex-col items-start justify-center" role="status" aria-live="polite">
                   <CheckCircle2 className="h-10 w-10 text-[#8ecb20]" aria-hidden="true" />
                   <h3 className="mt-5 text-2xl font-semibold">Inquiry received</h3>
-                  <p className="mt-3 max-w-lg text-sm leading-7 text-white/60">The contact system confirmed receipt of your message. This confirms submission only; it does not promise a response time or any particular service or outcome.</p>
-                  <button type="button" onClick={() => { setSubmitted(false); setSubmitError(""); }} className="mt-6 inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-[#76B900]/50 hover:text-[#9bd43d]">Send another inquiry <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></button>
+                  <p className="mt-3 max-w-lg text-sm leading-7 text-white/60">Your message has been saved for review{emailStatus?.notificationSent ? " and an email notification was sent to the Foundation contact address" : ", but we could not email the Foundation contact address"}. {emailStatus?.confirmationSent ? "An automatic confirmation email was sent to the address you provided." : "We could not send the automatic email confirmation; please check your email address or contact info@orakzai.org."} This confirms submission only; it does not promise a response time or any particular service or outcome.</p>
+                  <button type="button" onClick={() => { setSubmitted(false); setEmailStatus(null); setSubmitError(""); }} className="mt-6 inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-[#76B900]/50 hover:text-[#9bd43d]">Send another inquiry <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -248,8 +250,8 @@ export default function Contact() {
 
                   <div id="privacy" className="border border-white/[0.08] bg-[#171717] p-4 sm:p-5">
                     <h3 className="text-sm font-semibold text-white">Contact privacy notice</h3>
-                    <p className="mt-2 text-xs leading-5 text-white/55">Your name, email, country, topic, subject and message are sent to the Foundation contact system and stored with the inquiry so it can be reviewed and answered. The country, topic and consent are included in the stored message record. No retention period is published. Please do not submit identity numbers, passwords, payment data, medical records or other sensitive documents. For a privacy question, email <a className="text-[#9bd43d] underline underline-offset-2" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-                    <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6 text-white/75"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#76B900]" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? "contact-consent-error" : undefined} {...register("consent")} /><span>I have read this Contact privacy notice and agree that my details may be used to review and reply to this inquiry. <span className="text-[#9bd43d]">*</span></span></label>
+                    <p className="mt-2 text-xs leading-5 text-white/55">Your name, email, country, topic, subject and message are stored with the inquiry and sent by email to the Foundation contact address. Your email address is also used to send an automatic submission confirmation. Email delivery is handled by Resend. The country, topic and consent are included in the stored message record. No retention period is published. Please do not submit identity numbers, passwords, payment data, medical records or other sensitive documents. For a privacy question, email <a className="text-[#9bd43d] underline underline-offset-2" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+                    <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6 text-white/75"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#76B900]" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? "contact-consent-error" : undefined} {...register("consent")} /><span>I have read this Contact privacy notice and agree that my details may be used to review and reply to this inquiry, including an email confirmation. <span className="text-[#9bd43d]">*</span></span></label>
                     {errors.consent && <p id="contact-consent-error" className="mt-2 text-xs text-red-300">{errors.consent.message}</p>}
                   </div>
 
