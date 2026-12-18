@@ -73,8 +73,10 @@ export default function Home() {
       <main className="bg-[#050505] text-white">
         {/* Hero: a confident promise before the detail */}
         <section aria-labelledby="home-hero-title" className="relative isolate min-h-[calc(100svh-72px)] overflow-hidden bg-black">
-          <img src="/hero-orakzai-community.webp" alt="Community members gathered together" width={1920} height={1280} className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" fetchPriority="high" decoding="async" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.98)_0%,rgba(0,0,0,.87)_34%,rgba(0,0,0,.42)_70%,rgba(0,0,0,.16)_100%)]" aria-hidden="true" />
+          <video autoPlay muted loop playsInline poster="/hero-orakzai-community.webp" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center">
+            <source src="/orakzai-foundation-hero.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#050505_0%,rgba(5,5,5,.2)_42%,rgba(0,0,0,.25)_100%)]" aria-hidden="true" />
           <div className="relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1480px] flex-col justify-end px-5 pb-9 pt-32 sm:px-10 sm:pb-14 lg:px-16 lg:pb-20">
             <div className="max-w-5xl">
