@@ -139,12 +139,12 @@ export function Navbar() {
     <header
       className={cn("fixed top-0 left-0 right-0 z-50", isHome ? "transition-colors duration-300" : "transition-all duration-500")}
       style={{
-        background: isHome ? "#000000" : isScrolled ? "rgba(1,18,10,0.88)" : "rgba(1,18,10,0.22)",
+        background: isHome ? "transparent" : isScrolled ? "rgba(1,18,10,0.88)" : "rgba(1,18,10,0.22)",
         backdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
         WebkitBackdropFilter: isHome ? "none" : "blur(22px) saturate(160%)",
-        borderBottom: isHome ? "1px solid rgba(0,41,29,0.12)" : isScrolled ? "1px solid rgba(118,185,0,0.20)" : "1px solid rgba(118,185,0,0.07)",
+        borderBottom: isHome ? "none" : isScrolled ? "1px solid rgba(118,185,0,0.20)" : "1px solid rgba(118,185,0,0.07)",
         boxShadow: isHome ? "none" : isScrolled ? "0 6px 40px rgba(0,0,0,0.35), 0 1px 0 rgba(118,185,0,0.08) inset" : "none",
-        padding: isHome ? "9px 0" : isScrolled ? "12px 0" : "14px 0",
+        padding: isHome ? "14px 0" : isScrolled ? "12px 0" : "14px 0",
       }}
     >
       {/* Subtle top gold pinstripe */}
@@ -276,8 +276,8 @@ export function Navbar() {
 
           {/* ── MOBILE TOGGLE ── */}
           <button
-            className={cn("xl:hidden min-h-11 min-w-11 inline-flex items-center justify-center p-2", isHome ? "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2 focus-visible:ring-offset-black" : "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218]")}
-            style={isHome ? { color: "white", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "2px" } : { background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.15)" }}
+            className={cn("xl:hidden min-h-11 min-w-11 inline-flex items-center justify-center p-2", isHome ? "text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent" : "text-white rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff3b0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082218]")}
+            style={isHome ? { color: "white", background: "transparent", border: "none", boxShadow: "none" } : { background: "rgba(118,185,0,0.07)", border: "1px solid rgba(118,185,0,0.15)" }}
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
