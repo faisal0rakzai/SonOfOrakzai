@@ -1,3 +1,6 @@
+import { db } from "@workspace/db";
+import { contactMessagesTable } from "@workspace/db/schema/contact_messages";
+
 const windowMs = 10 * 60 * 1000;
 const maxRequestsPerWindow = 6;
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
@@ -159,12 +162,6 @@ export default async function handler(req: any, res: any) {
   ].join("\n");
 
   try {
-    // Load lazily so missing production database configuration becomes an explicit 503,
-    // not a function-initialization crash or a false success.
-    const [{ db }, { contactMessagesTable }] = await Promise.all([
-      import("@workspace/db"),
-      import("@workspace/db/schema/contact_messages"),
-    ]);
     const [saved] = await db
       .insert(contactMessagesTable)
       .values({ name: cleanName, email: cleanEmail, phone: phone?.trim() || null, subject: storedSubject, message: storedMessage })
