@@ -1,3 +1,6 @@
+/// <reference types="node" />
+/// <reference lib="dom" />
+
 const windowMs = 10 * 60 * 1000;
 const maxRequestsPerWindow = 6;
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
