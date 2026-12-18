@@ -42,7 +42,7 @@ async function sendResendEmail(payload: Record<string, unknown>): Promise<boolea
       },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(10_000),
-    });
+    }) as unknown as { ok: boolean; status: number };
     if (!response.ok) {
       // Do not log provider response bodies; they may contain recipient details.
       console.error("Contact email delivery failed with status:", response.status);
