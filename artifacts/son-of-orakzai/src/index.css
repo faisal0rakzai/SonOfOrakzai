@@ -374,3 +374,135 @@
   background: linear-gradient(90deg, #b8860b 0%, #d4af37 40%, #f5e07a 60%, #d4af37 80%, #b8860b 100%);
   box-shadow: 0 2px 8px rgba(212,175,55,0.4);
 }
+
+/* -------------------------------------------------------------------------
+   Services section: shared institutional black system
+   The service pages intentionally keep their existing React/state/API code;
+   this scoped layer standardises presentation across their different portals.
+------------------------------------------------------------------------- */
+.service-route {
+  --service-bg: #050505;
+  --service-secondary: #0a0a0a;
+  --service-card: #111111;
+  --service-form: #151515;
+  --service-border: #252525;
+  --service-accent: #76b900;
+  --service-copy: #ffffff;
+  --service-muted: #a1a1aa;
+  background: var(--service-bg) !important;
+  color: var(--service-copy);
+  overflow-x: clip;
+}
+
+.service-route > main,
+.service-route > main > section,
+.service-route > main > article {
+  background-color: var(--service-bg) !important;
+  color: var(--service-copy);
+}
+
+.service-route > main > section {
+  background-image: none !important;
+}
+
+.service-route form {
+  background: var(--service-form) !important;
+  border-color: var(--service-border) !important;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+}
+
+.service-route input,
+.service-route textarea,
+.service-route select,
+.service-route [role="combobox"] {
+  min-height: 3rem;
+  background-color: var(--service-form) !important;
+  border-color: var(--service-border) !important;
+  color: var(--service-copy) !important;
+  caret-color: var(--service-accent);
+}
+
+.service-route textarea {
+  min-height: 7rem;
+}
+
+.service-route input::placeholder,
+.service-route textarea::placeholder {
+  color: #737373 !important;
+  opacity: 1;
+}
+
+.service-route select option {
+  background: var(--service-form);
+  color: var(--service-copy);
+}
+
+.service-route input:focus,
+.service-route textarea:focus,
+.service-route select:focus,
+.service-route [role="combobox"]:focus-visible {
+  border-color: var(--service-accent) !important;
+  outline: 2px solid rgba(118, 185, 0, 0.22) !important;
+  outline-offset: 1px;
+}
+
+/* Legacy emerald/glass panels become graphite cards while their content and
+   state logic remain unchanged. */
+.service-route [class*="bg-[#001B0D]"],
+.service-route [class*="bg-[#010e07]"],
+.service-route [class*="bg-[#010f09]"],
+.service-route [class*="bg-[#02150e]"],
+.service-route [class*="bg-[#06271B]"],
+.service-route .glass-emerald {
+  background: var(--service-card) !important;
+  border-color: var(--service-border) !important;
+}
+
+.service-route [class*="border-[#76B900]"],
+.service-route [style*="rgba(118,185,0"] {
+  border-color: var(--service-border) !important;
+}
+
+.service-route label {
+  color: var(--service-muted);
+}
+
+.service-route input[type="file"] {
+  min-height: 0;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.service-route input[type="checkbox"],
+.service-route input[type="radio"] {
+  min-height: 1rem;
+  accent-color: var(--service-accent);
+}
+
+.service-route button,
+.service-route a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.service-route button:focus-visible,
+.service-route a:focus-visible {
+  outline: 2px solid var(--service-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .service-route > main > section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .service-route form {
+    border-radius: 1rem !important;
+    padding: 1rem !important;
+  }
+
+  .service-route form button,
+  .service-route form a {
+    min-height: 3rem;
+  }
+}
