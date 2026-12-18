@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'wouter';
 import {
   ArrowDown,
@@ -51,6 +52,28 @@ function ArrowLink({ href, children, muted = false }: { href: string; children: 
   );
 }
 
+function LazyLoopVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      video.play().catch(() => undefined);
+      observer.disconnect();
+    }, { rootMargin: '240px 0px', threshold: 0.01 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video ref={videoRef} muted loop playsInline preload="none" poster={poster} aria-label={label} className="absolute inset-0 h-full w-full object-cover object-center">
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+}
+
 function PriorityCard({ item }: { item: Priority }) {
   const Icon = item.Icon;
   return (
@@ -93,9 +116,7 @@ export default function Home() {
 
         {/* Purpose: universal institutional identity */}
         <section id="purpose" aria-labelledby="purpose-title" className="relative isolate min-h-[100svh] overflow-hidden bg-black text-white">
-          <video autoPlay muted loop playsInline preload="auto" poster="/hero-poster.jpg" aria-label="Community-led progress and humanitarian work" className="absolute inset-0 h-full w-full object-cover object-center">
-            <source src="/progress-begins-with-people.mp4" type="video/mp4" />
-          </video>
+          <LazyLoopVideo src="/progress-begins-with-people.mp4" poster="/hero-poster.jpg" label="Community-led progress and humanitarian work" />
           <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#050505_0%,rgba(5,5,5,.25)_48%,rgba(0,0,0,.3)_100%)]" aria-hidden="true" />
           <div className="relative mx-auto flex min-h-[100svh] max-w-[1240px] items-end px-5 pb-14 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
@@ -108,9 +129,7 @@ export default function Home() {
 
         {/* Mission and vision: clear, non-quantified institutional promise */}
         <section aria-labelledby="mission-title" className="relative isolate min-h-[100svh] overflow-hidden border-y border-white/10 bg-black text-white">
-          <video autoPlay muted loop playsInline preload="auto" poster="/hero-poster.jpg" aria-label="Humanitarian action and long-term community development" className="absolute inset-0 h-full w-full object-cover object-center">
-            <source src="/humanitarian-action-long-term-view.mp4" type="video/mp4" />
-          </video>
+          <LazyLoopVideo src="/humanitarian-action-long-term-view.mp4" poster="/hero-poster.jpg" label="Humanitarian action and long-term community development" />
           <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#050505_0%,rgba(5,5,5,.25)_48%,rgba(0,0,0,.3)_100%)]" aria-hidden="true" />
           <div className="relative mx-auto flex min-h-[100svh] max-w-[1240px] items-end px-5 pb-14 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
