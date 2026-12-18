@@ -1,149 +1,94 @@
 import { Link } from 'wouter';
 import {
   ArrowUpRight,
-  Droplets,
+  ArrowDown,
   Globe2,
-  GraduationCap,
   HandHeart,
   HeartHandshake,
   ShieldCheck,
   Users,
+  GraduationCap,
+  Stethoscope,
+  Scale,
+  Sparkles,
+  Droplets,
 } from 'lucide-react';
 import { MainLayout } from '@/components/layout/main-layout';
 
 const GREEN = '#76B900';
-const INK = '#001B0D';
+const FOREST = '#002B18';
+const GRAPHITE = '#111315';
+const LIGHT = '#F5F7F4';
 
-const focusAreas = [
-  { number: '01', title: 'Education & scholarships', desc: 'Opening pathways to learning, mentorship and global opportunity for the next generation.', href: '/education-scholarships', image: '/hero-education.webp' },
-  { number: '02', title: 'Humanitarian relief', desc: 'Practical, dignity-first support for families facing crisis, displacement or urgent need.', href: '/social-welfare-relief', image: '/hero-relief.jpg' },
-  { number: '03', title: 'Healthcare & clean water', desc: 'Strengthening access to essential care, prevention, safe water and community infrastructure.', href: '/healthcare-infrastructure', image: '/healthcare-infrastructure.webp' },
-  { number: '04', title: 'Women & livelihoods', desc: 'Supporting skills, entrepreneurship and income pathways for women and local artisans.', href: '/women-empowerment-artisans', image: '/women-empowerment.webp' },
-  { number: '05', title: 'Youth & community', desc: 'Building confidence, connection and constructive opportunity for young people.', href: '/youth-sports-development', image: '/youth-sports.webp' },
-  { number: '06', title: 'Global diaspora', desc: 'Connecting Orakzai people, expertise and resources across borders.', href: '/global-diaspora-network', image: '/global-diaspora.webp' },
+const priorities = [
+  { number: '01', title: 'Humanitarian assistance', desc: 'Practical support that protects dignity and helps families navigate crisis and recovery.', href: '/social-welfare-relief', image: '/hero-relief.jpg', Icon: HandHeart },
+  { number: '02', title: 'Education & opportunity', desc: 'Scholarships, mentorship and pathways that help people shape their own future.', href: '/education-scholarships', image: '/hero-education.webp', Icon: GraduationCap },
+  { number: '03', title: 'Healthcare & wellbeing', desc: 'Improving access to care, prevention and essential community infrastructure.', href: '/healthcare-infrastructure', image: '/healthcare-infrastructure.webp', Icon: Stethoscope },
+  { number: '04', title: 'Human rights & protection', desc: 'Representation, advocacy and practical protection for communities and families.', href: '/rights-representation', image: '/rights-representation.webp', Icon: Scale },
+  { number: '05', title: 'Women & youth empowerment', desc: 'Skills, confidence and opportunity for women, young people and local leaders.', href: '/women-empowerment-artisans', image: '/women-empowerment.webp', Icon: Sparkles },
+  { number: '06', title: 'Sustainable community development', desc: 'Long-term solutions for livelihoods, clean water, connection and shared progress.', href: '/clean-water-sanitation', image: '/global-diaspora.webp', Icon: Droplets },
 ];
 
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return (
-    <p className={`mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] ${light ? 'text-white/65' : 'text-[#76B900]'}`}>
-      <span className={`h-px w-8 ${light ? 'bg-white/50' : 'bg-[#76B900]'}`} aria-hidden="true" />
-      {children}
-    </p>
-  );
+  return <p className={`mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] ${light ? 'text-white/65' : 'text-[#14532D]'}`}><span className={`h-px w-8 ${light ? 'bg-white/45' : 'bg-[#76B900]'}`} aria-hidden="true" />{children}</p>;
 }
 
-function TextLink({ href, children, inverse = false }: { href: string; children: React.ReactNode; inverse?: boolean }) {
-  return (
-    <Link href={href} className={`group inline-flex items-center gap-3 border-b pb-2 text-sm font-bold transition-colors ${inverse ? 'border-white/35 text-white hover:border-white' : 'border-[#76B900]/60 text-[#76B900] hover:border-[#76B900]'}`}>
-      {children}
-      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-    </Link>
-  );
+function ArrowLink({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
+  return <Link href={href} className={`group inline-flex items-center gap-3 border-b pb-2 text-sm font-bold transition-colors ${light ? 'border-white/35 text-white hover:border-white' : 'border-[#76B900]/70 text-[#14532D] hover:border-[#76B900]'}`}>{children}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></Link>;
 }
 
-function FocusCard({ item }: { item: typeof focusAreas[number] }) {
-  return (
-    <Link href={item.href} className="group block border-t border-white/15 pt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">
-      <div className="relative aspect-[1.32/1] overflow-hidden bg-[#0c2419]">
-        <img src={item.image} alt={item.title} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover grayscale-[18%] transition duration-700 group-hover:scale-[1.045] group-hover:grayscale-0" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#001B0D]/90 via-[#001B0D]/15 to-transparent" aria-hidden="true" />
-        <span className="absolute bottom-4 left-4 text-[11px] font-bold tracking-[0.2em] text-white/75">{item.number}</span>
-        <ArrowUpRight className="absolute bottom-4 right-4 h-5 w-5 text-[#76B900] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-      </div>
-      <h3 className="mt-5 max-w-sm text-[1.3rem] font-semibold leading-tight text-white transition-colors group-hover:text-[#76B900]">{item.title}</h3>
-      <p className="mt-3 max-w-sm text-sm leading-6 text-white/55">{item.desc}</p>
-    </Link>
-  );
+function PriorityCard({ item }: { item: typeof priorities[number] }) {
+  const Icon = item.Icon;
+  return <Link href={item.href} className="group block border-t border-[#001B0D]/15 pt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">
+    <div className="relative aspect-[1.28/1] overflow-hidden bg-[#dce5dc]">
+      <img src={item.image} alt={item.title} width={900} height={700} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#001B0D]/80 via-transparent to-transparent" aria-hidden="true" />
+      <span className="absolute bottom-4 left-4 text-[11px] font-bold tracking-[0.2em] text-white/80">{item.number}</span>
+      <Icon className="absolute bottom-4 right-4 h-5 w-5 text-[#76B900]" aria-hidden="true" />
+    </div>
+    <h3 className="mt-5 max-w-sm text-[1.3rem] font-semibold leading-tight text-[#111315] transition-colors group-hover:text-[#14532D]">{item.title}</h3>
+    <p className="mt-3 max-w-sm text-sm leading-6 text-[#6B7280]">{item.desc}</p>
+  </Link>;
 }
 
 export default function Home() {
-  return (
-    <MainLayout>
-      <section aria-labelledby="home-hero-title" className="relative isolate overflow-hidden bg-black text-white">
-        <div className="mx-auto grid min-h-[calc(100svh-72px)] max-w-[1480px] lg:grid-cols-[0.92fr_1.08fr]">
-          <div className="relative z-10 flex flex-col justify-end px-5 pb-12 pt-32 sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
-            <Eyebrow light>Global humanitarian action</Eyebrow>
-            <h1 id="home-hero-title" className="max-w-3xl text-[clamp(3.4rem,7vw,7.8rem)] font-semibold leading-[0.88] tracking-[-0.08em] text-white">Human possibility, without borders.</h1>
-            <p className="mt-8 max-w-xl text-base leading-7 text-white/68 sm:text-xl sm:leading-8">Orakzai Foundation is a global humanitarian and development organisation helping communities move from crisis to opportunity through education, relief, healthcare and local leadership.</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/impact" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#76B900] px-7 py-3 text-sm font-bold text-black transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Our global impact <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link href="/about" className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/30 px-7 py-3 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">Who we are <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </div>
-            <div className="mt-16 grid max-w-xl grid-cols-3 border-t border-white/20 pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/50 sm:mt-20">
-              <div className="border-r border-white/15 pr-4"><span className="block text-white">01</span><span className="mt-2 block leading-4">Humanitarian<br />response</span></div>
-              <div className="border-r border-white/15 px-4"><span className="block text-white">02</span><span className="mt-2 block leading-4">Long-term<br />development</span></div>
-              <div className="pl-4"><span className="block text-white">03</span><span className="mt-2 block leading-4">Global<br />connection</span></div>
-            </div>
-          </div>
-          <div className="relative min-h-[46svh] overflow-hidden lg:min-h-0">
-            <img src="/hero-orakzai-community.webp" alt="Community members gathered together" width={1920} height={1280} className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" fetchPriority="high" decoding="async" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/20 to-transparent lg:from-black lg:via-transparent" aria-hidden="true" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" aria-hidden="true" />
-            <div className="absolute bottom-6 right-5 border border-white/25 bg-black/45 px-4 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur-md sm:right-10 lg:right-16">Global action · Local leadership</div>
-          </div>
-        </div>
-      </section>
+  return <MainLayout>
+    {/* 01 — Cinematic hero */}
+    <section aria-labelledby="home-hero-title" className="relative isolate min-h-[calc(100svh-72px)] overflow-hidden bg-[#001B0D] text-white">
+      <img src="/hero-orakzai-community.webp" alt="Community members gathered together" width={1920} height={1280} className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" fetchPriority="high" decoding="async" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,#001B0D_0%,rgba(0,43,24,.93)_30%,rgba(0,43,24,.42)_70%,rgba(0,43,24,.1)_100%)]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(0deg,#001B0D_0%,transparent_48%,rgba(0,0,0,.22)_100%)]" aria-hidden="true" />
+      <div className="relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1480px] flex-col justify-end px-5 pb-10 pt-28 sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
+        <div className="max-w-4xl"><Eyebrow light>Community-led. Globally connected.</Eyebrow><h1 id="home-hero-title" className="max-w-4xl text-[clamp(3.1rem,7.5vw,8rem)] font-semibold leading-[0.9] tracking-[-0.075em]">Building a future where every community matters.</h1><p className="mt-8 max-w-2xl text-base leading-7 text-white/78 sm:text-xl sm:leading-8">Connecting humanitarian action, opportunity and community leadership to create lasting progress across borders.</p><div className="mt-9 flex flex-col gap-3 sm:flex-row"><Link href="/services" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#76B900] px-7 py-3 text-sm font-bold text-[#001B0D] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Explore our work <ArrowUpRight className="h-4 w-4" /></Link><Link href="/join" className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/45 px-7 py-3 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-[#001B0D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">Get involved <ArrowUpRight className="h-4 w-4" /></Link></div></div>
+        <div className="mt-16 flex items-center justify-between border-t border-white/20 pt-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 sm:mt-20"><span>Global action · Local leadership · Shared future</span><a href="#purpose" className="hidden items-center gap-2 hover:text-white sm:flex">Explore the story <ArrowDown className="h-4 w-4" /></a></div>
+      </div>
+    </section>
 
-      <section aria-label="Our focus" className="border-b border-[#76B900]/20 bg-[#001B0D] text-white">
-        <div className="mx-auto grid max-w-[1480px] grid-cols-2 sm:grid-cols-4">
-          {['Education', 'Humanitarian support', 'Opportunity', 'Global connection'].map((item, index) => (
-            <div key={item} className={`px-5 py-6 text-center text-[10px] font-bold uppercase tracking-[0.16em] text-white/65 sm:px-8 sm:py-7 sm:text-xs ${index < 3 ? 'border-r border-white/15' : ''}`}>{item}</div>
-          ))}
-        </div>
-      </section>
+    {/* 02 — Purpose */}
+    <section id="purpose" aria-labelledby="purpose-title" className="bg-white px-5 py-20 text-[#111315] sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto grid max-w-[1240px] items-start gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-28"><div><Eyebrow>Our purpose</Eyebrow><h2 id="purpose-title" className="max-w-xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Progress begins with people.</h2></div><div className="max-w-2xl"><p className="text-xl leading-8 sm:text-2xl sm:leading-9">Orakzai Foundation works with communities to create greater safety, dignity and possibility.</p><p className="mt-6 text-base leading-7 text-[#6B7280]">From immediate humanitarian support to long-term education, livelihoods and connection, we focus on practical pathways that help people and communities move forward.</p><div className="mt-8 flex flex-wrap gap-x-8 gap-y-4"><ArrowLink href="/about">Our story</ArrowLink><ArrowLink href="/mission-vision">Mission & vision</ArrowLink></div></div></div></section>
 
-      <section id="purpose" aria-labelledby="purpose-title" className="bg-black px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16">
-        <div className="mx-auto grid max-w-[1240px] items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-28">
-          <div>
-            <Eyebrow>Our purpose</Eyebrow>
-            <h2 id="purpose-title" className="max-w-xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Global in ambition. Human in action.</h2>
-          </div>
-          <div className="max-w-2xl">
-            <p className="text-xl leading-8 sm:text-2xl sm:leading-9">We work with communities facing inequality, crisis and limited opportunity to create greater safety, dignity and possibility.</p>
-            <p className="mt-6 text-base leading-7 text-white/60">From immediate humanitarian support to long-term education, livelihoods and connection, we work alongside communities to turn shared responsibility into practical progress — wherever that work is needed.</p>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4"><TextLink href="/about">Our story</TextLink><TextLink href="/mission-vision">Mission & vision</TextLink></div>
-          </div>
-        </div>
-      </section>
+    {/* 03 — Mission / vision */}
+    <section aria-labelledby="mission-title" className="bg-[#002B18] px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-24"><div><Eyebrow light>Mission & vision</Eyebrow><h2 id="mission-title" className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Humanitarian action with a long-term view.</h2><p className="mt-7 max-w-2xl text-base leading-7 text-white/68">We connect people, knowledge and resources around a simple belief: communities should have the agency and opportunity to shape their own future.</p><div className="mt-8"><ArrowLink href="/mission-vision" light>Read our mission and vision</ArrowLink></div></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1"><div className="border-l-2 border-[#76B900] pl-5"><p className="text-sm font-bold uppercase tracking-[0.16em] text-[#76B900]">Our mission</p><p className="mt-3 text-base leading-7 text-white/70">Turn shared responsibility into practical progress.</p></div><div className="border-l-2 border-white/25 pl-5"><p className="text-sm font-bold uppercase tracking-[0.16em] text-white/65">Our vision</p><p className="mt-3 text-base leading-7 text-white/70">A future where every community can thrive with dignity and opportunity.</p></div></div></div></section>
 
-      <section aria-labelledby="principles-title" className="bg-[#0a2a1a] px-5 py-16 text-white sm:px-10 sm:py-20 lg:px-16">
-        <div className="mx-auto grid max-w-[1240px] gap-8 md:grid-cols-3">
-          <div className="border-t border-[#76B900]/45 pt-5"><HeartHandshake className="mb-6 h-6 w-6 text-[#76B900]" /><h3 id="principles-title" className="text-xl font-semibold">Dignity first</h3><p className="mt-3 text-sm leading-6 text-white/60">We meet people as partners, not statistics.</p></div>
-          <div className="border-t border-[#76B900]/45 pt-5"><ShieldCheck className="mb-6 h-6 w-6 text-[#76B900]" /><h3 className="text-xl font-semibold">Built on trust</h3><p className="mt-3 text-sm leading-6 text-white/60">We are committed to responsible action and transparent reporting.</p></div>
-          <div className="border-t border-[#76B900]/45 pt-5"><Globe2 className="mb-6 h-6 w-6 text-[#76B900]" /><h3 className="text-xl font-semibold">Connected across borders</h3><p className="mt-3 text-sm leading-6 text-white/60">We turn diaspora knowledge and resources into community opportunity.</p></div>
-        </div>
-      </section>
+    {/* 04 — Priorities */}
+    <section aria-labelledby="priorities-title" className="bg-[#F5F7F4] px-5 py-20 text-[#111315] sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto max-w-[1240px]"><div className="flex flex-col justify-between gap-8 border-b border-[#001B0D]/15 pb-10 lg:flex-row lg:items-end"><div><Eyebrow>Humanitarian priorities</Eyebrow><h2 id="priorities-title" className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Where purpose becomes action.</h2></div><p className="max-w-sm text-sm leading-6 text-[#6B7280]">Six connected areas of work, shaped by community needs and built for lasting progress.</p></div><div className="mt-12 grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{priorities.map((item) => <PriorityCard key={item.number} item={item} />)}</div></div></section>
 
-      <section aria-labelledby="work-title" className="bg-[#001B0D] px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16">
-        <div className="mx-auto max-w-[1240px]">
-          <div className="flex flex-col justify-between gap-8 border-b border-white/15 pb-10 lg:flex-row lg:items-end">
-            <div><Eyebrow light>Our work</Eyebrow><h2 id="work-title" className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Six ways we move communities forward.</h2></div>
-            <p className="max-w-sm text-sm leading-6 text-white/55">Explore the programmes connecting immediate support with long-term progress.</p>
-          </div>
-          <div className="mt-12 grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{focusAreas.map((item) => <FocusCard key={item.href} item={item} />)}</div>
-          <div className="mt-14"><TextLink href="/services" inverse>Explore all programmes</TextLink></div>
-        </div>
-      </section>
+    {/* 05 — Human story */}
+    <section aria-labelledby="story-title" className="bg-white px-5 py-20 text-[#111315] sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-24"><div className="relative overflow-hidden"><img src="/hero-education.webp" alt="Students and community education" width={1280} height={720} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><div className="absolute bottom-0 left-0 border-l-2 border-[#76B900] bg-[#001B0D]/95 px-5 py-4 text-sm text-white">Education creates pathways that last.</div></div><div><Eyebrow>Community stories</Eyebrow><h2 id="story-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">The work is measured in people, not promises.</h2><p className="mt-6 max-w-xl text-base leading-7 text-[#6B7280]">Every programme begins with listening. Every partnership should leave people with more choice, more confidence and more possibility.</p><div className="mt-8"><ArrowLink href="/community-stories">Meet the communities</ArrowLink></div></div></div></section>
 
-      <section aria-labelledby="approach-title" className="bg-[#050505] px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
-          <div className="relative overflow-hidden bg-[#0a2a1a]"><img src="/hero-education.webp" alt="Students and community education" width={1280} height={720} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><div className="absolute bottom-0 left-0 border-l-2 border-[#76B900] bg-[#001B0D]/95 px-5 py-4 text-sm text-white">Education creates pathways that last.</div></div>
-          <div><Eyebrow>How we work</Eyebrow><h2 id="approach-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Practical action. Shared responsibility. Lasting change.</h2><p className="mt-6 max-w-xl text-base leading-7 text-white/60">We listen to communities, connect people who can help and focus resources where they can create meaningful, measurable progress.</p><div className="mt-9 grid gap-5 border-t border-white/15 pt-7 sm:grid-cols-3"><div><GraduationCap className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Education</p></div><div><HandHeart className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Relief</p></div><div><Users className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Opportunity</p></div></div></div>
-        </div>
-      </section>
+    {/* 06 — Field operations */}
+    <section aria-labelledby="operations-title" className="bg-[#111315] px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[.86fr_1.14fr] lg:gap-24"><div><Eyebrow light>Field operations</Eyebrow><h2 id="operations-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">From intention to implementation.</h2><p className="mt-6 max-w-xl text-base leading-7 text-white/62">See how programmes, community initiatives and practical projects are developed, delivered and documented.</p><div className="mt-8"><ArrowLink href="/field-operations" light>Explore field operations</ArrowLink></div></div><div className="relative overflow-hidden"><img src="/hero-relief.jpg" alt="Humanitarian support and field activity" width={1280} height={850} loading="lazy" decoding="async" className="aspect-[1.4/1] w-full object-cover" /><div className="absolute inset-0 border-[10px] border-[#111315]/70" /></div></div></section>
 
-      <section aria-labelledby="global-title" className="bg-[#001B0D] px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-24">
-          <div><Eyebrow light>Beyond borders</Eyebrow><h2 id="global-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">One community. Many places. Shared responsibility.</h2><p className="mt-6 max-w-xl text-base leading-7 text-white/65">From Pakistan to the Gulf, Europe, North America and beyond, the Orakzai diaspora carries knowledge, care and possibility across borders.</p><div className="mt-8"><TextLink href="/global-diaspora-network" inverse>Explore the global network</TextLink></div></div>
-          <div className="relative overflow-hidden"><img src="/global-diaspora.webp" alt="Orakzai community and diaspora connection" width={1200} height={803} loading="lazy" decoding="async" className="aspect-[1.4/1] w-full object-cover" /><div className="absolute inset-0 border-[10px] border-[#001B0D]/80" /></div>
-        </div>
-      </section>
+    {/* 07 — Global network */}
+    <section aria-labelledby="global-title" className="bg-[#F5F7F4] px-5 py-20 text-[#111315] sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-24"><div><Eyebrow>Global community</Eyebrow><h2 id="global-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Local roots. Global responsibility.</h2><p className="mt-6 max-w-xl text-base leading-7 text-[#6B7280]">Across Pakistan, the Gulf, Europe, North America and beyond, people are connected by a shared commitment to community progress.</p><div className="mt-8"><ArrowLink href="/global-diaspora-network">Explore the global network</ArrowLink></div></div><div className="relative overflow-hidden"><img src="/global-diaspora.webp" alt="Orakzai community and diaspora connection" width={1200} height={803} loading="lazy" decoding="async" className="aspect-[1.4/1] w-full object-cover" /></div></div></section>
 
-      <section aria-labelledby="trust-title" className="border-y border-white/10 bg-black px-5 py-20 text-white sm:px-10 sm:py-24 lg:px-16">
-        <div className="mx-auto grid max-w-[1240px] items-end gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-24"><div><Eyebrow>Accountability</Eyebrow><h2 id="trust-title" className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Global ambition needs clear responsibility.</h2><p className="mt-6 max-w-2xl text-base leading-7 text-white/60">Our commitment is to build the partnerships, reporting and community systems required for responsible long-term impact across borders.</p></div><div className="border-l-2 border-[#76B900] pl-6"><p className="text-sm leading-7 text-white/60">Learn how our leadership, programmes and financial commitments support the mission.</p><div className="mt-7 flex flex-col items-start gap-4"><TextLink href="/financial-transparency">Financial transparency</TextLink><TextLink href="/impact-reports">Impact reports</TextLink></div></div></div>
-      </section>
+    {/* 08 — Accountability */}
+    <section aria-labelledby="trust-title" className="border-y border-white/10 bg-[#002B18] px-5 py-20 text-white sm:px-10 sm:py-24 lg:px-16"><div className="mx-auto grid max-w-[1240px] items-end gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-24"><div><Eyebrow light>Accountability & transparency</Eyebrow><h2 id="trust-title" className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Trust is part of the work.</h2><p className="mt-6 max-w-2xl text-base leading-7 text-white/65">Responsible humanitarian action requires clear governance, honest reporting and an open relationship with the people and partners we serve.</p></div><div className="border-l-2 border-[#76B900] pl-6"><div className="flex flex-col items-start gap-4"><ArrowLink href="/impact-reports" light>Impact reports</ArrowLink><ArrowLink href="/financial-transparency" light>Financial transparency</ArrowLink><ArrowLink href="/press-room" light>Press room</ArrowLink></div></div></div></section>
 
-      <section aria-labelledby="join-title" className="border-y border-[#76B900]/30 bg-black px-5 py-16 text-white sm:px-10 sm:py-24 lg:px-16"><div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 lg:flex-row lg:items-end"><div className="max-w-3xl"><Eyebrow light>Join the global effort</Eyebrow><h2 id="join-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Build what comes next.</h2><p className="mt-5 max-w-xl text-base leading-7 text-white/60">Whether you give your time, expertise, resources or voice, there is a place for you in the work.</p></div><Link href="/join" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#76B900] px-7 py-3 text-sm font-bold text-black transition hover:bg-white hover:text-black">Get involved <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link></div></section>
-    </MainLayout>
-  );
+    {/* 09 — Leadership and newsroom */}
+    <section aria-labelledby="institution-title" className="bg-white px-5 py-20 text-[#111315] sm:px-10 sm:py-28 lg:px-16"><div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2 lg:gap-24"><div><Eyebrow>Leadership & governance</Eyebrow><h2 id="institution-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">People who carry the responsibility forward.</h2><p className="mt-6 max-w-xl text-base leading-7 text-[#6B7280]">Meet the leadership, advisors and representatives helping guide the Foundation’s work.</p><div className="mt-8"><ArrowLink href="/global-leadership">Meet the leadership</ArrowLink></div></div><div className="border-t border-[#001B0D]/15 pt-5"><Eyebrow>News & reports</Eyebrow><h3 className="text-3xl font-semibold leading-tight tracking-[-0.04em]">Stay close to the work.</h3><p className="mt-5 max-w-xl text-base leading-7 text-[#6B7280]">Read the latest announcements, updates, reports and stories from across the Foundation.</p><div className="mt-8 flex flex-wrap gap-x-8 gap-y-4"><ArrowLink href="/latest-news">Latest news</ArrowLink><ArrowLink href="/announcements">Announcements</ArrowLink></div></div></div></section>
+
+    {/* 10 — Final CTA */}
+    <section aria-labelledby="join-title" className="bg-[#76B900] px-5 py-16 text-[#001B0D] sm:px-10 sm:py-24 lg:px-16"><div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 lg:flex-row lg:items-end"><div className="max-w-3xl"><Eyebrow>Join the movement</Eyebrow><h2 id="join-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">There is a place for you in the work.</h2><p className="mt-5 max-w-xl text-base leading-7 text-[#001B0D]/75">Give your time, expertise, resources or voice to a future where every community matters.</p></div><Link href="/join" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#001B0D] px-7 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#001B0D]">Get involved <ArrowUpRight className="h-4 w-4" /></Link></div></section>
+  </MainLayout>;
 }
