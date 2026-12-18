@@ -1,5 +1,4 @@
-import { db } from "@workspace/db";
-import { contactMessagesTable } from "@workspace/db/schema/contact_messages";
+import pg from "pg";
 
 const windowMs = 10 * 60 * 1000;
 const maxRequestsPerWindow = 6;
@@ -17,6 +16,20 @@ const categoryLabels: Record<string, string> = {
 const contactAddress = "info@orakzai.org";
 const sender = "Orakzai <noreply@orakzai.org>";
 const supportAddress = "support@orakzai.org";
+const { Pool } = pg;
+
+let contactPool: ReturnType<typeof createContactPool> | undefined;
+
+function createContactPool() {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) throw new Error("DATABASE_URL is not configured.");
+  return new Pool({ connectionString, max: 3, connectionTimeoutMillis: 10_000 });
+}
+
+function getContactPool() {
+  contactPool ??= createContactPool();
+  return contactPool;
+}
 
 function sendJson(res: any, status: number, payload: Record<string, unknown>) {
   res.status(status).setHeader("Cache-Control", "no-store").json(payload);
@@ -162,10 +175,14 @@ export default async function handler(req: any, res: any) {
   ].join("\n");
 
   try {
-    const [saved] = await db
-      .insert(contactMessagesTable)
-      .values({ name: cleanName, email: cleanEmail, phone: phone?.trim() || null, subject: storedSubject, message: storedMessage })
-      .returning({ id: contactMessagesTable.id });
+    const result = await getContactPool().query<{ id: number }>(
+      `INSERT INTO contact_messages (name, email, phone, subject, message)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id`,
+      [cleanName, cleanEmail, phone?.trim() || null, storedSubject, storedMessage],
+    );
+    const saved = result.rows[0];
+    if (!saved) throw new Error("Contact message insert returned no row.");
 
     const [notificationSent, confirmationSent] = await sendContactEmails({
       name: cleanName,
