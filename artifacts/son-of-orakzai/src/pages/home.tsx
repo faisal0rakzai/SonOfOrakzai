@@ -107,10 +107,17 @@ export default function Home() {
         </section>
 
         {/* Mission and vision: clear, non-quantified institutional promise */}
-        <section aria-labelledby="mission-title" className="border-y border-white/10 bg-[#0B0B0B] px-5 py-24 sm:px-10 sm:py-32 lg:px-16">
-          <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-24">
-            <div><Eyebrow muted>Mission & vision</Eyebrow><h2 id="mission-title" className="max-w-3xl text-4xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-6xl">Humanitarian action with a long-term view.</h2><p className="mt-7 max-w-2xl text-base leading-7 text-white/62">We connect people, knowledge and resources around a simple belief: communities should have the agency and opportunity to shape their own future.</p><div className="mt-8"><ArrowLink href="/mission-vision" muted>Read our mission and vision</ArrowLink></div></div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1"><div className="border-l-2 border-[#76B900] pl-5"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#76B900]">Our mission</p><p className="mt-3 text-lg leading-7 text-white/78">Turn shared responsibility into practical progress.</p></div><div className="border-l border-white/25 pl-5"><p className="text-xs font-bold uppercase tracking-[0.18em] text-white/55">Our vision</p><p className="mt-3 text-lg leading-7 text-white/68">A future where every community can thrive with dignity and opportunity.</p></div></div>
+        <section aria-labelledby="mission-title" className="relative isolate min-h-[100svh] overflow-hidden border-y border-white/10 bg-black text-white">
+          <video autoPlay muted loop playsInline preload="auto" poster="/hero-poster.jpg" aria-label="Humanitarian action and long-term community development" className="absolute inset-0 h-full w-full object-cover object-center">
+            <source src="/humanitarian-action-long-term-view.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,#050505_0%,rgba(5,5,5,.25)_48%,rgba(0,0,0,.3)_100%)]" aria-hidden="true" />
+          <div className="relative mx-auto flex min-h-[100svh] max-w-[1240px] items-end px-5 pb-14 pt-32 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
+            <div className="grid w-full items-end gap-10 lg:grid-cols-[1.08fr_.92fr] lg:gap-24">
+              <div><Eyebrow muted>Mission & vision</Eyebrow><h2 id="mission-title" className="max-w-3xl text-4xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-6xl">Humanitarian action with a long-term view.</h2><p className="mt-7 max-w-2xl text-base leading-7 text-white/75">We connect people, knowledge and resources around a simple belief: communities should have the agency and opportunity to shape their own future.</p><div className="mt-8"><ArrowLink href="/mission-vision" muted>Read our mission and vision</ArrowLink></div></div>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1"><div className="border-l-2 border-[#76B900] pl-5"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#76B900]">Our mission</p><p className="mt-3 text-lg leading-7 text-white/85">Turn shared responsibility into practical progress.</p></div><div className="border-l border-white/35 pl-5"><p className="text-xs font-bold uppercase tracking-[0.18em] text-white/65">Our vision</p><p className="mt-3 text-lg leading-7 text-white/78">A future where every community can thrive with dignity and opportunity.</p></div></div>
+            </div>
           </div>
         </section>
 
