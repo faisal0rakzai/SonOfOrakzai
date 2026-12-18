@@ -68,14 +68,14 @@ export default function Home() {
           <div className="max-w-4xl">
             <Eyebrow light>Community-led. Globally connected.</Eyebrow>
             <h1 id="home-hero-title" className="max-w-4xl text-[clamp(3.2rem,8vw,8.4rem)] font-semibold leading-[0.9] tracking-[-0.075em] text-white">A stronger future for Orakzai communities.</h1>
-            <p className="mt-8 max-w-2xl text-base leading-7 text-white/75 sm:text-xl sm:leading-8">Orakzai Foundation is a community-led humanitarian and development organisation connecting education, relief, healthcare, livelihoods and diaspora action — at home and around the world.</p>
+            <p className="mt-8 max-w-2xl text-base leading-7 text-white/75 sm:text-xl sm:leading-8">Orakzai Foundation is a global humanitarian and development organisation connecting education, relief, healthcare, livelihoods and local leadership across borders.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/impact" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#76B900] px-7 py-3 text-sm font-bold text-[#001B0D] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">See our impact <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
               <Link href="/join" className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/40 px-7 py-3 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-[#001B0D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76B900]">Get involved <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
           <div className="mt-16 flex items-center justify-between border-t border-white/20 pt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55 sm:mt-20">
-            <span>Orakzai · Pakistan · Global diaspora</span>
+            <span>Global action · Local leadership · Shared future</span>
             <a href="#purpose" className="hidden items-center gap-2 transition-colors hover:text-white sm:flex">Scroll to explore <ArrowDown className="h-4 w-4" /></a>
           </div>
         </div>
@@ -89,15 +89,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="purpose" aria-labelledby="purpose-title" className="bg-[#f3f5f1] px-5 py-20 text-[#001B0D] sm:px-10 sm:py-28 lg:px-16">
+      <section id="purpose" aria-labelledby="purpose-title" className="bg-black px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16">
         <div className="mx-auto grid max-w-[1240px] items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-28">
           <div>
             <Eyebrow>Our purpose</Eyebrow>
-            <h2 id="purpose-title" className="max-w-xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Rooted in community. Built for lasting opportunity.</h2>
+            <h2 id="purpose-title" className="max-w-xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Global in ambition. Human in action.</h2>
           </div>
           <div className="max-w-2xl">
-            <p className="text-xl leading-8 sm:text-2xl sm:leading-9">We exist to help Orakzai people live with greater safety, dignity and possibility.</p>
-            <p className="mt-6 text-base leading-7 text-[#001B0D]/65">From immediate humanitarian support to long-term education, livelihoods and connection, we work alongside communities to turn shared responsibility into practical progress.</p>
+            <p className="text-xl leading-8 sm:text-2xl sm:leading-9">We work with communities facing inequality, crisis and limited opportunity to create greater safety, dignity and possibility.</p>
+            <p className="mt-6 text-base leading-7 text-white/60">From immediate humanitarian support to long-term education, livelihoods and connection, we work alongside communities to turn shared responsibility into practical progress — wherever that work is needed.</p>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4"><TextLink href="/about">Our story</TextLink><TextLink href="/mission-vision">Mission & vision</TextLink></div>
           </div>
         </div>
@@ -122,10 +122,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="approach-title" className="bg-[#f3f5f1] px-5 py-20 text-[#001B0D] sm:px-10 sm:py-28 lg:px-16">
+      <section aria-labelledby="approach-title" className="bg-[#050505] px-5 py-20 text-white sm:px-10 sm:py-28 lg:px-16">
         <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
-          <div className="relative overflow-hidden bg-[#d7e1d6]"><img src="/hero-education.webp" alt="Students and community education" width={1280} height={720} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><div className="absolute bottom-0 left-0 border-l-2 border-[#76B900] bg-[#001B0D]/95 px-5 py-4 text-sm text-white">Education creates pathways that last.</div></div>
-          <div><Eyebrow>How we work</Eyebrow><h2 id="approach-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Practical action. Shared responsibility. Lasting change.</h2><p className="mt-6 max-w-xl text-base leading-7 text-[#001B0D]/65">We listen to communities, connect people who can help and focus resources where they can create meaningful, measurable progress.</p><div className="mt-9 grid gap-5 border-t border-[#001B0D]/15 pt-7 sm:grid-cols-3"><div><GraduationCap className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Education</p></div><div><HandHeart className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Relief</p></div><div><Users className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Opportunity</p></div></div></div>
+          <div className="relative overflow-hidden bg-[#0a2a1a]"><img src="/hero-education.webp" alt="Students and community education" width={1280} height={720} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><div className="absolute bottom-0 left-0 border-l-2 border-[#76B900] bg-[#001B0D]/95 px-5 py-4 text-sm text-white">Education creates pathways that last.</div></div>
+          <div><Eyebrow>How we work</Eyebrow><h2 id="approach-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Practical action. Shared responsibility. Lasting change.</h2><p className="mt-6 max-w-xl text-base leading-7 text-white/60">We listen to communities, connect people who can help and focus resources where they can create meaningful, measurable progress.</p><div className="mt-9 grid gap-5 border-t border-white/15 pt-7 sm:grid-cols-3"><div><GraduationCap className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Education</p></div><div><HandHeart className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Relief</p></div><div><Users className="mb-4 h-6 w-6 text-[#76B900]" /><p className="text-sm font-semibold">Opportunity</p></div></div></div>
         </div>
       </section>
 
@@ -136,8 +136,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="trust-title" className="border-y border-[#001B0D]/10 bg-white px-5 py-20 text-[#001B0D] sm:px-10 sm:py-24 lg:px-16">
-        <div className="mx-auto grid max-w-[1240px] items-end gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-24"><div><Eyebrow>Accountability</Eyebrow><h2 id="trust-title" className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Good intentions need clear responsibility.</h2><p className="mt-6 max-w-2xl text-base leading-7 text-[#001B0D]/65">Our commitment is to build the partnerships, reporting and community systems required for responsible long-term impact.</p></div><div className="border-l-2 border-[#76B900] pl-6"><p className="text-sm leading-7 text-[#001B0D]/65">Learn how our leadership, programmes and financial commitments support the mission.</p><div className="mt-7 flex flex-col items-start gap-4"><TextLink href="/financial-transparency">Financial transparency</TextLink><TextLink href="/impact-reports">Impact reports</TextLink></div></div></div>
+      <section aria-labelledby="trust-title" className="border-y border-white/10 bg-black px-5 py-20 text-white sm:px-10 sm:py-24 lg:px-16">
+        <div className="mx-auto grid max-w-[1240px] items-end gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-24"><div><Eyebrow>Accountability</Eyebrow><h2 id="trust-title" className="max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Global ambition needs clear responsibility.</h2><p className="mt-6 max-w-2xl text-base leading-7 text-white/60">Our commitment is to build the partnerships, reporting and community systems required for responsible long-term impact across borders.</p></div><div className="border-l-2 border-[#76B900] pl-6"><p className="text-sm leading-7 text-white/60">Learn how our leadership, programmes and financial commitments support the mission.</p><div className="mt-7 flex flex-col items-start gap-4"><TextLink href="/financial-transparency">Financial transparency</TextLink><TextLink href="/impact-reports">Impact reports</TextLink></div></div></div>
       </section>
 
       <section aria-labelledby="join-title" className="bg-[#76B900] px-5 py-16 text-[#001B0D] sm:px-10 sm:py-24 lg:px-16"><div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 lg:flex-row lg:items-end"><div className="max-w-3xl"><Eyebrow>Join the movement</Eyebrow><h2 id="join-title" className="text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl">Help build what comes next.</h2><p className="mt-5 max-w-xl text-base leading-7 text-[#001B0D]/75">Whether you give your time, expertise, resources or voice, there is a place for you in the work.</p></div><Link href="/join" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#001B0D] px-7 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#001B0D]">Get involved <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link></div></section>
