@@ -17,6 +17,7 @@ const categoryLabels: Record<string, string> = {
 const contactAddress = "info@orakzai.org";
 const sender = "Orakzai <noreply@orakzai.org>";
 const supportAddress = "support@orakzai.org";
+const foundationLogoUrl = "https://www.orakzai.org/orakzai-official-icon.png";
 
 function sendJson(res: any, status: number, payload: Record<string, unknown>) {
   res.status(status).setHeader("Cache-Control", "no-store").json(payload);
@@ -30,6 +31,63 @@ function escapeHtml(value: string) {
     '"': "&quot;",
     "'": "&#39;",
   })[character]!);
+}
+
+function buildConfirmationHtml(input: { name: string; topic: string; subject: string }) {
+  const name = escapeHtml(input.name);
+  const topic = escapeHtml(input.topic);
+  const subject = escapeHtml(input.subject);
+
+  return `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f2f5f1;color:#18231c;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f5f1;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;background:#ffffff;border:1px solid #e1e8e1;border-radius:14px;overflow:hidden;">
+        <tr><td style="height:6px;background:#76b900;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="padding:28px 32px 24px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td valign="middle" style="padding-right:15px;">
+              <a href="https://www.orakzai.org/" style="text-decoration:none;">
+                <img src="${foundationLogoUrl}" width="62" height="62" alt="Orakzai Foundation logo" style="display:block;width:62px;height:62px;border:0;outline:none;text-decoration:none;border-radius:10px;">
+              </a>
+            </td>
+            <td valign="middle">
+              <div style="font-size:20px;line-height:1.2;font-weight:700;letter-spacing:1.8px;color:#17231b;">ORAKZAI FOUNDATION</div>
+              <div style="margin-top:6px;font-size:10px;line-height:1.4;letter-spacing:1.2px;color:#65804d;font-weight:700;">HUMANITARIAN &amp; COMMUNITY DEVELOPMENT</div>
+            </td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="padding:0 32px;"><div style="height:1px;background:#e7ece7;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+        <tr><td style="padding:34px 32px 30px;">
+          <div style="display:inline-block;padding:7px 11px;border:1px solid #dce9d0;border-radius:20px;background:#f5faef;color:#527d27;font-size:10px;line-height:1.2;font-weight:700;letter-spacing:1px;">INQUIRY RECEIVED</div>
+          <h1 style="margin:20px 0 10px;font-size:26px;line-height:1.25;color:#17231b;font-weight:700;">Thank you for reaching out.</h1>
+          <p style="margin:0 0 22px;font-size:16px;line-height:1.65;color:#4e5b51;">Dear ${name}, we have received your message through the Orakzai Foundation website.</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f9f6;border:1px solid #e6ece4;border-radius:9px;">
+            <tr><td style="padding:17px 19px;">
+              <div style="font-size:10px;line-height:1.4;letter-spacing:1.2px;color:#71806f;font-weight:700;">INQUIRY TOPIC</div>
+              <div style="margin-top:5px;font-size:15px;line-height:1.5;color:#243328;font-weight:700;">${topic}</div>
+              <div style="margin-top:14px;font-size:10px;line-height:1.4;letter-spacing:1.2px;color:#71806f;font-weight:700;">SUBJECT</div>
+              <div style="margin-top:5px;font-size:15px;line-height:1.5;color:#243328;">${subject}</div>
+            </td></tr>
+          </table>
+          <p style="margin:22px 0 0;font-size:14px;line-height:1.75;color:#536056;">This email confirms receipt only. It is not an approval, eligibility decision, promise of response time, funding, partnership, or commitment to provide assistance. If further communication is appropriate, our team may contact you using the details you provided.</p>
+          <p style="margin:25px 0 0;font-size:14px;line-height:1.65;color:#455248;">With sincere regards,<br><strong style="font-size:16px;color:#17231b;">Orakzai Foundation Contact Team</strong><br><span style="font-size:12px;color:#71806f;">Official organizational communications</span></p>
+          <p style="margin:20px 0 0;font-size:13px;line-height:1.8;color:#536056;">General inquiries: <a href="mailto:info@orakzai.org" style="color:#4b751f;text-decoration:underline;">info@orakzai.org</a><br>Reply to this email: <a href="mailto:support@orakzai.org" style="color:#4b751f;text-decoration:underline;">support@orakzai.org</a></p>
+          <p style="margin:24px 0 0;"><a href="https://www.orakzai.org/" style="display:inline-block;padding:12px 18px;border-radius:6px;background:#76b900;color:#14200f;text-decoration:none;font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.4px;">VISIT ORAKZAI.ORG</a></p>
+        </td></tr>
+        <tr><td style="padding:18px 32px;background:#17231b;">
+          <div style="font-size:10px;line-height:1.6;letter-spacing:1px;color:#b5d394;font-weight:700;">ORAKZAI FOUNDATION</div>
+          <div style="margin-top:5px;font-size:11px;line-height:1.7;color:#d5ddd5;">Building pathways towards human dignity, opportunity and sustainable community development.</div>
+          <div style="margin-top:10px;font-size:10px;line-height:1.6;color:#aeb9b0;">&copy; 2026 Orakzai Foundation · <a href="https://www.orakzai.org/" style="color:#d5e8c4;text-decoration:underline;">www.orakzai.org</a></div>
+        </td></tr>
+      </table>
+      <p style="max-width:580px;margin:14px auto 0;font-size:10px;line-height:1.6;color:#7b857d;text-align:center;">This is an automatically generated acknowledgment. If you received it unexpectedly, please contact <a href="mailto:info@orakzai.org" style="color:#5f704f;">info@orakzai.org</a>.</p>
+    </td></tr>
+  </table>
+</body>
+</html>`;
 }
 
 async function sendResendEmail(payload: Record<string, unknown>): Promise<boolean> {
@@ -88,8 +146,25 @@ function sendContactEmails(input: {
       to: [email],
       reply_to: supportAddress,
       subject: "We received your message — Orakzai",
-      text: [`Hello ${name},`, "", "This is an automatic confirmation that Orakzai Foundation received your website inquiry.", `Topic: ${topic}`, `Subject: ${subject}`, "", "This confirms submission only. It is not a promise of a response time, eligibility, representation, funding, or assistance. If you need to follow up, contact info@orakzai.org.", "", "Orakzai Foundation", "info@orakzai.org"].join("\n"),
-      html: `<p>Hello ${safeName},</p><p>This is an automatic confirmation that Orakzai Foundation received your website inquiry.</p><p><strong>Topic:</strong> ${safeTopic}<br><strong>Subject:</strong> ${safeSubject}</p><p>This confirms submission only. It is not a promise of a response time, eligibility, representation, funding, or assistance. If you need to follow up, contact <a href="mailto:info@orakzai.org">info@orakzai.org</a>.</p><p>Orakzai Foundation</p>`,
+      text: [
+        `Dear ${name},`,
+        "",
+        "Thank you for reaching out to Orakzai Foundation. We have received your message through our website.",
+        `Inquiry topic: ${topic}`,
+        `Subject: ${subject}`,
+        "",
+        "This email confirms receipt only. It is not an approval, eligibility decision, promise of response time, funding, partnership, or commitment to provide assistance. If further communication is appropriate, our team may contact you using the details you provided.",
+        "",
+        "With sincere regards,",
+        "Orakzai Foundation Contact Team",
+        "Official organizational communications",
+        "info@orakzai.org",
+        "Reply to this email: support@orakzai.org",
+        "https://www.orakzai.org/",
+        "",
+        "This is an automatically generated acknowledgment. If you received it unexpectedly, please contact info@orakzai.org.",
+      ].join("\n"),
+      html: buildConfirmationHtml({ name, topic, subject }),
     }),
   ]);
 }
